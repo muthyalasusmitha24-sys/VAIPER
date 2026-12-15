@@ -138,6 +138,40 @@
             <p id="upstream-dvp-source"></p>
             <label for="upstream-case">Project case<select id="upstream-case"></select></label>
             <div id="upstream-case-details" aria-live="polite"></div>
+            <div class="dvp-viewer load-figure" id="dvp-viewer" hidden>
+              <div class="viewer-tools" id="dvp-viewer-tools">
+                <span>Drag to rotate · Scroll to zoom</span>
+                <div class="view-buttons" aria-label="Project view">
+                  <button type="button" data-view="Iso">Reset view</button>
+                  <button type="button" data-view="Top">Top</button>
+                  <button type="button" data-view="Bottom">Bottom</button>
+                </div>
+              </div>
+              <div class="result-controls">
+                <label for="dvp-display">Display<select id="dvp-display">
+                  <option value="setup">Loads and supports</option>
+                  <option value="stress">Von Mises stress</option>
+                  <option value="displacement">Displacement</option>
+                </select></label>
+                <label id="dvp-scale-control" for="dvp-scale" hidden>
+                  <span>Deformation scale <output id="dvp-scale-value">×1</output></span>
+                  <input id="dvp-scale" type="range" min="0" max="50" value="1" step="1">
+                </label>
+              </div>
+              <div class="cad-viewport" id="dvp-viewport"><span id="dvp-force-label" hidden></span></div>
+              <div class="figure-legend" id="dvp-fixture-legend">
+                <span><i class="key force"></i> Track coupling and force</span>
+                <span><i class="key support"></i> Grounded floor bolt</span>
+                <span><i class="key dvp-pad"></i> Floor pad, Z restrained</span>
+                <span id="dvp-moment-key" hidden><i class="key dvp-moment"></i> Moment</span>
+              </div>
+              <div id="dvp-field-legend" class="result-legend" hidden>
+                <div class="result-ramp"></div>
+                <div class="result-range"><span id="dvp-field-min"></span><span id="dvp-field-max"></span></div>
+              </div>
+              <p id="dvp-viewer-caption" class="result-feedback"></p>
+            </div>
+            <p id="dvp-viewer-status" role="status" hidden></p>
           </div>
         </details>
       </section>

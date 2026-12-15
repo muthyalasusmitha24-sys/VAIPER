@@ -86,17 +86,18 @@ export function createBracketViewer(viewport, tools, label) {
     vertexColors: true, side: THREE.DoubleSide,
   }));
   field.visible = false;
-  scene.add(solid, edges, support, loadedFace, fixedFaces, field, ...arrows);
+  const projectMarkers = new THREE.Group();
+  scene.add(solid, edges, support, loadedFace, fixedFaces, field, projectMarkers, ...arrows);
   const stops = [0x1733a3, 0x16a1dc, 0x37c87d, 0xffdc54, 0xce2e3b].map(color => new THREE.Color(color));
   let fieldData;
   const loader = new STLLoader(), cache = new Map();
   const center = new THREE.Vector3(40,36,17), anchor = new THREE.Vector3(), projected = new THREE.Vector3();
-  let current, revision = 0, modelScale = 1, concept = false, conceptAnchors = [];
+  let current, revision = 0, modelScale = 1, concept = false, conceptAnchors = [], project = false;
 
   function render() {
     renderer.render(scene, camera);
     projected.copy(anchor).project(camera);
-    label.hidden = field.visible || (concept && !conceptAnchors.length) || !current || !viewport.classList.contains("is-3d") ||
+    label.hidden = project || field.visible || (concept && !conceptAnchors.length) || !current || !viewport.classList.contains("is-3d") ||
       Math.abs(projected.x) > .95 || Math.abs(projected.y) > .92;
     if (!label.hidden) {
       label.style.left = Math.min(88, (projected.x+1)*50) + "%";
@@ -139,9 +140,10 @@ export function createBracketViewer(viewport, tools, label) {
     const active = Boolean(data);
     solid.visible = !active;
     edges.visible = !active;
-    support.visible = !active && !concept;
-    loadedFace.visible = fixedFaces.visible = !active && concept;
-    arrows.forEach((arrow, i) => { arrow.visible = !active && (!concept || i < conceptAnchors.length); });
+    support.visible = !active && !project && !concept;
+    loadedFace.visible = fixedFaces.visible = !active && !project && concept;
+    arrows.forEach((arrow, i) => { arrow.visible = !active && !project && (!concept || i < conceptAnchors.length); });
+    projectMarkers.visible = project && !active;
     field.visible = active;
     if (active) {
       const values = metric === "stress" ? data.stress : data.displacement;
@@ -174,6 +176,66 @@ export function createBracketViewer(viewport, tools, label) {
       field.geometry.computeBoundingSphere();
     }
     render();
+  }
+
+  function showDvp(mesh, setup, description) {
+    const first = !project;
+    project = true;
+    if (first) {
+      solid.geometry.dispose();
+      edges.geometry.dispose();
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.Float32BufferAttribute(mesh.positions, 3));
+      geometry.setIndex(mesh.triangles);
+      geometry.computeVertexNormals();
+      geometry.computeBoundingBox();
+      geometry.boundingBox.getCenter(center);
+      modelScale = Math.max(1, geometry.boundingBox.getSize(new THREE.Vector3()).length() / 108);
+      solid.geometry = geometry;
+      edges.geometry = new THREE.EdgesGeometry(geometry, 28);
+    }
+    projectMarkers.traverse(object => {
+      if (object.userData.ownsGeometry) object.geometry.dispose();
+      if (object.material) object.material.dispose();
+    });
+    projectMarkers.clear();
+    for (const [points, color] of [[setup.floor_bolt_nodes_mm, 0x184f98],
+      [setup.floor_pad_nodes_mm, 0x439ced], [setup.track_nodes_mm, 0xb7471f]]) {
+      const geometry = new THREE.BufferGeometry().setFromPoints(points.map(p => new THREE.Vector3(...p)));
+      const markers = new THREE.Points(geometry, new THREE.PointsMaterial({color, size: 3, sizeAttenuation: false,
+        depthTest: false}));
+      markers.userData.ownsGeometry = true;
+      projectMarkers.add(markers);
+    }
+    const reference = new THREE.Vector3(...setup.track_reference_mm);
+    const force = new THREE.Vector3(...setup.force_N);
+    if (force.length()) {
+      // Arrowhead lands on the actual load reference point.
+      const direction = force.normalize(), length = 25 * modelScale;
+      const tail = reference.clone().addScaledVector(direction, -length);
+      projectMarkers.add(new THREE.ArrowHelper(direction, tail, length, 0xb7471f, 7, 5));
+    }
+    const moment = new THREE.Vector3(...setup.moment_Nm);
+    if (moment.length()) {
+      const axis = moment.normalize();
+      const radial = new THREE.Vector3(0, 0, 1);
+      if (Math.abs(axis.dot(radial)) > .9) radial.set(0, 1, 0);
+      radial.cross(axis).normalize().multiplyScalar(12 * modelScale);
+      const arc = Array.from({length:32}, (_, i) =>
+        radial.clone().applyAxisAngle(axis, 1.6 * Math.PI * i / 31).add(reference));
+      const curve = new THREE.Line(new THREE.BufferGeometry().setFromPoints(arc),
+        new THREE.LineBasicMaterial({color:0x8a367b, depthTest:false}));
+      curve.userData.ownsGeometry = true;
+      projectMarkers.add(curve);
+      const tip = arc.at(-1);
+      const tangent = axis.clone().cross(tip.clone().sub(reference)).normalize();
+      projectMarkers.add(new THREE.ArrowHelper(tangent, tip, 5, 0x8a367b, 4, 3));
+    }
+    canvas.setAttribute("aria-label", description);
+    viewport.classList.add("is-3d");
+    displayResult(null, "", 0);
+    if (first) setView("Iso");
+    resize();
   }
 
   async function show(row, spec, load, minLoad, description) {
@@ -271,5 +333,5 @@ export function createBracketViewer(viewport, tools, label) {
     }
     render();
   });
-  return {show, displayResult, setResultScale};
+  return {show, showDvp, displayResult, setResultScale};
 }

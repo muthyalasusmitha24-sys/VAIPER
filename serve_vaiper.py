@@ -1,6 +1,7 @@
 """Local VAIPER workspace, including the OpenAI Responses tool bridge."""
 import argparse
 import csv
+import gzip
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -457,7 +458,7 @@ def chat(body, send=openai_request, use_codex=False):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def response(self, body, kind, status=200, filename=None):
+    def response(self, body, kind, status=200, filename=None, content_encoding=None):
         self.send_response(status)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(body)))
@@ -466,6 +467,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Frame-Options", "SAMEORIGIN")
         if filename:
             self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
+        if content_encoding:
+            self.send_header("Content-Encoding", content_encoding)
         self.end_headers()
         self.wfile.write(body)
 
@@ -493,6 +496,32 @@ class Handler(BaseHTTPRequestHandler):
         }
         if path == "/api/concepts":
             return self.json_response(concept_preview.catalog())
+        project_asset = re.fullmatch(r"/api/dvp-viewer/(mesh|[A-Z][A-Z0-9_]+/(?:setup|field))", path)
+        if project_asset:
+            folder = OUT / "upstream_viewer"
+            selection = project_asset[1]
+            if selection == "mesh":
+                asset = folder / "mesh.json.gz"
+            else:
+                case_id, kind = selection.split("/")
+                register = upstream_dvp_evidence()
+                case = next((row for row in (register or {}).get("cases", []) if row["load_case_id"] == case_id), {})
+                report = case.get("result")
+                setup_path = folder / f"{case_id}-setup.json.gz"
+                if not report or not setup_path.is_file():
+                    return self.json_response({"error": "No saved project solver setup for this case."}, 404)
+                setup = json.loads(gzip.decompress(setup_path.read_bytes()))
+                mesh_name = f"{register['concept_id']}_mesh.inp"
+                if (setup["deck_sha256"] != report["corrected_deck_sha256"]
+                        or setup["dvp_sha256"] != register["dvp_sha256"]
+                        or setup["mesh_sha256"] != register["mesh_input_sha256"][mesh_name]):
+                    return self.json_response({"error": "Viewer evidence needs to be regenerated for this case."}, 409)
+                asset = setup_path if kind == "setup" else folder / f"{case_id}.json.gz"
+                if kind == "field" and setup["field_load_factor"] is None:
+                    return self.json_response({"error": "No saved static stress or displacement field."}, 404)
+            if asset.is_file():
+                return self.response(asset.read_bytes(), "application/json", content_encoding="gzip")
+            return self.json_response({"error": "Viewer evidence file is missing."}, 404)
         concept = re.fullmatch(r"/concepts/(flanged-l|gusseted-l|ribbed-hat|u-channel)\.(step|stl)", path)
         if concept:
             target = WEB / "concepts" / (concept[1] + "." + concept[2])

@@ -80,6 +80,105 @@ function renderConceptManufacturing(model) {
   panel.append(link);
 }
 
+function bindDvpViewer(details, select, register) {
+  const wrapper = el("dvp-viewer"), status = el("dvp-viewer-status");
+  const display = el("dvp-display"), scale = el("dvp-scale");
+  let viewer, mesh, selection, sequence = 0, displaySequence = 0;
+
+  async function renderField() {
+    if (!selection) return;
+    const active = selection, serial = ++displaySequence;
+    const {model, setup, caseId} = active;
+    const mode = display.value;
+    el("dvp-scale-control").hidden = true;
+    el("dvp-field-legend").hidden = true;
+    el("dvp-fixture-legend").hidden = false;
+    status.hidden = true;
+    if (mode === "setup") {
+      viewer.displayResult(null, "", 0);
+      const {force_N, moment_Nm} = setup.setup;
+      const force = force_N.some(Boolean) ? "Nominal force (X, Y, Z) · " + force_N.join(", ") + " N"
+        : "Modal fixture · no static force applied";
+      const moment = moment_Nm.some(Boolean) ? " · Moment (X, Y, Z) · " + moment_Nm.join(", ") + " N·m" : "";
+      el("dvp-viewer-caption").textContent = force + moment +
+        (setup.field_load_factor == null ? " · Static stress and displacement are unavailable." : "");
+      return;
+    }
+    el("dvp-viewer-caption").textContent = "Loading saved CalculiX surface…";
+    try {
+      active.field ??= request("/api/dvp-viewer/" + caseId + "/field").catch(error => {
+        active.field = null;
+        throw error;
+      });
+      const field = await active.field;
+      if (active !== selection || serial !== displaySequence) return;
+      viewer.displayResult({...model, ...field}, mode, Number(scale.value));
+      el("dvp-scale-control").hidden = false;
+      el("dvp-fixture-legend").hidden = true;
+      el("dvp-field-legend").hidden = false;
+      const stress = mode === "stress", unit = stress ? " MPa" : " mm";
+      el("dvp-field-min").textContent = "0" + unit;
+      const peak = stress ? field.surface_peak_stress_mpa : field.surface_peak_displacement_mm;
+      el("dvp-field-max").textContent = Number(peak.toPrecision(4)) + unit;
+      const fraction = setup.field_load_factor;
+      const load = fraction === 1 ? "Full nominal load" : "Partial field · " + (100*fraction).toFixed(2) + "% of nominal load";
+      const force = Math.hypot(...setup.setup.force_N) * fraction;
+      el("dvp-viewer-caption").textContent = load + " · " + Number(force.toPrecision(5)) +
+        " N applied · Deformation scale changes the displayed shape.";
+    } catch (error) {
+      if (active !== selection || serial !== displaySequence) return;
+      display.value = "setup";
+      void renderField();
+      status.textContent = error.message;
+      status.hidden = false;
+    }
+  }
+
+  function loadMesh() {
+    mesh ??= request("/api/dvp-viewer/mesh").catch(error => { mesh = null; throw error; });
+    return mesh;
+  }
+
+  async function selectCase() {
+    const serial = ++sequence, caseId = select.value;
+    selection = null;
+    wrapper.hidden = true;
+    status.hidden = true;
+    const row = register.cases.find(item => item.load_case_id === caseId);
+    if (!details.open || !row?.result) return;
+    status.textContent = "Loading project solver mesh…";
+    status.hidden = false;
+    try {
+      const [setup, model, library] = await Promise.all([
+        request("/api/dvp-viewer/" + caseId + "/setup"), loadMesh(), import("/bracket-viewer.js"),
+      ]);
+      if (serial !== sequence || !details.open) return;
+      if (model.mesh_sha256 !== setup.mesh_sha256) throw new Error("The project solver mesh does not match this case.");
+      viewer ??= library.createBracketViewer(el("dvp-viewport"), el("dvp-viewer-tools"), el("dvp-force-label"));
+      selection = {caseId, setup, model};
+      wrapper.hidden = false;
+      display.value = "setup";
+      scale.value = "1";
+      el("dvp-scale-value").textContent = "×1";
+      for (const option of display.options) option.disabled = option.value !== "setup" && setup.field_load_factor == null;
+      el("dvp-moment-key").hidden = !setup.setup.moment_Nm.some(Boolean);
+      viewer.showDvp(model, setup.setup, caseId + " solver mesh, actual load and supports. Drag to rotate.");
+      void renderField();
+    } catch (error) {
+      if (serial !== sequence || !details.open) return;
+      status.textContent = error.message;
+    }
+  }
+
+  details.addEventListener("toggle", selectCase);
+  select.addEventListener("change", selectCase);
+  display.onchange = renderField;
+  scale.oninput = () => {
+    el("dvp-scale-value").textContent = "×" + scale.value;
+    viewer?.setResultScale(Number(scale.value));
+  };
+}
+
 function renderUpstreamDvp(register) {
   if (!register?.cases.length) return;
   const details = el("upstream-dvp");
@@ -159,6 +258,7 @@ function renderUpstreamDvp(register) {
     }
   };
   details.hidden = false;
+  bindDvpViewer(details, select, register);
   select.onchange();
 }
 

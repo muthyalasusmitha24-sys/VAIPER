@@ -74,4 +74,8 @@ Select a seat-riser concept and open **Manufacturing and cost** to see the check
 
 **Engineering evidence → Upstream verification cases** shows Jack's named DVP cases and saved project pilot results. The assessment panel checks the STEP data fingerprint before associating that evidence with the selected geometry. The 500–600 N viewer continues to show its exact-revision demo fields. The DVP panel records independent project verification evidence, including pending cases.
 
+The project case viewer uses the CalculiX mesh and the deck's load reference, track coupling, grounded floor-bolt set, and Z restraints at the floor pad. Choose **Loads and supports**, **Von Mises stress**, or **Displacement**. The modal case shows its fixture. Cases without saved solver decks retain their review or test status. LC4 displays the complete saved field at 47.56% of nominal load. The last converged increment reported in the solver history reached 47.66%.
+
+Regenerate the compressed viewer evidence with FreeCAD's Python using `export_upstream_viewer.py <case-id> <case-evidence-directory>` after publishing the matching case report. The exporter verifies deck, mesh, and set fingerprints and checks field completeness against the converged CalculiX increments.
+
 To refresh baseline manufacturing evidence after importing a newly generated concept catalog, run `python upstream_manufacturing.py <m4_concepts-directory> <srb_req_001.json>` using the original upstream M4 outputs. The import checks that the STEP data and parameters match the displayed concepts.
