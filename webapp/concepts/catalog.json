@@ -119,7 +119,21 @@
         55.0
       ],
       "mass_g": 141.9,
-      "triangles": 1300
+      "triangles": 1300,
+      "dfm": {
+        "concept_id": "C3_flanged_L_2p5",
+        "passed": true,
+        "violations": [],
+        "warnings": [],
+        "metrics": {
+          "mass_g": 141.85,
+          "min_bend_radius_req_mm": 2.5,
+          "min_flange_req_mm": 10.0,
+          "min_hole_to_edge_req_mm": 5.0,
+          "min_hole_to_bend_req_mm": 9.25
+        }
+      },
+      "step_geometry_sha256": "e9f2456665c506bc74982f3bddc9596d3ac4ab9c27e53bc54276ccafa45a0b84"
     },
     {
       "id": "gusseted-l",
@@ -239,7 +253,21 @@
         55.0
       ],
       "mass_g": 233.0,
-      "triangles": 1388
+      "triangles": 1388,
+      "dfm": {
+        "concept_id": "C5_gusseted_L_2p5",
+        "passed": true,
+        "violations": [],
+        "warnings": [],
+        "metrics": {
+          "mass_g": 232.99,
+          "min_bend_radius_req_mm": 2.5,
+          "min_flange_req_mm": 10.0,
+          "min_hole_to_edge_req_mm": 5.0,
+          "min_hole_to_bend_req_mm": 9.25
+        }
+      },
+      "step_geometry_sha256": "3ce87cf749953e6829758ce72458de1e96722a30cb6bbfeeac05f0a0b5726443"
     },
     {
       "id": "ribbed-hat",
@@ -399,7 +427,21 @@
         55.0
       ],
       "mass_g": 258.4,
-      "triangles": 2384
+      "triangles": 2384,
+      "dfm": {
+        "concept_id": "C1_hat_rib_2p5",
+        "passed": true,
+        "violations": [],
+        "warnings": [],
+        "metrics": {
+          "mass_g": 258.36,
+          "min_bend_radius_req_mm": 2.5,
+          "min_flange_req_mm": 10.0,
+          "min_hole_to_edge_req_mm": 5.0,
+          "min_hole_to_bend_req_mm": 9.25
+        }
+      },
+      "step_geometry_sha256": "21d37638c4624b3ce43ac8e13db7465e815d10eaecfeafb4a4ee91bb29607bbb"
     },
     {
       "id": "u-channel",
@@ -559,7 +601,27 @@
         55.0
       ],
       "mass_g": 265.0,
-      "triangles": 1564
+      "triangles": 1564,
+      "dfm": {
+        "concept_id": "C4_u_channel_2p5",
+        "passed": true,
+        "violations": [],
+        "warnings": [],
+        "metrics": {
+          "mass_g": 265.0,
+          "min_bend_radius_req_mm": 2.5,
+          "min_flange_req_mm": 10.0,
+          "min_hole_to_edge_req_mm": 5.0,
+          "min_hole_to_bend_req_mm": 9.25
+        }
+      },
+      "step_geometry_sha256": "b852c21948fa260ba3d115b9dc9508ef438de8d6819f842c147f8884ee8766da"
     }
-  ]
+  ],
+  "manufacturing": {
+    "document_id": "SRB-REQ-001",
+    "revision": "B",
+    "mass_limit_g": 300.0,
+    "cost_limit_inr": 50.0
+  }
 }

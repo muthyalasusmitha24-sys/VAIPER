@@ -73,6 +73,10 @@
         </div>
         <p id="analysis-status" class="load-note" role="status" hidden></p>
         <p id="load-note" class="load-note" aria-live="polite"></p>
+        <details class="dimension-editor" id="concept-manufacturing" hidden>
+          <summary>Manufacturing and cost</summary>
+          <div class="upstream-case-content" id="concept-manufacturing-details"></div>
+        </details>
         <details class="dimension-editor" id="dimension-editor">
           <summary>Edit bracket dimensions</summary>
           <form id="dimensions">
@@ -104,7 +108,13 @@
             <p id="concept-edit-status" role="status"></p>
           </form>
         </details>
-        <div class="section-head rank-head"><div><h2>Design ranking</h2><p>Compare solved designs at the selected load. Concept scores use different mounting fixtures and are provisional.</p></div></div>
+        <div class="section-head rank-head">
+          <div><h2>Design ranking</h2><p id="ranking-description"></p></div>
+          <label for="ranking-scope">Compare<select id="ranking-scope">
+            <option value="primary">Primary bracket variants</option>
+            <option value="concepts">Seat-riser concepts</option>
+          </select></label>
+        </div>
         <form id="ranking">
           <label class="preset-field">Preference preset<select id="preset"><option value="performance_first">Performance first</option><option value="mass_first">Mass first</option><option value="custom">Custom</option></select></label>
           <label>Mass<input id="mass" type="number" min="0" max="1000000" step="any" required></label>

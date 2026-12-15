@@ -167,6 +167,9 @@ def ranking(profile, preferences, load_n=None, design=None):
     for concept_id, preview_id, name, result in cad_analysis.comparisons(load_n, design):
         ident = preview_id or concept_id
         candidate = {**result, "id": ident, "comparison_only": True}
+        if concept_id:
+            model = concept_preview.active_concept(concept_id, preview_id)
+            candidate.update(manufacturing=model["manufacturing"], mass_kg=model["mass_g"] / 1000)
         good = {
             "STATIC-DISP": result["static"]["displacement_mm"] <= result["limits"]["displacement_limit_mm"],
             "STATIC-STRESS": result["static"]["von_mises_mpa"] <= result["limits"]["stress_limit_mpa"],
@@ -180,6 +183,23 @@ def ranking(profile, preferences, load_n=None, design=None):
                    displacement_mm=result["static"]["displacement_mm"],
                    stress_mpa=result["static"]["von_mises_mpa"],
                    frequency_hz=result["modal"]["frequency_hz"], fixture=result["fixture"])
+        rows.append(row)
+    existing = {row["id"] for row in rows}
+    concepts = concept_preview.catalog()["concepts"]
+    if design and design.get("concept_id") and design.get("preview_id"):
+        concepts.append({**concept_preview.active_concept(design["concept_id"], design["preview_id"]),
+                         "preview_id": design["preview_id"]})
+    for model in concepts:
+        preview_id = model.get("preview_id")
+        ident = preview_id or model["id"]
+        if ident in existing:
+            continue
+        candidate = {"id": ident, "comparison_only": True, "mass_kg": model["mass_g"] / 1000,
+                     "manufacturing": model["manufacturing"]}
+        row = engineering.rank([candidate], [{"variant": ident, "requirement": "Solve at selected demo load",
+                                               "outcome": "PENDING"}], weights)[0]
+        row.update(concept_id=model["id"], preview_id=preview_id, name=model["name"], comparison_only=True,
+                   analysis_pending=True)
         rows.append(row)
     rows.sort(key=lambda row: (-row.get("score", -1), row["id"]))
     return {"profile": profile, "load_n": load_n, "estimated": estimated,
@@ -291,11 +311,12 @@ TOOLS = [
          {"profile": PROFILE, "variant": VARIANT}),
     tool("get_package_status", "Check a previously started package job.", {"job_id": {"type": "string"}}),
 ]
-INSTRUCTIONS = """You assist an engineer reviewing VAIPER M8–M13. All available runs are synthetic.
+INSTRUCTIONS = """You assist an engineer reviewing VAIPER M8–M13. Distinguish demo simulations from upstream DVP pilots.
 Use tools for numerical claims, weights, artifact links, and package status. Never claim a new simulation
 ran or a design was released. State which profile and candidate your answer refers to. Intermediate slider loads are static estimates between saved runs. Use the saved endpoint profiles for verified evidence and draft package generation. If a package is requested at an intermediate load, ask which endpoint the engineer wants to use. A draft package
 uses saved calculations for one feasible candidate and runs the local CAD preparation workflow.
 Change weights, edit CAD, or start a package only when requested. Use edit_concept_dimensions for imported concepts and edit_bracket_dimensions for the primary bracket. The edited CAD is a geometry preview and has not been simulated. Always label a building job as building.
+Compare weights within the primary-variant or seat-riser group. For seat-riser designs, use the manufacturing evidence and INR-per-foot cost fields. Demo load cases do not establish project DVP acceptance.
 Use relative artifact links supplied by tools. Explain constraints in plain language. Keep answers brief."""
 
 
@@ -317,7 +338,7 @@ def perform(name, params, state, actions):
         profile = params["profile"]
         weights = {key: params[key] for key in METRICS}
         load_n = state["load_n"] if profile == state["profile"] else None
-        result = ranking(profile, weights, load_n)
+        result = ranking(profile, weights, load_n, state["design"])
         state.update({key: result[key] for key in ("profile", "load_n", "estimated", "weights")})
         actions.append({"type": "ranking", **state})
         return result

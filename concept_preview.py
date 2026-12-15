@@ -9,6 +9,7 @@ import shutil
 from tempfile import TemporaryDirectory
 
 import geometry_preview as geometry
+import upstream_manufacturing as project
 
 ROOT = geometry.ROOT
 CATALOG = ROOT / "webapp" / "concepts" / "catalog.json"
@@ -33,6 +34,7 @@ def catalog():
     data = json.loads(CATALOG.read_text(encoding="utf-8-sig"))
     for concept in data["concepts"]:
         concept["editable_fields"] = {key: LABELS[key] for key in COMMON + EXTRAS[concept["id"]]}
+        concept["manufacturing"] = project.manufacturing(concept, data.get("manufacturing"))
     return data
 
 
@@ -48,7 +50,11 @@ def active_concept(concept_id, preview_id=None):
     result = json.loads(path.with_name("summary.json").read_text())
     if result["concept_id"] != concept_id:
         raise ValueError("This preview belongs to a different concept.")
-    return {**default, **result, "parameters": json.loads(path.read_text())}
+    # Old previews predate manufacturing evidence and regenerated interface tags.
+    edited = {**default, "dfm": None, "tagged_regions": [], "step_geometry_sha256": None,
+              **result, "parameters": json.loads(path.read_text())}
+    edited["manufacturing"] = project.manufacturing(edited, default["manufacturing"]["basis"])
+    return edited
 
 
 def edit_concept(concept_id, changes, preview_id=None):
@@ -85,12 +91,15 @@ def edit_concept(concept_id, changes, preview_id=None):
                 summary_path = stage / "summary.json"
                 summary = json.loads(summary_path.read_text())
                 summary["concept_id"] = concept_id
+                summary["step_geometry_sha256"] = project.step_geometry_sha256(stage / "bracket.step")
                 summary_path.write_text(json.dumps(summary), encoding="utf-8")
                 destination.mkdir(exist_ok=True)
                 for name in geometry.ASSETS:
                     shutil.copyfile(stage / name, destination / name)
                 shutil.copyfile(summary_path, destination / "summary.json")
     summary = json.loads((destination / "summary.json").read_text())
+    summary["manufacturing"] = project.manufacturing(
+        {**summary, "parameters": parameters}, concept["manufacturing"]["basis"])
     prefix = f"/geometry/{fingerprint}"
     return {**summary, "id": fingerprint, "parameters": parameters,
             "mesh_url": prefix + "/bracket.stl", "step_url": prefix + "/bracket.step"}

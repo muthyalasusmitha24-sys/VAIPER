@@ -91,6 +91,8 @@ def chat(history, state, model, presets, port):
         "Use the VAIPER MCP tools for project facts and engineering actions. Work on synthetic data only. "
         "Always distinguish estimates from solved endpoint cases. Use the current load and weights below "
         "unless the engineer requests a change. Call rank_designs when asked to change the ranking. "
+        "Compare scores within the primary bracket or seat-riser group. The seat-riser group uses DfM checks and INR per foot. "
+        "For project DVP evidence, call inspect_upstream_case and identify the concept and pilot disposition. "
         "For requested CAD dimension changes, if workspace.design has concept_id, call edit_concept_dimensions with that concept_id, its preview_id, and only requested editable fields. Otherwise call edit_bracket_dimensions. "
         "Use the preview_id from workspace.design when present, otherwise use its variant_id. "
         "For a second edit in the same request use the new preview ID from the first result. "

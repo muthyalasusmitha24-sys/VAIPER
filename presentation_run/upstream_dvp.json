@@ -3,6 +3,7 @@
   "document_revision": "B",
   "concept_id": "C5_gusseted_L_2p5",
   "step_sha256": "1e534cc40c6d20e5cf328a6237c6d6f2714afad4c3a25fabc2b2ab4ed4c4a03f",
+  "step_geometry_sha256": "3ce87cf749953e6829758ce72458de1e96722a30cb6bbfeeac05f0a0b5726443",
   "mesh_input_sha256": {
     "C5_gusseted_L_2p5_mesh.inp": "34cea92bb9359dd8c62dde07e862d70fd22b8d96255fb32133d88d1e75a926b7",
     "C5_gusseted_L_2p5_sets.inp": "54add795a0bff15459824ec06fe89b191db5de0881861879d03b320051328232"

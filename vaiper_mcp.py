@@ -31,7 +31,7 @@ write_draft = ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWor
 @mcp.tool(annotations=read_only)
 def rank_designs(load_n: float = 500, mass: float = .1,
                  performance: float = .8, cost: float = .1) -> dict:
-    """Rank the demo candidates using the requested load and preferences. Returns all score components."""
+    """Rank demo candidates. Compare scores within each group identified by whether concept_id is present."""
     return app.ranking(None, {"mass": mass, "performance": performance, "cost": cost}, load_n)
 
 
@@ -45,9 +45,23 @@ def inspect_case(load_n: int = 500, variant: str | None = None) -> dict:
 @mcp.tool(annotations=read_only)
 def list_artifacts() -> dict:
     """List the existing draft drawing, FreeCAD assembly, STEP, DXF and requirements record."""
-    return {"artifacts": [{**item, "path": str(app.BASE_PACKAGE / app.ASSETS[item["url"].split("/")[-1]][1])}
+    paths = {key: app.BASE_PACKAGE / filename for key, (_, filename) in app.ASSETS.items()}
+    paths.update(workingload=app.OUT / "upstream_working_load.json",
+                 dvpresults=app.OUT / "upstream_dvp_results.json")
+    return {"artifacts": [{**item, "path": str(paths[item["url"].rsplit("/", 1)[1]])}
                           for item in app.artifact_list()],
             "requirements": str(app.OUT / "RTM.csv")}
+
+
+@mcp.tool(annotations=read_only)
+def inspect_upstream_case(case_id: str) -> dict:
+    """Inspect an upstream DVP case such as PER_WORK or LC4 and its saved project evidence."""
+    register = app.upstream_dvp_evidence()
+    case = next((case for case in (register or {}).get("cases", []) if case["load_case_id"] == case_id), None)
+    if case is None:
+        raise ValueError("Choose a case from Engineering evidence → Upstream verification cases.")
+    return {"concept_id": register["concept_id"], "document_id": register["document_id"],
+            "case": case, "evidence_url": "/files/base/dvpresults"}
 
 
 @mcp.tool(annotations=read_only)

@@ -37,6 +37,14 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def step_geometry_sha256(path):
+    # build123d writes an export timestamp in the STEP header.
+    _, separator, data = path.read_text(encoding="ascii").partition("\nDATA;\n")
+    if not separator:
+        raise ValueError(f"Missing STEP data section in {path.name}.")
+    return hashlib.sha256(data.encode("ascii")).hexdigest()
+
+
 def case_register(requirements_path, run_dir):
     requirements = json_from(requirements_path)
     dvp_path = run_dir / "m7_dvp/dvp_package.json"
@@ -49,6 +57,7 @@ def case_register(requirements_path, run_dir):
         raise ValueError("Invalid selected concept ID.")
     m8 = run_dir / "m8_cae"
     mesh_inputs = [m8 / f"{concept_id}_{kind}.inp" for kind in ("mesh", "sets")]
+    step = run_dir / "m4_concepts" / f"{concept_id}.step"
 
     document_cases = {}
     declared_cases = {}
@@ -108,7 +117,8 @@ def case_register(requirements_path, run_dir):
         "document_id": dvp["document_id"],
         "document_revision": requirements.get("revision"),
         "concept_id": concept_id,
-        "step_sha256": sha256(run_dir / "m4_concepts" / f"{concept_id}.step"),
+        "step_sha256": sha256(step),
+        "step_geometry_sha256": step_geometry_sha256(step),
         "mesh_input_sha256": {path.name: sha256(path) for path in mesh_inputs},
         "requirements_sha256": sha256(requirements_path),
         "dvp_sha256": sha256(dvp_path),

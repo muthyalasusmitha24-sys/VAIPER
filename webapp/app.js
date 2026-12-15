@@ -44,6 +44,42 @@ function renderFiles(artifacts) {
   }
 }
 
+function renderConceptManufacturing(model) {
+  const details = el("concept-manufacturing");
+  const panel = el("concept-manufacturing-details");
+  const report = model?.manufacturing;
+  details.hidden = !report;
+  panel.replaceChildren();
+  if (!report) return;
+  const line = value => {
+    const p = document.createElement("p");
+    p.textContent = value;
+    panel.append(p);
+  };
+  const {dfm, cost, basis} = report;
+  if (basis) line(basis.document_id + " Rev " + basis.revision);
+  line("Manufacturing checks · " + (dfm ? dfm.passed ? "Pass" : "Fail" : "Pending · regenerate the 3D preview"));
+  for (const message of [...(dfm?.violations || []), ...(dfm?.warnings || [])]) line(message);
+  line("Estimated cost · ₹" + cost.total_inr.toFixed(2) + " per foot" +
+    (basis ? " · ₹" + basis.cost_limit_inr + " target" + (cost.total_inr <= basis.cost_limit_inr ? "" : " exceeded") : ""));
+  const breakdown = [
+    ["Material after scrap credit", cost.material_inr], ["Tooling amortization", cost.tooling_amort_inr],
+    ["Stamping", cost.stamping_inr], ["Weld nut and welding", cost.weld_nut_inr],
+    ["E-coat", cost.ecoat_inr], ["Overhead and margin", cost.overhead_inr],
+  ];
+  line(breakdown.map(([name, value]) => name + " ₹" + value.toFixed(2)).join(" · "));
+  const dvp = workspace.upstream_dvp;
+  if (!dvp) return;
+  const matched = model.step_geometry_sha256 && model.step_geometry_sha256 === dvp.step_geometry_sha256;
+  line(matched ? "Saved project DVP evidence matches this geometry."
+    : "Saved project DVP evidence applies to " + dvp.concept_id + ". This geometry needs its own project results.");
+  const link = document.createElement("a");
+  link.href = "#upstream-dvp";
+  link.textContent = "Open upstream DVP cases";
+  link.onclick = () => { el("upstream-dvp").open = true; };
+  panel.append(link);
+}
+
 function renderUpstreamDvp(register) {
   if (!register?.cases.length) return;
   const details = el("upstream-dvp");
@@ -435,16 +471,22 @@ async function updateDimensions(event) {
 function renderBars(rows) {
   const list = el("variants");
   list.replaceChildren();
-  for (const row of rows) {
+  const conceptsOnly = el("ranking-scope").value === "concepts";
+  const visible = rows.filter(row => conceptsOnly ? row.concept_id : !row.concept_id);
+  for (const row of visible) {
     const item = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
     button.className = "bar-row";
     if (row.fixture) button.title = row.fixture;
-    button.setAttribute("aria-pressed", String(!selectedConcept() && !draftGeometry && row.id === shownVariant));
+    const design = activeDesign();
+    button.setAttribute("aria-pressed", String(row.concept_id
+      ? row.concept_id === design.concept_id && (row.preview_id ?? null) === design.preview_id
+      : !selectedConcept() && (draftGeometry ? row.preview_id === draftGeometry.id : row.id === shownVariant)));
     button.onclick = () => {
       if (row.comparison_only) {
         if (row.concept_id) {
+          if (!row.preview_id) conceptEdits.delete(row.concept_id);
           el("concept-select").value = row.concept_id;
           refreshModel();
         } else {
@@ -464,6 +506,7 @@ function renderBars(rows) {
     const title = document.createElement("strong"), info = document.createElement("small");
     title.textContent = row.preview_id && row.concept_id ? row.name + " (edited)" : row.name || row.id;
     info.textContent = (row.mass_kg*1000).toFixed(0) + " g"
+      + (row.cost_inr_per_foot == null ? "" : " · ₹" + row.cost_inr_per_foot.toFixed(2) + "/foot")
       + (row.displacement_mm == null ? "" : " · " + row.displacement_mm.toFixed(3) + " mm");
     label.append(title, info);
     const track = document.createElement("span");
@@ -483,22 +526,25 @@ function renderBars(rows) {
     }
     const score = document.createElement("span");
     score.className = "bar-score" + (row.excluded_by.length ? " is-excluded" : "");
-    score.textContent = row.score?.toFixed(3) ?? "Excluded";
+    score.textContent = row.score?.toFixed(3) ?? (row.analysis_pending && row.excluded_by.length === 1 ? "Solve needed" : "Excluded");
     button.append(label, track, score);
     item.append(button);
     list.append(item);
   }
+  const winner = visible.find(row => row.score !== undefined);
+  const label = metrics.map(key => (active.weights[key] * 100).toFixed(0) + "% " + key).join(" · ");
+  el("winner").textContent = winner
+    ? "Top scoring design · " + (winner.name || winner.thickness_mm + " mm sheet / " + winner.flange_mm + " mm flange") + " · " + label
+    : "No eligible design at this load.";
+  el("ranking-description").textContent = conceptsOnly
+    ? "Provisional comparison using the selected lateral demo load, upstream manufacturing checks, and INR per foot. Project DVP evidence is below."
+    : "Compare primary bracket variants using their demo fixture, shop checks, and cost assumptions.";
 }
 
 function renderRanking(data) {
   lastRanking = data;
   active = { profile: data.profile, load_n: data.load_n, weights: data.weights };
-  const winner = data.variants.find(row => row.score !== undefined);
   const canPackage = data.variants.some(row => row.score !== undefined && !row.comparison_only);
-  const label = metrics.map(key => (data.weights[key] * 100).toFixed(0) + "% " + key).join(" · ");
-  el("winner").textContent = winner
-    ? "Top scoring design · " + (winner.name || winner.thickness_mm + " mm sheet / " + winner.flange_mm + " mm flange") + " · " + label
-    : "No variant passes all checks at this load.";
   el("case-type").textContent = data.estimated ? "Estimated case" : "Solved case";
   el("load-note").textContent = data.estimated
     ? "Static values are interpolated. Strength uses the larger endpoint strain. Build packages at a solved endpoint."
@@ -707,6 +753,7 @@ async function boot() {
 el("dimensions").onsubmit = updateDimensions;
 el("restore-dimensions").onclick = restoreDimensions;
 el("ranking").onsubmit = event => { event.preventDefault(); void rerank(); };
+el("ranking-scope").onchange = () => { if (lastRanking) renderBars(shownCases); };
 el("load").oninput = () => {
   el("load-value").textContent = el("load").value + " N";
   showActiveBracket();
@@ -751,6 +798,8 @@ function refreshModel() {
   el("concept-dimensions").hidden = !concept;
   el("concept-step").hidden = !concept;
   el("concept-status").hidden = !concept;
+  el("ranking-scope").value = concept ? "concepts" : "primary";
+  renderConceptManufacturing(edit || concept);
   if (!concept) {
     if (lastRanking) renderRanking(lastRanking);
     return;
@@ -774,7 +823,6 @@ function refreshModel() {
   el("concept-step").href = edit?.step_url || "/concepts/" + concept.id + ".step";
   el("shown-variant").textContent = concept.name + " · " + data.size_mm.join(" × ") + " mm · " + data.mass_g + " g";
   showActiveBracket();
-  el("load-note").textContent = "Concept fixture: fixed bottom mounting faces, lateral load on the top track face. Ranking is a simulation comparison.";
   renderBars(shownCases);
   void rerank();
 }
@@ -794,8 +842,12 @@ el("concept-dimensions").onsubmit = async event => {
     .map(input => [input.name, input.valueAsNumber]));
   const feedback = el("concept-edit-status");
   if (!Object.keys(changes).length) {
-    feedback.textContent = "Change a dimension to update the preview.";
-    return;
+    if (!prior || prior.manufacturing?.dfm) {
+      feedback.textContent = "Change a dimension to update the preview.";
+      return;
+    }
+    const key = Object.keys(concept.editable_fields)[0];
+    changes[key] = base[key];
   }
   el("apply-concept").disabled = true;
   feedback.textContent = "Regenerating the CAD model…";

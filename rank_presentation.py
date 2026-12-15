@@ -70,17 +70,36 @@ def rank(candidates, checks, effective):
         failing = [r["requirement"] for r in checks if r["variant"] == c["id"] and r["outcome"] != "PASS"]
         if not c.get("comparison_only"):
             failing += [r["check"] for r in forming(c)["checks_mm"] if r["outcome"] != "PASS"]
-        row = {"id": c["id"], "mass_kg": c["mass_kg"], "cost_demo_units":
-               shop["fixed_operation_cost"] + c["mass_kg"]*shop["material_cost_per_kg"],
-               "excluded_by": failing}
+        project = c.get("manufacturing")
+        row = {"id": c["id"], "mass_kg": c["mass_kg"], "excluded_by": failing}
+        if project:
+            cost = project["cost"]["total_inr"]
+            row.update(manufacturing=project, cost_inr_per_foot=cost)
+            basis = project["basis"]
+            if basis is None:
+                row["excluded_by"].append("Upstream cost and mass limits pending")
+                output.append(row)
+                continue
+            cost_limit = basis["cost_limit_inr"]
+            mass_limit = basis["mass_limit_g"] / 1000
+            if not project["dfm"]:
+                failing.append("Upstream manufacturing checks pending")
+            elif not project["dfm"]["passed"]:
+                failing.extend(project["dfm"]["violations"])
+            if cost > cost_limit:
+                failing.append(f"Should-cost exceeds INR {cost_limit:g}/foot")
+        else:
+            cost = shop["fixed_operation_cost"] + c["mass_kg"] * shop["material_cost_per_kg"]
+            cost_limit, mass_limit = scale["cost_scale_demo_units"], scale["mass_scale_kg"]
+            row["cost_demo_units"] = cost
         if not failing:
             limits = c.get("limits") or inputs["profiles"][c["profile"]]
             utilization = max(c["static"]["displacement_mm"]/limits["displacement_limit_mm"],
                               c["static"]["von_mises_mpa"]/limits["stress_limit_mpa"],
                               limits["frequency_min_hz"]/c["modal"]["frequency_hz"],
                               c["strength"]["plastic_strain"]/limits["plastic_strain_limit"])
-            scores = {"mass": 1-c["mass_kg"]/scale["mass_scale_kg"],
-                      "cost": 1-row["cost_demo_units"]/scale["cost_scale_demo_units"],
+            scores = {"mass": 1-c["mass_kg"]/mass_limit,
+                      "cost": 1-cost/cost_limit,
                       "performance": (1-utilization)/scale["performance_slack"]}
             scores = {metric: min(1, max(0, value)) for metric, value in scores.items()}
             contribution = {metric: scores[metric]*effective[metric] for metric in scores}
