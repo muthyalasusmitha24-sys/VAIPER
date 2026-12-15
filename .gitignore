@@ -1,0 +1,21 @@
+/.codex/
+/.freecad-mcp-venv/
+/.venv/
+/.env
+/.env.*
+/FreeCAD_*-installer.exe
+__pycache__/
+*.pyc
+*.FCBak
+*.FCStd.*
+/presentation_run/geometry_previews/build-*/
+/presentation_run/web_jobs/
+*.tmp
+
+# Keep saved static fields for the viewer and compact metrics for every case.
+/presentation_run/**/modal/case.frd
+/presentation_run/**/strength/case.frd
+/presentation_run/**/surface-*.json
+/presentation_run/**/*.12d
+/presentation_run/**/*.cvg
+/presentation_run/**/spooles.out

@@ -1,0 +1,7 @@
+{
+  "assumptions": "Fixed assembly alignment and independent uniform per-axis errors on both parts.",
+  "trials": 10000,
+  "all_holes_fit_fraction": 0.9028,
+  "radial_clearance_mm": 1.0,
+  "registration_and_geometric_tolerances": "Pending actual mating geometry and engineer review"
+}

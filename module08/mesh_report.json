@@ -1,0 +1,41 @@
+{
+  "case": "Synthetic linear static",
+  "valid_solid": true,
+  "volume_mm3": 20673.982236861535,
+  "mesh_nodes": 14976,
+  "volume_elements": 7424,
+  "max_target_size_mm": 2.5,
+  "fixture_face": "Face2",
+  "force_face": "Face10",
+  "force_n": 500,
+  "force_direction": [
+    0,
+    1,
+    0
+  ],
+  "deck": "BracketMesh.inp",
+  "mesh_type": "C3D10 quadratic tetrahedra",
+  "validated_static_reaction_n": [
+    -3.046274e-10,
+    -500,
+    -1.651166e-09
+  ],
+  "static_solver_status": "Completed in CalculiX 2.23",
+  "remaining_validation": [
+    "Mesh refinement and convergence",
+    "Actual fixtures and hole connections",
+    "Weld-nut modeling",
+    "Approved load cases and elastic-plastic curve"
+  ],
+  "max_static_displacement_mm": 1.2774419873326948,
+  "max_nodal_von_mises_mpa": 283.62792754138195,
+  "modal_deck": "BracketModal.inp",
+  "modal_frequencies_hz": [
+    395.4886,
+    787.4963,
+    1456.366,
+    2375.569,
+    4619.685,
+    4813.013
+  ]
+}

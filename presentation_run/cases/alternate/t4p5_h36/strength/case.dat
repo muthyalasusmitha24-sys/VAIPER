@@ -1,0 +1,38 @@
+
+                        S T E P       1
+
+
+                                INCREMENT     1
+
+
+ total force (fx,fy,fz) for set FIXEDBASEEDGEFACE and time  0.2000000E+00
+
+       -7.462786E-11 -1.560000E+02  3.569837E-09
+
+                                INCREMENT     2
+
+
+ total force (fx,fy,fz) for set FIXEDBASEEDGEFACE and time  0.4000000E+00
+
+        5.474732E-12 -3.120000E+02 -7.049294E-11
+
+                                INCREMENT     3
+
+
+ total force (fx,fy,fz) for set FIXEDBASEEDGEFACE and time  0.6500000E+00
+
+       -7.691625E-12 -5.070000E+02 -4.131984E-11
+
+                                INCREMENT     4
+
+
+ total force (fx,fy,fz) for set FIXEDBASEEDGEFACE and time  0.9000000E+00
+
+        8.915890E-11 -7.020000E+02  8.905943E-11
+
+                                INCREMENT     5
+
+
+ total force (fx,fy,fz) for set FIXEDBASEEDGEFACE and time  0.1000000E+01
+
+       -8.559908E-11 -7.800000E+02 -1.100275E-11

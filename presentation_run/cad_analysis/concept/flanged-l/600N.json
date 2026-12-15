@@ -1,0 +1,107 @@
+{
+  "load_n": 600.0,
+  "strength_n": 780.0,
+  "mesh": {
+    "case": "Synthetic linear static",
+    "valid_solid": true,
+    "volume_mm3": 18070.0786728614,
+    "mesh_nodes": 13466,
+    "volume_elements": 6426,
+    "max_target_size_mm": 3.0,
+    "fixture_face": [
+      "Face4"
+    ],
+    "force_face": [
+      "Face10"
+    ],
+    "force_n": 500,
+    "force_direction": [
+      0,
+      1,
+      0
+    ],
+    "deck": "BracketMesh.inp"
+  },
+  "cad_sha256": "af184abc826d20c435ecbbea620e196ec134e40d47d272f630ebb2c531ab8ea4",
+  "mass_kg": 0.14185011758196198,
+  "fixture": "Fixed bottom mounting faces, lateral load on top track face",
+  "static": {
+    "displacement_mm": 1.0608082686070088,
+    "von_mises_mpa": 272.671210719183,
+    "hotspot_node": 5437,
+    "hotspot_xyz_mm": [
+      2.12871,
+      25.886,
+      3.37865
+    ],
+    "reaction_n": [
+      -3.437159e-09,
+      -600.0,
+      -1.286937e-09
+    ],
+    "deck_sha256": "30db520964522a7cc7dcffc533cb5a67f350988cc4d62d44c823a929898de691",
+    "evidence": "presentation_run\\cad_analysis\\concept\\flanged-l\\cases\\600N\\cad\\static",
+    "solver": "CalculiX 2.23"
+  },
+  "modal": {
+    "frequency_hz": 310.1978,
+    "frequencies_hz": [
+      310.1978,
+      650.2132,
+      983.0763,
+      2058.875,
+      3634.056,
+      4013.089
+    ],
+    "deck_sha256": "25ae043445b9553d4fffc0ac980f6d628a07265944289055c4c609fdb9d9df35",
+    "evidence": "presentation_run\\cad_analysis\\concept\\flanged-l\\cases\\shared\\cad\\modal",
+    "solver": "CalculiX 2.23"
+  },
+  "strength": {
+    "displacement_mm": 1.3832093203958684,
+    "von_mises_mpa": 345.79327135991565,
+    "hotspot_node": 5437,
+    "hotspot_xyz_mm": [
+      2.12871,
+      25.886,
+      3.37865
+    ],
+    "reaction_n": [
+      -6.867187e-08,
+      -780.0,
+      1.579399e-08
+    ],
+    "plastic_strain": 6.06129e-05,
+    "load_displacement": [
+      {
+        "force_n": 156.0,
+        "max_displacement_mm": 0.27585969952533845
+      },
+      {
+        "force_n": 312.0,
+        "max_displacement_mm": 0.552471098190204
+      },
+      {
+        "force_n": 507.0,
+        "max_displacement_mm": 0.898522727735921
+      },
+      {
+        "force_n": 702.0,
+        "max_displacement_mm": 1.2445729816463156
+      },
+      {
+        "force_n": 780.0,
+        "max_displacement_mm": 1.3832093203958684
+      }
+    ],
+    "deck_sha256": "b4653e7f21b487966f3626d9e86c91224d8ca5e9f5225d3f593e6f60b2447147",
+    "evidence": "presentation_run\\cad_analysis\\concept\\flanged-l\\cases\\600N\\cad\\strength",
+    "solver": "CalculiX 2.23"
+  },
+  "limits": {
+    "displacement_limit_mm": 0.5,
+    "stress_limit_mpa": 250,
+    "frequency_min_hz": 300,
+    "plastic_strain_limit": 0.01
+  }
+}

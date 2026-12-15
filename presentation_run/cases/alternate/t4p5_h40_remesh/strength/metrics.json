@@ -1,0 +1,41 @@
+{
+  "displacement_mm": 0.7282872876942486,
+  "von_mises_mpa": 225.93526142195645,
+  "hotspot_node": 410,
+  "hotspot_xyz_mm": [
+    15.0,
+    22.0,
+    4.5
+  ],
+  "reaction_n": [
+    -9.627854e-13,
+    -780.0,
+    -4.066436e-11
+  ],
+  "plastic_strain": 0.0,
+  "load_displacement": [
+    {
+      "force_n": 156.0,
+      "max_displacement_mm": 0.14508585213941752
+    },
+    {
+      "force_n": 312.0,
+      "max_displacement_mm": 0.290469675869706
+    },
+    {
+      "force_n": 507.0,
+      "max_displacement_mm": 0.4725896455082294
+    },
+    {
+      "force_n": 702.0,
+      "max_displacement_mm": 0.6551448567902624
+    },
+    {
+      "force_n": 780.0,
+      "max_displacement_mm": 0.7282872876942486
+    }
+  ],
+  "deck_sha256": "049e752ec22326c0fa29bdc63d8f00005ae6cdcf1bb17b6e2c17c63e27e6e8e6",
+  "evidence": "presentation_run\\cases\\alternate\\t4p5_h40_remesh\\strength",
+  "solver": "CalculiX 2.23"
+}

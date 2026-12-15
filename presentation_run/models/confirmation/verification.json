@@ -1,0 +1,103 @@
+{
+  "variant": "t5p5_h40",
+  "mesh": {
+    "case": "Synthetic linear static",
+    "valid_solid": true,
+    "volume_mm3": 38766.238747316704,
+    "mesh_nodes": 36477,
+    "volume_elements": 20327,
+    "max_target_size_mm": 2.0,
+    "fixture_face": "Face2",
+    "force_face": "Face10",
+    "force_n": 500,
+    "force_direction": [
+      0,
+      1,
+      0
+    ],
+    "deck": "BracketMesh.inp"
+  },
+  "static_force_n": 600,
+  "strength_force_n": 780,
+  "thickness_mm": 5.5,
+  "yield_reference_mpa": 250,
+  "static": {
+    "displacement_mm": 0.2977381807426463,
+    "von_mises_mpa": 119.10945686673722,
+    "hotspot_node": 20,
+    "hotspot_xyz_mm": [
+      25.0,
+      22.0,
+      5.5
+    ],
+    "reaction_n": [
+      -8.871928e-10,
+      -600.0,
+      4.413898e-09
+    ],
+    "deck_sha256": "6906a258486c50f6424bb1ef8502d319697802c15907f91241e51438fcde680e",
+    "evidence": "presentation_run\\cases\\confirmation\\confirmation\\static",
+    "solver": "CalculiX 2.23"
+  },
+  "modal": {
+    "frequency_hz": 696.8709,
+    "frequencies_hz": [
+      696.8709,
+      1332.69,
+      2335.653,
+      3742.033,
+      7017.404,
+      7610.977
+    ],
+    "deck_sha256": "67085f910bd7b414e70fe56a4a0572ca7172ee0a5cab60dc4c8e790f3b79a5b3",
+    "evidence": "presentation_run\\cases\\confirmation\\confirmation\\modal",
+    "solver": "CalculiX 2.23"
+  },
+  "strength": {
+    "displacement_mm": 0.38810125474542967,
+    "von_mises_mpa": 155.29906508083363,
+    "hotspot_node": 20,
+    "hotspot_xyz_mm": [
+      25.0,
+      22.0,
+      5.5
+    ],
+    "reaction_n": [
+      -6.054779e-11,
+      -780.0,
+      3.026912e-12
+    ],
+    "plastic_strain": 0.0,
+    "load_displacement": [
+      {
+        "force_n": 156.0,
+        "max_displacement_mm": 0.07745363017865313
+      },
+      {
+        "force_n": 312.0,
+        "max_displacement_mm": 0.15499169535911314
+      },
+      {
+        "force_n": 507.0,
+        "max_displacement_mm": 0.2520307657016983
+      },
+      {
+        "force_n": 702.0,
+        "max_displacement_mm": 0.34919880199185016
+      },
+      {
+        "force_n": 780.0,
+        "max_displacement_mm": 0.38810125474542967
+      }
+    ],
+    "deck_sha256": "5cadc4c4d236dabc3f35168d3de02f76ed676b65ee3d9cdaa3cb91a047cd5cc6",
+    "evidence": "presentation_run\\cases\\confirmation\\confirmation\\strength",
+    "solver": "CalculiX 2.23"
+  },
+  "passes": {
+    "static_deflection": true,
+    "static_stress": true,
+    "first_frequency": true,
+    "equivalent_plastic_strain": true
+  }
+}

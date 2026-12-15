@@ -1,0 +1,61 @@
+{
+  "status": "DEMONSTRATOR - SYNTHETIC ASSUMPTIONS",
+  "candidate": "t5p5_h40",
+  "step_sha256": "bfe130522a8f0f2d8aca5b35b0669a16a30da41c298c03d5716a6bfa92c3ab46",
+  "nominal_bracket_plate_interference_mm3": [
+    0.0,
+    0.0
+  ],
+  "fasteners": [
+    {
+      "interface": "floor",
+      "x_mm": 20.0,
+      "bolt_bracket_interference_mm3": 0.0,
+      "approach_interference_mm3": 0.0,
+      "outcome": "PASS"
+    },
+    {
+      "interface": "seat track",
+      "x_mm": 20.0,
+      "bolt_bracket_interference_mm3": 0.0,
+      "approach_interference_mm3": 0.0,
+      "outcome": "PASS"
+    },
+    {
+      "interface": "floor",
+      "x_mm": 60.0,
+      "bolt_bracket_interference_mm3": 0.0,
+      "approach_interference_mm3": 0.0,
+      "outcome": "PASS"
+    },
+    {
+      "interface": "seat track",
+      "x_mm": 60.0,
+      "bolt_bracket_interference_mm3": 0.0,
+      "approach_interference_mm3": 0.0,
+      "outcome": "PASS"
+    }
+  ],
+  "weld_nut_envelope_interference_mm3": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "orientation": {
+    "floor_reversed_180_degrees": {
+      "hole_row_mismatch_mm": 16.0,
+      "max_rigid_alignment_radial_clearance_mm": 1.0,
+      "fits_at_fixed_demo_datums": false
+    },
+    "left_right_mirror": "Symmetric hole pairs provide no left-right key.",
+    "disposition": "Confirm the permitted orientations and add a locating feature or assembly fixture if required."
+  },
+  "assembly_sequence": [
+    "Position the floor and seat-track mating interfaces.",
+    "Align the bracket hole pairs with the mating features.",
+    "Check weld-nut position before inserting each bolt.",
+    "Insert bolts along the demonstrated tool axes and use the approved joining specification."
+  ],
+  "hardware_note": "Solids represent sample envelopes. Threads, weld projections and clamp load are outside this demo assembly."
+}

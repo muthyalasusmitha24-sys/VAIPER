@@ -1,0 +1,14 @@
+{
+  "tool_envelope_radius_mm": 9,
+  "minimum_in_plane_flange_clearance_mm": 4,
+  "sequence": [
+    "Position bracket at floor interface",
+    "Align seat-track interface",
+    "Install fasteners and tighten per approved specification"
+  ],
+  "open_checks": [
+    "Mating CAD and 3D tool access",
+    "Weld-nut catalog and placement",
+    "Orientation and handedness"
+  ]
+}

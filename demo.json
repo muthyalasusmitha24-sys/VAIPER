@@ -1,0 +1,21 @@
+{
+  "width_mm": 80,
+  "base_mm": 60,
+  "flanges_mm": [35, 40, 45],
+  "thicknesses_mm": [2, 2.5, 3],
+  "inside_radius_mm": 3,
+  "k_factor": 0.42,
+  "hole_diameter_mm": 10,
+  "hole_pitch_mm": 40,
+  "hole_height_mm": 22,
+  "youngs_modulus_mpa": 210000,
+  "yield_mpa": 250,
+  "density_kg_mm3": 0.00000785,
+  "demo_load_n": 500,
+  "demo_max_deflection_mm": 0.5,
+  "sheet_mm": [1000, 500],
+  "nest_gap_mm": 5,
+  "tool_clearance_radius_mm": 9,
+  "mating_bolt_diameter_mm": 8,
+  "hole_position_tolerance_mm": 0.5
+}

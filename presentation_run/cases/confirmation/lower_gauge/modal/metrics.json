@@ -1,0 +1,14 @@
+{
+  "frequency_hz": 658.1824,
+  "frequencies_hz": [
+    658.1824,
+    1261.912,
+    2206.334,
+    3553.861,
+    6948.016,
+    7248.094
+  ],
+  "deck_sha256": "9c7110041923c529bd5e0de3a818714a3ae6b7e8e362a3e3d5173f81a62b908e",
+  "evidence": "presentation_run\\cases\\confirmation\\lower_gauge\\modal",
+  "solver": "CalculiX 2.23"
+}

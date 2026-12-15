@@ -1,0 +1,14 @@
+{
+  "frequency_hz": 558.4943,
+  "frequencies_hz": [
+    558.4943,
+    1078.753,
+    1874.688,
+    3064.374,
+    6288.797,
+    6686.552
+  ],
+  "deck_sha256": "612637a861387db0357e447aef248ec9e1a35ba327e787fbf2993d2c5cce8456",
+  "evidence": "presentation_run\\cases\\shared\\t4p5_h40_remesh\\modal",
+  "solver": "CalculiX 2.23"
+}

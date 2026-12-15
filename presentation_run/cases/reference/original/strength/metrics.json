@@ -1,0 +1,41 @@
+{
+  "displacement_mm": 1.6920318082615442,
+  "von_mises_mpa": 317.7425840541012,
+  "hotspot_node": 162,
+  "hotspot_xyz_mm": [
+    55.0,
+    22.0,
+    0.0
+  ],
+  "reaction_n": [
+    1.197593e-10,
+    -650.0,
+    3.542553e-10
+  ],
+  "plastic_strain": 0.000534755,
+  "load_displacement": [
+    {
+      "force_n": 130.0,
+      "max_displacement_mm": 0.33385515259246445
+    },
+    {
+      "force_n": 260.0,
+      "max_displacement_mm": 0.6704004212275526
+    },
+    {
+      "force_n": 422.5,
+      "max_displacement_mm": 1.0934325526045168
+    },
+    {
+      "force_n": 585.0,
+      "max_displacement_mm": 1.5197870215067768
+    },
+    {
+      "force_n": 650.0,
+      "max_displacement_mm": 1.6920318082615442
+    }
+  ],
+  "deck_sha256": "cad73072545d541d225e1e2d370030114c0087a34efe7f883b684107ffd16e4b",
+  "evidence": "presentation_run\\cases\\reference\\original\\strength",
+  "solver": "CalculiX 2.23"
+}

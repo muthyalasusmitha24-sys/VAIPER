@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAIPER | Design trade-offs</title>
+<style>
+body{background:#f3f5f2;color:#172421;font:16px system-ui;margin:0}main{max-width:1100px;margin:auto;padding:40px 24px}header{border-bottom:1px solid #b1c1b9;padding-bottom:24px}h1{font-size:clamp(30px,6vw,56px);margin:8px 0}a{color:#015e4c}.controls{display:flex;flex-wrap:wrap;gap:18px;margin:24px 0}label{display:grid;gap:6px;font-size:.875rem}input,select{font:inherit;border:1px solid #849890;border-radius:5px;background:white;padding:8px;width:130px;box-sizing:border-box}table{border-collapse:collapse;width:100%;background:white}th,td{padding:10px;text-align:left;border-bottom:1px solid #dfe8e2}th{background:#dcebe4}.scroll{overflow:auto}small{color:#445b52}output{display:block;margin:15px 0;font-weight:650}.blocked{color:#823e29}.bar{height:5px;background:#217a62;border-radius:4px;margin-top:3px}
+</style>
+<main>
+<header><small>VAIPER SEAT BRACKET · SYNTHETIC DEMONSTRATOR</small>
+<h1>Design trade-offs</h1>
+<p>Adjust the weights to rank variants that satisfy the demo constraints.</p>
+<a href="README.md">Engineering evidence</a> · <a href="RTM.csv">Requirement results</a> · <a href="decisions/reference/performance_first/M13_bracket_draft.pdf">Draft drawing</a>
+</header>
+<div class="controls">
+<label>Load profile<select id="profile"></select></label>
+<label>Preference preset<select id="preset"><option value="performance_first">Performance first</option><option value="mass_first">Mass first</option><option value="custom">Custom</option></select></label>
+<label>Mass weight<input id="mass" type="number" min="0" step="0.05"></label>
+<label>Performance weight<input id="performance" type="number" min="0" step="0.05"></label>
+<label>Cost weight<input id="cost" type="number" min="0" step="0.05"></label>
+</div>
+<output id="status" aria-live="polite"></output>
+<div class="scroll"><table>
+<thead><tr><th>Variant</th><th>Mass (g)</th><th>Movement (mm)</th><th>First mode (Hz)</th><th>Cost (demo units)</th><th>Score</th><th>Eligibility</th></tr></thead>
+<tbody id="results"></tbody></table></div>
+<script type="application/json" id="data">__VAIPER_RESULTS__</script>
+<script>
+const data = JSON.parse(document.querySelector("#data").textContent);
+const input = id => document.getElementById(id);
+const metrics = ["mass", "performance", "cost"];
+for(const label of Object.keys(data.profiles)) input("profile").add(new Option(label, label));
+const score = (row, weights) => row.normalized
+  ? metrics.reduce((total, key) => total + weights[key] * row.normalized[key], 0)
+  : null;
+function render() {
+  const raw = Object.fromEntries(metrics.map(key => [key, input(key).valueAsNumber]));
+  const total = Object.values(raw).reduce((a,b) => a+b, 0);
+  const body = input("results");
+  body.replaceChildren();
+  if(!Number.isFinite(total) || total <= 0 || Object.values(raw).some(n => n < 0)) {
+    input("status").textContent = "Enter nonnegative weights with at least one positive value.";
+    return;
+  }
+  const weights = Object.fromEntries(metrics.map(key => [key, raw[key] / total]));
+  const rows = data.profiles[input("profile").value]
+    .map(row => ({...row, score: score(row, weights)}))
+    .sort((a,b) => (b.score ?? -1) - (a.score ?? -1) || a.id.localeCompare(b.id));
+  const winner = rows[0].score === null ? "No eligible variant" : "Highest-ranked variant: " + rows[0].id;
+  const share = metrics.map(key => key + " " + (weights[key]*100).toFixed(0) + "%").join(", ");
+  input("status").textContent = winner + " · " + share;
+  for(const row of rows) {
+    const tr = body.insertRow();
+    const contents = [row.id, (row.mass_kg*1000).toFixed(1), row.displacement_mm?.toFixed(3) ?? "—",
+      row.frequency_hz?.toFixed(1) ?? "—", row.cost_demo_units.toFixed(2), row.score?.toFixed(3) ?? "—",
+      row.excluded_by.length ? row.excluded_by.join(", ") : "Feasible"];
+    for(const value of contents) tr.insertCell().textContent = value;
+    if(row.score !== null) {
+      const bar = document.createElement("div");
+      bar.className = "bar";
+      bar.style.width = Math.round(row.score*100) + "%";
+      tr.cells[5].append(bar);
+      tr.cells[5].title = metrics.map(key =>
+        key + " contribution " + (weights[key]*row.normalized[key]).toFixed(3)).join(", ");
+    } else tr.cells[6].className = "blocked";
+  }
+}
+function preset() {
+  const current = data.preferences[input("preset").value];
+  if(current) for(const key of metrics) input(key).value = current[key];
+  render();
+}
+for(const key of metrics) input(key).oninput = () => { input("preset").value = "custom"; render(); };
+input("profile").onchange = render;
+input("preset").onchange = preset;
+preset();
+</script>
+</main>

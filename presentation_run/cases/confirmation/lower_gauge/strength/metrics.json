@@ -1,0 +1,41 @@
+{
+  "displacement_mm": 0.4561393905920355,
+  "von_mises_mpa": 173.90984683258117,
+  "hotspot_node": 20,
+  "hotspot_xyz_mm": [
+    25.0,
+    22.0,
+    5.225
+  ],
+  "reaction_n": [
+    1.899392e-11,
+    -780.0,
+    1.84972e-11
+  ],
+  "plastic_strain": 0.0,
+  "load_displacement": [
+    {
+      "force_n": 156.0,
+      "max_displacement_mm": 0.09099946346970757
+    },
+    {
+      "force_n": 312.0,
+      "max_displacement_mm": 0.18211535236889162
+    },
+    {
+      "force_n": 507.0,
+      "max_displacement_mm": 0.2961683118253482
+    },
+    {
+      "force_n": 702.0,
+      "max_displacement_mm": 0.4103984884063089
+    },
+    {
+      "force_n": 780.0,
+      "max_displacement_mm": 0.4561393905920355
+    }
+  ],
+  "deck_sha256": "fbbd2337e6aa78ace082f8422241179eef2e2129772af19db65395a3eadd57f6",
+  "evidence": "presentation_run\\cases\\confirmation\\lower_gauge\\strength",
+  "solver": "CalculiX 2.23"
+}

@@ -1,0 +1,18 @@
+{
+  "displacement_mm": 0.2977381807426463,
+  "von_mises_mpa": 119.10945686673722,
+  "hotspot_node": 20,
+  "hotspot_xyz_mm": [
+    25.0,
+    22.0,
+    5.5
+  ],
+  "reaction_n": [
+    -8.871928e-10,
+    -600.0,
+    4.413898e-09
+  ],
+  "deck_sha256": "6906a258486c50f6424bb1ef8502d319697802c15907f91241e51438fcde680e",
+  "evidence": "presentation_run\\cases\\confirmation\\confirmation\\static",
+  "solver": "CalculiX 2.23"
+}

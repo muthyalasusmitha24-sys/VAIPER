@@ -1,0 +1,108 @@
+{
+  "load_n": 500.0,
+  "strength_n": 650.0,
+  "mesh": {
+    "case": "Synthetic linear static",
+    "valid_solid": true,
+    "source_step_sha256": "7f0b46b642ea05ccf2f93b1a25332bbe481302117d93bf8804671182214480c3",
+    "volume_mm3": 29679.70658237743,
+    "mesh_nodes": 20856,
+    "volume_elements": 10116,
+    "max_target_size_mm": 3.0,
+    "fixture_face": [
+      "Face22"
+    ],
+    "force_face": [
+      "Face13"
+    ],
+    "force_n": 500,
+    "force_direction": [
+      0,
+      1,
+      0
+    ],
+    "deck": "BracketMesh.inp"
+  },
+  "cad_sha256": "7f0b46b642ea05ccf2f93b1a25332bbe481302117d93bf8804671182214480c3",
+  "mass_kg": 0.2329856966716628,
+  "fixture": "Fixed bottom mounting faces, lateral load on top track face",
+  "static": {
+    "displacement_mm": 0.032511749098748904,
+    "von_mises_mpa": 78.64757935353319,
+    "hotspot_node": 42,
+    "hotspot_xyz_mm": [
+      1.25,
+      -28.0,
+      35.25
+    ],
+    "reaction_n": [
+      -8.595027e-11,
+      -500.0,
+      4.27323e-10
+    ],
+    "deck_sha256": "4093e1cc775b4f1b14119f5444825f6a41977a5e2b7b7f9c2591b0511e26eaef",
+    "evidence": "presentation_run\\cad_analysis\\concept\\gusseted-l\\cases\\500N\\cad\\static",
+    "solver": "CalculiX 2.23"
+  },
+  "modal": {
+    "frequency_hz": 2097.056,
+    "frequencies_hz": [
+      2097.056,
+      2212.361,
+      2762.771,
+      3221.186,
+      3313.053,
+      3398.923
+    ],
+    "deck_sha256": "0414d55f20437d47116776674ba8dcbe6c631ce42b3524ed24760212e627df78",
+    "evidence": "presentation_run\\cad_analysis\\concept\\gusseted-l\\cases\\shared\\cad\\modal",
+    "solver": "CalculiX 2.23"
+  },
+  "strength": {
+    "displacement_mm": 0.042276892254871336,
+    "von_mises_mpa": 102.29580895765966,
+    "hotspot_node": 42,
+    "hotspot_xyz_mm": [
+      1.25,
+      -28.0,
+      35.25
+    ],
+    "reaction_n": [
+      6.90966e-11,
+      -650.0,
+      -1.463958e-10
+    ],
+    "plastic_strain": 0.0,
+    "load_displacement": [
+      {
+        "force_n": 130.0,
+        "max_displacement_mm": 0.008453527573084506
+      },
+      {
+        "force_n": 260.0,
+        "max_displacement_mm": 0.016907977785548454
+      },
+      {
+        "force_n": 422.5,
+        "max_displacement_mm": 0.02747733060288062
+      },
+      {
+        "force_n": 585.0,
+        "max_displacement_mm": 0.03804807212606179
+      },
+      {
+        "force_n": 650.0,
+        "max_displacement_mm": 0.042276892254871336
+      }
+    ],
+    "deck_sha256": "0442ebd622faaa696f07087df24f945f60efed989d177ee54650ea4bab3d9ea2",
+    "evidence": "presentation_run\\cad_analysis\\concept\\gusseted-l\\cases\\500N\\cad\\strength",
+    "solver": "CalculiX 2.23"
+  },
+  "limits": {
+    "displacement_limit_mm": 0.5,
+    "stress_limit_mpa": 250,
+    "frequency_min_hz": 300,
+    "plastic_strain_limit": 0.01
+  }
+}

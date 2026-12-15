@@ -1,0 +1,22 @@
+{
+  "material": {"density_tonne_mm3": 7.85e-9, "plastic_curve_mpa_strain": [[250, 0], [280, 0.01], [310, 0.05], [350, 0.15]]},
+  "preferences": {
+    "performance_first": {"mass": 0.10, "performance": 0.80, "cost": 0.10},
+    "mass_first": {"mass": 0.70, "performance": 0.20, "cost": 0.10}
+  },
+  "profiles": {
+    "reference": {"static_n": 500, "strength_n": 650, "displacement_limit_mm": 0.5, "stress_limit_mpa": 250, "frequency_min_hz": 300, "plastic_strain_limit": 0.01},
+    "alternate": {"static_n": 600, "strength_n": 780, "displacement_limit_mm": 0.5, "stress_limit_mpa": 250, "frequency_min_hz": 300, "plastic_strain_limit": 0.01}
+  },
+  "shop": {"sheet_mm": [1000, 500], "k_factor": 0.42, "minimum_ligament_thickness_multiple": 1.5, "minimum_radius_thickness_multiple": 0.5, "min_flange_mm": 25, "hole_position_variation_mm": 0.35, "bolt_diameter_mm": 8, "tool_radius_mm": 8, "material_cost_per_kg": 90, "fixed_operation_cost": 14},
+  "scoring": {"mass_scale_kg": 0.4, "cost_scale_demo_units": 55, "performance_slack": 0.75},
+  "variants": [
+    {"id": "original", "model": "module09/refined_2mm", "thickness_mm": 3, "flange_mm": 35},
+    {"id": "t4_h35", "model": "presentation_run/models/t4_h35", "thickness_mm": 4, "flange_mm": 35},
+    {"id": "t4p5_h36", "model": "module09/trial_4p5mm", "thickness_mm": 4.5, "flange_mm": 36},
+    {"id": "t4p5_h40_remesh", "model": "presentation_run/models/t4p5_h40_remesh", "thickness_mm": 4.5, "flange_mm": 40},
+    {"id": "t5_h40", "model": "presentation_run/models/t5_h40", "thickness_mm": 5, "flange_mm": 40},
+    {"id": "t5p5_h40", "model": "presentation_run/models/t5p5_h40", "thickness_mm": 5.5, "flange_mm": 40}
+  ]
+}
+

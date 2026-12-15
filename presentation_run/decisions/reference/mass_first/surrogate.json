@@ -1,0 +1,81 @@
+{
+  "method": "Inverse squared distance on thickness and flange height",
+  "domain_range_mm": [
+    2.5,
+    5
+  ],
+  "validation": "Leave one variant out",
+  "training_points": [
+    {
+      "thickness_mm": 3,
+      "flange_mm": 35,
+      "displacement_mm": 1.281414920137593
+    },
+    {
+      "thickness_mm": 4,
+      "flange_mm": 35,
+      "displacement_mm": 0.5244780018013744
+    },
+    {
+      "thickness_mm": 4.5,
+      "flange_mm": 36,
+      "displacement_mm": 0.383434008391064
+    },
+    {
+      "thickness_mm": 4.5,
+      "flange_mm": 40,
+      "displacement_mm": 0.4645735801119915
+    },
+    {
+      "thickness_mm": 5,
+      "flange_mm": 40,
+      "displacement_mm": 0.33653091669039215
+    },
+    {
+      "thickness_mm": 5.5,
+      "flange_mm": 40,
+      "displacement_mm": 0.24957360613099314
+    }
+  ],
+  "mae_mm": 0.23688026805637644,
+  "max_error_mm": 0.8181647009553419,
+  "held_out": [
+    {
+      "id": "original",
+      "predicted_mm": 0.4632502191822512,
+      "actual_mm": 1.281414920137593,
+      "absolute_error_mm": 0.8181647009553419
+    },
+    {
+      "id": "t4_h35",
+      "predicted_mm": 0.6439607671084158,
+      "actual_mm": 0.5244780018013744,
+      "absolute_error_mm": 0.11948276530704138
+    },
+    {
+      "id": "t4p5_h36",
+      "predicted_mm": 0.5856050555055343,
+      "actual_mm": 0.383434008391064,
+      "absolute_error_mm": 0.20217104711447031
+    },
+    {
+      "id": "t4p5_h40_remesh",
+      "predicted_mm": 0.34827524380879865,
+      "actual_mm": 0.4645735801119915,
+      "absolute_error_mm": 0.11629833630319286
+    },
+    {
+      "id": "t5_h40",
+      "predicted_mm": 0.3711776389297936,
+      "actual_mm": 0.33653091669039215,
+      "absolute_error_mm": 0.03464672223940146
+    },
+    {
+      "id": "t5p5_h40",
+      "predicted_mm": 0.38009164254980393,
+      "actual_mm": 0.24957360613099314,
+      "absolute_error_mm": 0.1305180364188108
+    }
+  ],
+  "use": "Demonstration only. Ranking and feasibility use actual solver outputs."
+}

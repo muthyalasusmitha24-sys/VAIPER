@@ -1,0 +1,41 @@
+{
+  "displacement_mm": 0.32516735222733517,
+  "von_mises_mpa": 128.09402918871018,
+  "hotspot_node": 3750,
+  "hotspot_xyz_mm": [
+    15.0,
+    22.0,
+    5.5
+  ],
+  "reaction_n": [
+    -2.760103e-11,
+    -650.0,
+    1.02979e-10
+  ],
+  "plastic_strain": 0.0,
+  "load_displacement": [
+    {
+      "force_n": 130.0,
+      "max_displacement_mm": 0.0649181026537484
+    },
+    {
+      "force_n": 260.0,
+      "max_displacement_mm": 0.12989405683215324
+    },
+    {
+      "force_n": 422.5,
+      "max_displacement_mm": 0.21119555825744177
+    },
+    {
+      "force_n": 585.0,
+      "max_displacement_mm": 0.2925859309354524
+    },
+    {
+      "force_n": 650.0,
+      "max_displacement_mm": 0.32516735222733517
+    }
+  ],
+  "deck_sha256": "936d18b97a66c2e675cbe33aab5d68c493467b118a76b3a2606b9941bd189bc3",
+  "evidence": "presentation_run\\cases\\reference\\t5p5_h40\\strength",
+  "solver": "CalculiX 2.23"
+}

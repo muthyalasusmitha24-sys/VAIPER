@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAIPER Engineering Workspace</title>
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.min.js"}}</script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">V</span> VAIPER</a>
+  <nav aria-label="Workspace"><a href="#tradeoffs">Design study</a><a href="#evidence">Evidence</a><a href="#assistant">Assistant</a></nav>
+  <span class="environment"><i></i> Synthetic demonstrator</span>
+</header>
+<main>
+  <div class="heading">
+    <div><p class="eyebrow">ENGINEERING WORKSPACE</p><h1>Seat bracket design review</h1><p>Explore bracket loading, compare designs, and prepare a draft CAD package.</p></div>
+    <button type="button" class="primary" id="package" disabled>Build draft package</button>
+  </div>
+  <div class="layout">
+    <div class="workspace">
+      <section class="card" id="tradeoffs">
+        <div class="section-head"><div><h2 id="viewer-title">Bracket loading</h2><p id="viewer-description">Static load on the flange tip with the base edge held fixed.</p></div><span id="case-type" class="case-label"></span></div>
+        <div class="cad-model-picker">
+          <label for="concept-select">CAD model<select id="concept-select"><option value="">Primary bracket</option></select></label>
+          <a id="concept-step" class="secondary" hidden>Download STEP</a>
+          <button id="run-analysis" class="secondary" type="button" hidden>Run analysis</button>
+        </div>
+        <div class="load-control" id="load-control">
+          <label for="load"><span>Applied load</span><output id="load-value" for="load">500 N</output></label>
+          <input type="range" id="load" min="500" max="600" step="1" value="500" disabled>
+          <div class="endpoints"><span id="load-min">500 N</span><span id="load-max">600 N</span></div>
+        </div>
+        <div class="load-figure">
+          <div class="viewer-tools" id="viewer-tools" hidden>
+            <span>Drag to rotate · Scroll to zoom · Right-drag to pan</span>
+            <div class="view-buttons" aria-label="Standard views">
+              <button type="button" data-view="Iso">Reset view</button>
+              <button type="button" data-view="Front">Front</button>
+              <button type="button" data-view="Top">Top</button>
+              <button type="button" data-view="Bottom">Bottom</button>
+              <button type="button" data-view="Side">Side</button>
+            </div>
+          </div>
+          <div class="result-controls" id="result-controls" hidden>
+            <label for="result-mode">Display<select id="result-mode">
+              <option value="geometry">CAD geometry</option>
+              <option value="stress">Von Mises stress</option>
+              <option value="displacement">Displacement</option>
+            </select></label>
+            <label for="deformation-scale" id="deformation-control" hidden>
+              <span>Deformation scale <output id="deformation-value">×10</output></span>
+              <input type="range" id="deformation-scale" min="0" max="50" value="10" step="1">
+            </label>
+          </div>
+          <div class="cad-viewport" id="cad-viewport">
+            <p id="concept-status" class="concept-status" role="status" hidden></p>
+            <canvas id="bracket" width="680" height="324" role="img" aria-label="Bracket loading diagram"></canvas>
+            <span id="force-label" class="force-label" hidden></span>
+          </div>
+          <div class="result-legend" id="result-legend" hidden>
+            <strong id="result-title"></strong>
+            <div class="result-ramp" aria-hidden="true"></div>
+            <div class="result-range"><span id="result-min"></span><span id="result-mid"></span><span id="result-max"></span></div>
+          </div>
+          <p id="result-feedback" class="result-feedback" role="status" hidden></p>
+          <div class="figure-legend">
+            <span id="load-legend"><i class="key force"></i> <span id="load-key">Applied force</span> · <i class="key support"></i> <span id="support-key">Fixed support</span></span>
+            <strong id="shown-variant"></strong>
+          </div>
+        </div>
+        <p id="analysis-status" class="load-note" role="status" hidden></p>
+        <p id="load-note" class="load-note" aria-live="polite"></p>
+        <details class="dimension-editor" id="dimension-editor">
+          <summary>Edit bracket dimensions</summary>
+          <form id="dimensions">
+            <div class="dimension-fields">
+              <label>Width (mm)<input type="number" name="width_mm" step="any" min="0.01" required></label>
+              <label>Base length (mm)<input type="number" name="base_mm" step="any" min="0.01" required></label>
+              <label>Flange height (mm)<input type="number" name="flange_mm" step="any" min="0.01" required></label>
+              <label>Sheet thickness (mm)<input type="number" name="thickness_mm" step="any" min="0.01" required></label>
+              <label>Inside bend radius (mm)<input type="number" name="inside_radius_mm" step="any" min="0.01" required></label>
+              <label>Hole diameter (mm)<input type="number" name="hole_diameter_mm" step="any" min="0.01" required></label>
+              <label>Hole spacing (mm)<input type="number" name="hole_pitch_mm" step="any" min="0.01" required></label>
+              <label>Holes per row<input type="number" name="holes_per_row" step="1" min="1" required></label>
+              <label>Flange hole offset (mm)<input type="number" name="hole_height_mm" step="any" min="0.01" required></label>
+              <label>Base hole offset (mm)<input type="number" name="base_hole_height_mm" step="any" min="0.01" required></label>
+            </div>
+            <div class="dimension-actions">
+              <button class="primary" id="apply-dimensions" type="submit">Update 3D preview</button>
+              <button class="secondary" id="restore-dimensions" type="button">Restore saved dimensions</button>
+              <a id="custom-step" hidden>Download custom STEP</a>
+            </div>
+            <p id="dimension-status" role="status">Changing the width adjusts the hole count while keeping the diameter and spacing.</p>
+          </form>
+          <form id="concept-dimensions" hidden>
+            <div id="concept-fields" class="dimension-fields"></div>
+            <div class="dimension-actions">
+              <button class="primary" type="submit" id="apply-concept">Update 3D preview</button>
+              <button class="secondary" type="button" id="restore-concept">Restore concept dimensions</button>
+            </div>
+            <p id="concept-edit-status" role="status"></p>
+          </form>
+        </details>
+        <div class="section-head rank-head"><div><h2>Design ranking</h2><p>Compare solved designs at the selected load. Concept scores use different mounting fixtures and are provisional.</p></div></div>
+        <form id="ranking">
+          <label class="preset-field">Preference preset<select id="preset"><option value="performance_first">Performance first</option><option value="mass_first">Mass first</option><option value="custom">Custom</option></select></label>
+          <label>Mass<input id="mass" type="number" min="0" max="1000000" step="any" required></label>
+          <label>Performance<input id="performance" type="number" min="0" max="1000000" step="any" required></label>
+          <label>Cost<input id="cost" type="number" min="0" max="1000000" step="any" required></label>
+          <button type="submit" class="secondary">Apply weights</button>
+        </form>
+        <div class="highlight" id="winner" aria-live="polite">Loading verified results…</div>
+        <div class="chart">
+          <div class="chart-legend" aria-label="Score components"><span><i class="key mass"></i> Mass</span><span><i class="key performance"></i> Performance</span><span><i class="key cost"></i> Cost</span><span class="chart-unit">Weighted score · 0–1</span></div>
+          <ol id="variants" class="bars" aria-label="Ranked design variants"></ol>
+        </div>
+      </section>
+      <section class="card evidence" id="evidence">
+        <div class="section-head"><div><h2>Engineering evidence</h2><p id="evidence-name">Reference draft and verification files</p></div></div>
+        <p class="job-status" id="job-status" aria-live="polite" hidden></p>
+        <div class="file-grid" id="artifacts"></div>
+      </section>
+    </div>
+    <aside class="assistant card" id="assistant">
+      <header class="assistant-head"><div class="assistant-symbol" aria-hidden="true">✦</div><div><h2>Engineering assistant</h2><p id="model">Connecting…</p></div></header>
+      <div class="conversation" id="conversation" aria-label="Chat messages" aria-live="polite">
+        <div class="message assistant-message">Ask about a failed check, change bracket dimensions, or request a draft package.</div>
+      </div>
+      <div class="suggestions" id="suggestions"><button type="button">Why did the original bracket fail?</button><button type="button">Use the mass-first weights</button><button type="button">Make the bracket 100 mm wide</button><button type="button">Build a draft for the top variant</button></div>
+      <form class="composer" id="chat"><label for="message">Message</label><textarea id="message" placeholder="Ask about the bracket…" rows="3" maxlength="4000" required disabled></textarea><div><small id="chat-status" role="status"></small><button class="primary" id="send" disabled>Send</button></div></form>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "profile": "reference",
+  "weights": {
+    "mass": 0.1,
+    "performance": 0.8,
+    "cost": 0.1
+  },
+  "variants": [
+    {
+      "id": "t5p5_h40",
+      "mass_kg": 0.3043149741664361,
+      "cost_demo_units": 41.38834767497925,
+      "excluded_by": [],
+      "score": 0.5829126888183707,
+      "normalized": {
+        "mass": 0.23921256458390983,
+        "cost": 0.24748458772765003,
+        "performance": 0.6678037169840184
+      },
+      "contributions": {
+        "mass": 0.023921256458390983,
+        "cost": 0.024748458772765006,
+        "performance": 0.5342429735872147
+      }
+    },
+    {
+      "id": "t5_h40",
+      "mass_kg": 0.27855690139840805,
+      "cost_demo_units": 39.07012112585673,
+      "excluded_by": [],
+      "score": 0.40805823517903406,
+      "normalized": {
+        "mass": 0.3036077465039799,
+        "cost": 0.2896341613480594,
+        "performance": 0.4359175554922876
+      },
+      "contributions": {
+        "mass": 0.030360774650397993,
+        "cost": 0.028963416134805943,
+        "performance": 0.3487340443938301
+      }
+    },
+    {
+      "id": "t4p5_h36",
+      "mass_kg": 0.24111344365368648,
+      "cost_demo_units": 35.70020992883178,
+      "excluded_by": [],
+      "score": 0.3234862819210992,
+      "normalized": {
+        "mass": 0.39721639086578386,
+        "cost": 0.3509052740212403,
+        "performance": 0.31084264429049596
+      },
+      "contributions": {
+        "mass": 0.039721639086578386,
+        "cost": 0.03509052740212403,
+        "performance": 0.2486741154323968
+      }
+    },
+    {
+      "id": "t4p5_h40_remesh",
+      "mass_kg": 0.2524174436536864,
+      "cost_demo_units": 36.71756992883178,
+      "excluded_by": [],
+      "score": 0.14571278346190844,
+      "normalized": {
+        "mass": 0.368956390865784,
+        "cost": 0.3324078194757858,
+        "performance": 0.0944704530346893
+      },
+      "contributions": {
+        "mass": 0.036895639086578405,
+        "cost": 0.03324078194757858,
+        "performance": 0.07557636242775145
+      }
+    },
+    {
+      "id": "original",
+      "mass_kg": 0.16229076055936303,
+      "cost_demo_units": 28.606168450342672,
+      "excluded_by": [
+        "STATIC-DISP",
+        "STATIC-STRESS"
+      ]
+    },
+    {
+      "id": "t4_h35",
+      "mass_kg": 0.21333660093227189,
+      "cost_demo_units": 33.20029408390447,
+      "excluded_by": [
+        "STATIC-DISP"
+      ]
+    }
+  ]
+}

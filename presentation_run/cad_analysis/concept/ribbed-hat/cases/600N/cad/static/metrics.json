@@ -1,0 +1,18 @@
+{
+  "displacement_mm": 0.010548725936304536,
+  "von_mises_mpa": 65.80871089918088,
+  "hotspot_node": 3959,
+  "hotspot_xyz_mm": [
+    -33.5082,
+    27.0,
+    0.318004
+  ],
+  "reaction_n": [
+    7.014792e-12,
+    -600.0,
+    2.240419e-11
+  ],
+  "deck_sha256": "88e196882e9d7a37d6a5b67ebe3665ead2da56e739f93faf1df6e7f60c0fc9cc",
+  "evidence": "presentation_run\\cad_analysis\\concept\\ribbed-hat\\cases\\600N\\cad\\static",
+  "solver": "CalculiX 2.23"
+}

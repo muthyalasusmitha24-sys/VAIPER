@@ -1,0 +1,41 @@
+{
+  "displacement_mm": 1.3832093203958684,
+  "von_mises_mpa": 345.79327135991565,
+  "hotspot_node": 5437,
+  "hotspot_xyz_mm": [
+    2.12871,
+    25.886,
+    3.37865
+  ],
+  "reaction_n": [
+    -6.867187e-08,
+    -780.0,
+    1.579399e-08
+  ],
+  "plastic_strain": 6.06129e-05,
+  "load_displacement": [
+    {
+      "force_n": 156.0,
+      "max_displacement_mm": 0.27585969952533845
+    },
+    {
+      "force_n": 312.0,
+      "max_displacement_mm": 0.552471098190204
+    },
+    {
+      "force_n": 507.0,
+      "max_displacement_mm": 0.898522727735921
+    },
+    {
+      "force_n": 702.0,
+      "max_displacement_mm": 1.2445729816463156
+    },
+    {
+      "force_n": 780.0,
+      "max_displacement_mm": 1.3832093203958684
+    }
+  ],
+  "deck_sha256": "b4653e7f21b487966f3626d9e86c91224d8ca5e9f5225d3f593e6f60b2447147",
+  "evidence": "presentation_run\\cad_analysis\\concept\\flanged-l\\cases\\600N\\cad\\strength",
+  "solver": "CalculiX 2.23"
+}

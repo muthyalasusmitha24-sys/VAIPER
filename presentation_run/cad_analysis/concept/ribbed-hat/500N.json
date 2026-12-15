@@ -1,0 +1,109 @@
+{
+  "load_n": 500.0,
+  "strength_n": 650.0,
+  "mesh": {
+    "case": "Synthetic linear static",
+    "valid_solid": true,
+    "source_step_sha256": "27cc25177136f7f5d7a7397b7d3048c3eb47df42f79f11febe59af74916dae5d",
+    "volume_mm3": 32911.80259101211,
+    "mesh_nodes": 22441,
+    "volume_elements": 10809,
+    "max_target_size_mm": 3.0,
+    "fixture_face": [
+      "Face15",
+      "Face33"
+    ],
+    "force_face": [
+      "Face24"
+    ],
+    "force_n": 500,
+    "force_direction": [
+      0,
+      1,
+      0
+    ],
+    "deck": "BracketMesh.inp"
+  },
+  "cad_sha256": "27cc25177136f7f5d7a7397b7d3048c3eb47df42f79f11febe59af74916dae5d",
+  "mass_kg": 0.258357650339445,
+  "fixture": "Fixed bottom mounting faces, lateral load on top track face",
+  "static": {
+    "displacement_mm": 0.008790607730580179,
+    "von_mises_mpa": 54.840544426707254,
+    "hotspot_node": 3959,
+    "hotspot_xyz_mm": [
+      -33.5082,
+      27.0,
+      0.318004
+    ],
+    "reaction_n": [
+      9.849747e-12,
+      -500.0,
+      1.768084e-11
+    ],
+    "deck_sha256": "26170acc3d2229b67375a0ca6df8d3cc9aaaf65d9844da155f2a2394633bb000",
+    "evidence": "presentation_run\\cad_analysis\\concept\\ribbed-hat\\cases\\500N\\cad\\static",
+    "solver": "CalculiX 2.23"
+  },
+  "modal": {
+    "frequency_hz": 789.6791,
+    "frequencies_hz": [
+      789.6791,
+      3080.315,
+      3268.531,
+      3944.157,
+      4274.015,
+      5218.38
+    ],
+    "deck_sha256": "3416653859432b7e122934e602a70eeb356a60fc3af4d2397c859f222f4e7653",
+    "evidence": "presentation_run\\cad_analysis\\concept\\ribbed-hat\\cases\\shared\\cad\\modal",
+    "solver": "CalculiX 2.23"
+  },
+  "strength": {
+    "displacement_mm": 0.011432161734003986,
+    "von_mises_mpa": 71.2963756416272,
+    "hotspot_node": 3959,
+    "hotspot_xyz_mm": [
+      -33.5082,
+      27.0,
+      0.318004
+    ],
+    "reaction_n": [
+      3.199885e-10,
+      -650.0,
+      -3.024643e-09
+    ],
+    "plastic_strain": 0.0,
+    "load_displacement": [
+      {
+        "force_n": 130.0,
+        "max_displacement_mm": 0.002285736936008606
+      },
+      {
+        "force_n": 260.0,
+        "max_displacement_mm": 0.004571814902671035
+      },
+      {
+        "force_n": 422.5,
+        "max_displacement_mm": 0.007429906776793693
+      },
+      {
+        "force_n": 585.0,
+        "max_displacement_mm": 0.01028855740449282
+      },
+      {
+        "force_n": 650.0,
+        "max_displacement_mm": 0.011432161734003986
+      }
+    ],
+    "deck_sha256": "fb234088494f4325e67bf19ca164b519894f6b6dc998dbfe37b2d6657a95d04d",
+    "evidence": "presentation_run\\cad_analysis\\concept\\ribbed-hat\\cases\\500N\\cad\\strength",
+    "solver": "CalculiX 2.23"
+  },
+  "limits": {
+    "displacement_limit_mm": 0.5,
+    "stress_limit_mpa": 250,
+    "frequency_min_hz": 300,
+    "plastic_strain_limit": 0.01
+  }
+}

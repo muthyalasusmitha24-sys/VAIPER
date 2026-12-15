@@ -1,0 +1,108 @@
+{
+  "load_n": 600.0,
+  "strength_n": 780.0,
+  "mesh": {
+    "case": "Synthetic linear static",
+    "valid_solid": true,
+    "volume_mm3": 32911.80259101211,
+    "mesh_nodes": 22441,
+    "volume_elements": 10809,
+    "max_target_size_mm": 3.0,
+    "fixture_face": [
+      "Face15",
+      "Face33"
+    ],
+    "force_face": [
+      "Face24"
+    ],
+    "force_n": 500,
+    "force_direction": [
+      0,
+      1,
+      0
+    ],
+    "deck": "BracketMesh.inp"
+  },
+  "cad_sha256": "27cc25177136f7f5d7a7397b7d3048c3eb47df42f79f11febe59af74916dae5d",
+  "mass_kg": 0.258357650339445,
+  "fixture": "Fixed bottom mounting faces, lateral load on top track face",
+  "static": {
+    "displacement_mm": 0.010548725936304536,
+    "von_mises_mpa": 65.80871089918088,
+    "hotspot_node": 3959,
+    "hotspot_xyz_mm": [
+      -33.5082,
+      27.0,
+      0.318004
+    ],
+    "reaction_n": [
+      7.014792e-12,
+      -600.0,
+      2.240419e-11
+    ],
+    "deck_sha256": "88e196882e9d7a37d6a5b67ebe3665ead2da56e739f93faf1df6e7f60c0fc9cc",
+    "evidence": "presentation_run\\cad_analysis\\concept\\ribbed-hat\\cases\\600N\\cad\\static",
+    "solver": "CalculiX 2.23"
+  },
+  "modal": {
+    "frequency_hz": 789.6791,
+    "frequencies_hz": [
+      789.6791,
+      3080.315,
+      3268.531,
+      3944.157,
+      4274.015,
+      5218.38
+    ],
+    "deck_sha256": "3416653859432b7e122934e602a70eeb356a60fc3af4d2397c859f222f4e7653",
+    "evidence": "presentation_run\\cad_analysis\\concept\\ribbed-hat\\cases\\shared\\cad\\modal",
+    "solver": "CalculiX 2.23"
+  },
+  "strength": {
+    "displacement_mm": 0.013719659670452508,
+    "von_mises_mpa": 85.55643642096673,
+    "hotspot_node": 3959,
+    "hotspot_xyz_mm": [
+      -33.5082,
+      27.0,
+      0.318004
+    ],
+    "reaction_n": [
+      5.48001e-11,
+      -780.0,
+      -5.167251e-10
+    ],
+    "plastic_strain": 0.0,
+    "load_displacement": [
+      {
+        "force_n": 156.0,
+        "max_displacement_mm": 0.002742918954162884
+      },
+      {
+        "force_n": 312.0,
+        "max_displacement_mm": 0.005486343946157237
+      },
+      {
+        "force_n": 507.0,
+        "max_displacement_mm": 0.008916334370547126
+      },
+      {
+        "force_n": 702.0,
+        "max_displacement_mm": 0.012347150874613301
+      },
+      {
+        "force_n": 780.0,
+        "max_displacement_mm": 0.013719659670452508
+      }
+    ],
+    "deck_sha256": "9434ab934b63f578ef6689ad8ae3916e364e2eff755c20659d00ac030c82d6d3",
+    "evidence": "presentation_run\\cad_analysis\\concept\\ribbed-hat\\cases\\600N\\cad\\strength",
+    "solver": "CalculiX 2.23"
+  },
+  "limits": {
+    "displacement_limit_mm": 0.5,
+    "stress_limit_mpa": 250,
+    "frequency_min_hz": 300,
+    "plastic_strain_limit": 0.01
+  }
+}

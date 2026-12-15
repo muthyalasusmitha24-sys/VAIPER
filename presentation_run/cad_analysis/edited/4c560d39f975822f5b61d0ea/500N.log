@@ -1,0 +1,47 @@
+Python interpreter: C:\Program Files\FreeCAD 26.3\bin\python.exe
+Meshing script: C:\Users\muthy\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{a0d4b01b-af1d-4a12-9155-f56b562a2e4e}\Temp\tmpc4hhferx\code.py
+ Face 1 / 36 (parameter space projection)
+ Face 2 / 36 (parameter space projection)
+ Face 3 / 36 (parameter space projection)
+ Face 4 / 36 (parameter space projection)
+ Face 5 / 36 (parameter space projection)
+ Face 6 / 36 (parameter space projection)
+ Face 7 / 36 (parameter space projection)
+ Face 8 / 36 (parameter space projection)
+ Face 9 / 36 (parameter space projection)
+ Face 10 / 36 (parameter space projection)
+ Face 11 / 36 (parameter space projection)
+ Face 12 / 36 (parameter space projection)
+ Face 13 / 36 (parameter space projection)
+ Face 14 / 36 (parameter space projection)
+ Face 15 / 36 (parameter space projection)
+ Face 16 / 36 (parameter space projection)
+ Face 17 / 36 (parameter space projection)
+ Face 18 / 36 (parameter space projection)
+ Face 19 / 36 (parameter space projection)
+ Face 20 / 36 (parameter space projection)
+ Face 21 / 36 (parameter space projection)
+ Face 22 / 36 (parameter space projection)
+ Face 23 / 36 (parameter space projection)
+ Face 24 / 36 (parameter space projection)
+ Face 25 / 36 (parameter space projection)
+ Face 26 / 36 (parameter space projection)
+ Face 27 / 36 (parameter space projection)
+ Face 28 / 36 (parameter space projection)
+ Face 29 / 36 (parameter space projection)
+ Face 30 / 36 (parameter space projection)
+ Face 31 / 36 (parameter space projection)
+ Face 32 / 36 (parameter space projection)
+ Face 33 / 36 (parameter space projection)
+ Face 34 / 36 (parameter space projection)
+ Face 35 / 36 (parameter space projection)
+ Face 36 / 36 (parameter space projection)
+ Delaunay meshing
+ start tetmeshing
+ Success !
+ Remove Illegal Elements
+ Volume Optimization
+[{'ccx_elset': 'Evolumes', 'ccx_elset_name': 'DemoSteelSolid', 'mat_obj_name': 'DemoSteel', 'ccx_mat_name': 'Synthetic steel'}]
+Running static at 500 N
+Running modal at 500 N
+Running strength at 500 N

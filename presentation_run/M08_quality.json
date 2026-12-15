@@ -1,0 +1,73 @@
+{
+  "scope": "Synthetic configuration checks",
+  "mesh_control": "FreeCAD / Netgen quadratic solid tetrahedra, 2\u20132.5 mm target",
+  "cases": 30,
+  "meshes": [
+    {
+      "variant": "original",
+      "tetrahedra": 14037,
+      "nodes": 27304,
+      "corner_edge_ratio_p95": 2.008648241497147,
+      "corner_edge_ratio_max": 2.8388277510184325,
+      "solver_jacobian_check": "All corresponding static/modal/strength jobs completed without a Jacobian error",
+      "support_nodes": 405,
+      "nonzero_load_nodes": 279
+    },
+    {
+      "variant": "t4_h35",
+      "tetrahedra": 11768,
+      "nodes": 21272,
+      "corner_edge_ratio_p95": 1.939638263456821,
+      "corner_edge_ratio_max": 2.6648639730484938,
+      "solver_jacobian_check": "All corresponding static/modal/strength jobs completed without a Jacobian error",
+      "support_nodes": 325,
+      "nonzero_load_nodes": 223
+    },
+    {
+      "variant": "t4p5_h36",
+      "tetrahedra": 17372,
+      "nodes": 31686,
+      "corner_edge_ratio_p95": 2.3258459258262807,
+      "corner_edge_ratio_max": 3.323236819701655,
+      "solver_jacobian_check": "All corresponding static/modal/strength jobs completed without a Jacobian error",
+      "support_nodes": 401,
+      "nonzero_load_nodes": 279
+    },
+    {
+      "variant": "t4p5_h40_remesh",
+      "tetrahedra": 17364,
+      "nodes": 32056,
+      "corner_edge_ratio_p95": 2.457063556066839,
+      "corner_edge_ratio_max": 3.336384573055637,
+      "solver_jacobian_check": "All corresponding static/modal/strength jobs completed without a Jacobian error",
+      "support_nodes": 401,
+      "nonzero_load_nodes": 279
+    },
+    {
+      "variant": "t5_h40",
+      "tetrahedra": 10723,
+      "nodes": 20098,
+      "corner_edge_ratio_p95": 2.3914388469428767,
+      "corner_edge_ratio_max": 4.183196068347546,
+      "solver_jacobian_check": "All corresponding static/modal/strength jobs completed without a Jacobian error",
+      "support_nodes": 321,
+      "nonzero_load_nodes": 223
+    },
+    {
+      "variant": "t5p5_h40",
+      "tetrahedra": 11553,
+      "nodes": 21162,
+      "corner_edge_ratio_p95": 2.3999981915901687,
+      "corner_edge_ratio_max": 2.7352415953447506,
+      "solver_jacobian_check": "All corresponding static/modal/strength jobs completed without a Jacobian error",
+      "support_nodes": 321,
+      "nonzero_load_nodes": 223
+    }
+  ],
+  "deviations": [
+    "Netgen substituted for bundled Gmsh after the latter failed to start.",
+    "One trial mesh had nonpositive Jacobians. The replacement uses straight midsides and a finer target.",
+    "The CAE load acts on the flange tip. A fixed base-edge face substitutes for detailed bolts, weld nuts and mating fixtures in the synthetic DVP.",
+    "No project-specific thresholds for the edge ratio, mesh refinement or connection fidelity have been supplied."
+  ]
+}

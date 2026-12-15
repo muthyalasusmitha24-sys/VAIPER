@@ -1,0 +1,26 @@
+{
+  "case": "Synthetic linear static",
+  "valid_solid": true,
+  "volume_mm3": 30715.088363526942,
+  "mesh_nodes": 31686,
+  "volume_elements": 17372,
+  "max_target_size_mm": 2.0,
+  "fixture_face": "Face2",
+  "force_face": "Face10",
+  "force_n": 500,
+  "force_direction": [
+    0,
+    1,
+    0
+  ],
+  "deck": "BracketMesh.inp",
+  "mesh_type": "C3D10 quadratic tetrahedra",
+  "validated_static_reaction_n": [
+    1.816414e-10,
+    -500.0,
+    3.22683e-09
+  ],
+  "static_solver_status": "Completed in CalculiX 2.23",
+  "max_static_displacement_mm": 0.383434008391064,
+  "max_nodal_von_mises_mpa": 130.5229475763706
+}

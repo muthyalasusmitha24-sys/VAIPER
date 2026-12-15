@@ -1,0 +1,14 @@
+{
+  "frequency_hz": 397.6754,
+  "frequencies_hz": [
+    397.6754,
+    694.3725,
+    1468.603,
+    1975.577,
+    3347.09,
+    4801.168
+  ],
+  "deck_sha256": "d6437913038dbc739e7c18a5518a85a3dee1d9d3f8cae4db3f1626fef63c8068",
+  "evidence": "presentation_run\\cad_analysis\\edited\\e59f378db9bc936788f4ad3c\\cases\\shared\\cad\\modal",
+  "solver": "CalculiX 2.23"
+}

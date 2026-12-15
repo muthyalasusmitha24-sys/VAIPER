@@ -1,0 +1,18 @@
+{
+  "case": "Synthetic linear static",
+  "valid_solid": true,
+  "source_step_sha256": "66b2b43e22163624b383c171d7bada5187cd62a18c141215727953fa6bd5d8b2",
+  "volume_mm3": 241857.02318086068,
+  "mesh_nodes": 80195,
+  "volume_elements": 41922,
+  "max_target_size_mm": 3.0,
+  "fixture_face": "Face2",
+  "force_face": "Face21",
+  "force_n": 500,
+  "force_direction": [
+    0,
+    1,
+    0
+  ],
+  "deck": "BracketMesh.inp"
+}

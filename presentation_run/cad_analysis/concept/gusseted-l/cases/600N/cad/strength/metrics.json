@@ -1,0 +1,41 @@
+{
+  "displacement_mm": 0.050734897954563776,
+  "von_mises_mpa": 122.76814992884759,
+  "hotspot_node": 42,
+  "hotspot_xyz_mm": [
+    1.25,
+    -28.0,
+    35.25
+  ],
+  "reaction_n": [
+    9.495567e-11,
+    -780.0,
+    -1.065746e-09
+  ],
+  "plastic_strain": 0.0,
+  "load_displacement": [
+    {
+      "force_n": 156.0,
+      "max_displacement_mm": 0.010144340516573761
+    },
+    {
+      "force_n": 312.0,
+      "max_displacement_mm": 0.020289986279021975
+    },
+    {
+      "force_n": 507.0,
+      "max_displacement_mm": 0.03297396853792397
+    },
+    {
+      "force_n": 702.0,
+      "max_displacement_mm": 0.04566000066557161
+    },
+    {
+      "force_n": 780.0,
+      "max_displacement_mm": 0.050734897954563776
+    }
+  ],
+  "deck_sha256": "1f96983513738aed565f081e0ec52eace64e4b11aaf5d82ef59ff1c3b53126aa",
+  "evidence": "presentation_run\\cad_analysis\\concept\\gusseted-l\\cases\\600N\\cad\\strength",
+  "solver": "CalculiX 2.23"
+}

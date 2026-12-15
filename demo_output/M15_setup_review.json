@@ -1,0 +1,16 @@
+{
+  "sheet_mm": [
+    1000,
+    500
+  ],
+  "parts_per_sheet": 55,
+  "gross_blank_utilization": 0.789286012698887,
+  "bend_order": [
+    "Single 90-degree bend"
+  ],
+  "bend_allowance_mm": 6.691592352146259,
+  "bend_center_from_base_edge_mm": 57.34579617607313,
+  "backgauge": "Validate theoretical bend/reference distance against machine convention",
+  "collision_check": "Pending machine and tooling geometry",
+  "cut_program": "DXF geometry for CAM import; shop postprocessing pending"
+}

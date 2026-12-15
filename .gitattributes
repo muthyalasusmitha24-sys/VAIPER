@@ -1,0 +1,5 @@
+# Mesh and solver evidence is matched to byte-level fingerprints.
+*.step -text
+*.stl -text
+*.inp -text
+*.frd -text

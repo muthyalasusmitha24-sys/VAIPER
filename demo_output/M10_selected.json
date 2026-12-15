@@ -1,0 +1,12 @@
+{
+  "thickness_mm": 3,
+  "flange_mm": 35,
+  "mass_kg": 0.16158050929223958,
+  "blank_length_mm": 89.69159235214626,
+  "stress_mpa": 145.83333333333334,
+  "deflection_mm": 0.18904320987654322,
+  "stress_pass": true,
+  "deflection_pass": true,
+  "dfm_pass": true,
+  "robust_pass": true
+}

@@ -1,0 +1,41 @@
+{
+  "displacement_mm": 0.37164371477603547,
+  "von_mises_mpa": 166.439740469028,
+  "hotspot_node": 34,
+  "hotspot_xyz_mm": [
+    24.0,
+    28.0,
+    5.5
+  ],
+  "reaction_n": [
+    3.300574e-11,
+    -650.0,
+    -3.059474e-09
+  ],
+  "plastic_strain": 0.0,
+  "load_displacement": [
+    {
+      "force_n": 130.0,
+      "max_displacement_mm": 0.07432465335960757
+    },
+    {
+      "force_n": 260.0,
+      "max_displacement_mm": 0.14865246054236564
+    },
+    {
+      "force_n": 422.5,
+      "max_displacement_mm": 0.24156393218538663
+    },
+    {
+      "force_n": 585.0,
+      "max_displacement_mm": 0.3344777018104509
+    },
+    {
+      "force_n": 650.0,
+      "max_displacement_mm": 0.37164371477603547
+    }
+  ],
+  "deck_sha256": "14f92373193899418d93a1f3e5e6d70c0cd4f1e84d825066573411160bb93129",
+  "evidence": "presentation_run\\cad_analysis\\concept\\u-channel\\cases\\500N\\cad\\strength",
+  "solver": "CalculiX 2.23"
+}

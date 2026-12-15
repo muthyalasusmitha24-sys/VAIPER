@@ -1,0 +1,27 @@
+Python interpreter: C:\Program Files\FreeCAD 26.3\bin\python.exe
+Meshing script: C:\Users\muthy\AppData\Local\Temp\tmpynidi8du\code.py
+ Face 1 / 16 (parameter space projection)
+ Face 2 / 16 (parameter space projection)
+ Face 3 / 16 (parameter space projection)
+ Face 4 / 16 (parameter space projection)
+ Face 5 / 16 (parameter space projection)
+ Face 6 / 16 (parameter space projection)
+ Face 7 / 16 (parameter space projection)
+ Face 8 / 16 (parameter space projection)
+ Face 9 / 16 (parameter space projection)
+ Face 10 / 16 (parameter space projection)
+ Face 11 / 16 (parameter space projection)
+ Face 12 / 16 (parameter space projection)
+ Face 13 / 16 (parameter space projection)
+ Face 14 / 16 (parameter space projection)
+ Face 15 / 16 (parameter space projection)
+ Face 16 / 16 (parameter space projection)
+ Delaunay meshing
+ start tetmeshing
+ Success !
+ Remove Illegal Elements
+ Volume Optimization
+[{'ccx_elset': 'Evolumes', 'ccx_elset_name': 'DemoSteelSolid', 'mat_obj_name': 'DemoSteel', 'ccx_mat_name': 'Synthetic steel'}]
+Running static at 500 N
+Running modal at 500 N
+Running strength at 500 N

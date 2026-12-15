@@ -1,0 +1,24 @@
+{
+  "trials": 100000,
+  "seed": 42,
+  "fraction": 1.0,
+  "wilson_95": [
+    0.9999615854757326,
+    1.0000000000000002
+  ],
+  "radial_clearance_mm": 1.0,
+  "uniform_variation_mm_per_axis_per_part": 0.35,
+  "alignment": "Fixed at nominal. Four independent hole pairs, fixed nominal diameters.",
+  "sensitivity_larger_position_scatter": {
+    "trials": 100000,
+    "seed": 42,
+    "fraction": 0.90279,
+    "wilson_95": [
+      0.9009383608021417,
+      0.9046106932253988
+    ],
+    "radial_clearance_mm": 1.0,
+    "uniform_variation_mm_per_axis_per_part": 0.5,
+    "alignment": "Fixed at nominal. Four independent hole pairs, fixed nominal diameters."
+  }
+}

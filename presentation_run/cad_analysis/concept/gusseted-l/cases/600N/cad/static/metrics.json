@@ -1,0 +1,18 @@
+{
+  "displacement_mm": 0.039014185704305045,
+  "von_mises_mpa": 94.37708294449453,
+  "hotspot_node": 42,
+  "hotspot_xyz_mm": [
+    1.25,
+    -28.0,
+    35.25
+  ],
+  "reaction_n": [
+    -1.093394e-10,
+    -600.0,
+    5.116427e-10
+  ],
+  "deck_sha256": "69c9d41e747c261eece47c6a8ba45cfc9fb05628ff80cbf0d7864b3e4b41685e",
+  "evidence": "presentation_run\\cad_analysis\\concept\\gusseted-l\\cases\\600N\\cad\\static",
+  "solver": "CalculiX 2.23"
+}

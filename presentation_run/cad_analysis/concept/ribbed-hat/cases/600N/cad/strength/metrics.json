@@ -1,0 +1,41 @@
+{
+  "displacement_mm": 0.013719659670452508,
+  "von_mises_mpa": 85.55643642096673,
+  "hotspot_node": 3959,
+  "hotspot_xyz_mm": [
+    -33.5082,
+    27.0,
+    0.318004
+  ],
+  "reaction_n": [
+    5.48001e-11,
+    -780.0,
+    -5.167251e-10
+  ],
+  "plastic_strain": 0.0,
+  "load_displacement": [
+    {
+      "force_n": 156.0,
+      "max_displacement_mm": 0.002742918954162884
+    },
+    {
+      "force_n": 312.0,
+      "max_displacement_mm": 0.005486343946157237
+    },
+    {
+      "force_n": 507.0,
+      "max_displacement_mm": 0.008916334370547126
+    },
+    {
+      "force_n": 702.0,
+      "max_displacement_mm": 0.012347150874613301
+    },
+    {
+      "force_n": 780.0,
+      "max_displacement_mm": 0.013719659670452508
+    }
+  ],
+  "deck_sha256": "9434ab934b63f578ef6689ad8ae3916e364e2eff755c20659d00ac030c82d6d3",
+  "evidence": "presentation_run\\cad_analysis\\concept\\ribbed-hat\\cases\\600N\\cad\\strength",
+  "solver": "CalculiX 2.23"
+}

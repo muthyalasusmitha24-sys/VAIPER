@@ -1,0 +1,85 @@
+{
+  "blank_mm": [
+    80,
+    91.3409284952809
+  ],
+  "diameter_mm": 10,
+  "hole_centres_mm": [
+    [
+      20.0,
+      38
+    ],
+    [
+      60.0,
+      38
+    ],
+    [
+      20.0,
+      73.3409284952809
+    ],
+    [
+      60.0,
+      73.3409284952809
+    ]
+  ],
+  "bend_reference_mm": 55.67046424764045,
+  "bend_allowance_mm": 8.3409284952809,
+  "checks_mm": [
+    {
+      "check": "inside_radius",
+      "measured": 3,
+      "minimum": 2.75,
+      "outcome": "PASS"
+    },
+    {
+      "check": "flange_straight",
+      "measured": 31.5,
+      "minimum": 25,
+      "outcome": "PASS"
+    },
+    {
+      "check": "hole_to_side_edge",
+      "measured": 15.0,
+      "minimum": 8.25,
+      "outcome": "PASS"
+    },
+    {
+      "check": "hole_to_bend_tangent",
+      "measured": 8.5,
+      "minimum": 8.25,
+      "outcome": "PASS"
+    },
+    {
+      "check": "hole_to_flange_tip",
+      "measured": 13.0,
+      "minimum": 8.25,
+      "outcome": "PASS"
+    },
+    {
+      "check": "hole_to_base_tip",
+      "measured": 33.0,
+      "minimum": 8.25,
+      "outcome": "PASS"
+    },
+    {
+      "check": "blank_width_margins",
+      "measured": 920,
+      "minimum": 0,
+      "outcome": "PASS"
+    },
+    {
+      "check": "blank_length_margins",
+      "measured": 408.6590715047191,
+      "minimum": 0,
+      "outcome": "PASS"
+    },
+    {
+      "check": "planar_tool_access",
+      "measured": 5.5,
+      "minimum": 0,
+      "outcome": "PASS"
+    }
+  ],
+  "springback": "Use a bend trial to establish the angle correction.",
+  "feature_scope": "Single bend and four holes. No embosses, ribs or reliefs on this demo geometry."
+}

@@ -1,0 +1,18 @@
+{
+  "displacement_mm": 0.8840069309066529,
+  "von_mises_mpa": 227.22485139546134,
+  "hotspot_node": 5437,
+  "hotspot_xyz_mm": [
+    2.12871,
+    25.886,
+    3.37865
+  ],
+  "reaction_n": [
+    -2.849388e-09,
+    -500.0,
+    -1.125573e-09
+  ],
+  "deck_sha256": "1a20284ddd06c081ad5a2ed7caeb3aac28060b894679a5ec9982ff751c46bc29",
+  "evidence": "presentation_run\\cad_analysis\\concept\\flanged-l\\cases\\500N\\cad\\static",
+  "solver": "CalculiX 2.23"
+}

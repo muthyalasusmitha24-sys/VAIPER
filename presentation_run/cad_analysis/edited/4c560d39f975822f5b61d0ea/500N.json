@@ -1,0 +1,104 @@
+{
+  "load_n": 500.0,
+  "strength_n": 650.0,
+  "mesh": {
+    "case": "Synthetic linear static",
+    "valid_solid": true,
+    "source_step_sha256": "66b2b43e22163624b383c171d7bada5187cd62a18c141215727953fa6bd5d8b2",
+    "volume_mm3": 241857.02318086068,
+    "mesh_nodes": 80195,
+    "volume_elements": 41922,
+    "max_target_size_mm": 3.0,
+    "fixture_face": "Face2",
+    "force_face": "Face21",
+    "force_n": 500,
+    "force_direction": [
+      0,
+      1,
+      0
+    ],
+    "deck": "BracketMesh.inp"
+  },
+  "cad_sha256": "66b2b43e22163624b383c171d7bada5187cd62a18c141215727953fa6bd5d8b2",
+  "mass_kg": 1.8985776319697563,
+  "fixture": "Fixed base edge, lateral load on flange tip",
+  "static": {
+    "displacement_mm": 0.038887968498493235,
+    "von_mises_mpa": 15.904142603095806,
+    "hotspot_node": 5,
+    "hotspot_xyz_mm": [
+      495.0,
+      22.0,
+      0.0
+    ],
+    "reaction_n": [
+      -4.326281e-10,
+      -500.0,
+      1.414292e-09
+    ],
+    "deck_sha256": "f70abd22defbff0e5f4a276a2220bf638dd839fb873a3b073ffc9d68df5d6622",
+    "evidence": "presentation_run\\cad_analysis\\edited\\4c560d39f975822f5b61d0ea\\cases\\500N\\cad\\static",
+    "solver": "CalculiX 2.23"
+  },
+  "modal": {
+    "frequency_hz": 704.9738,
+    "frequencies_hz": [
+      704.9738,
+      760.6916,
+      1375.369,
+      2370.836,
+      2373.218,
+      2448.751
+    ],
+    "deck_sha256": "47b5ac38950d866d7dbff467d1892fb0620bf99783810bb0baa765dbba89f9aa",
+    "evidence": "presentation_run\\cad_analysis\\edited\\4c560d39f975822f5b61d0ea\\cases\\shared\\cad\\modal",
+    "solver": "CalculiX 2.23"
+  },
+  "strength": {
+    "displacement_mm": 0.05057289586002812,
+    "von_mises_mpa": 20.6840224717778,
+    "hotspot_node": 5,
+    "hotspot_xyz_mm": [
+      495.0,
+      22.0,
+      0.0
+    ],
+    "reaction_n": [
+      -5.800582e-12,
+      -650.0,
+      -5.186962e-12
+    ],
+    "plastic_strain": 0.0,
+    "load_displacement": [
+      {
+        "force_n": 130.0,
+        "max_displacement_mm": 0.01011162017617424
+      },
+      {
+        "force_n": 260.0,
+        "max_displacement_mm": 0.020224672573572404
+      },
+      {
+        "force_n": 422.5,
+        "max_displacement_mm": 0.03286817784154142
+      },
+      {
+        "force_n": 585.0,
+        "max_displacement_mm": 0.045513958802872775
+      },
+      {
+        "force_n": 650.0,
+        "max_displacement_mm": 0.05057289586002812
+      }
+    ],
+    "deck_sha256": "eb24d33940e5ac60a49ca229f8d0ea2cfb744f7674e3e4a35787c6e4c0b73065",
+    "evidence": "presentation_run\\cad_analysis\\edited\\4c560d39f975822f5b61d0ea\\cases\\500N\\cad\\strength",
+    "solver": "CalculiX 2.23"
+  },
+  "limits": {
+    "displacement_limit_mm": 0.5,
+    "stress_limit_mpa": 250,
+    "frequency_min_hz": 300,
+    "plastic_strain_limit": 0.01
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "displacement_mm": 0.4645735801119915,
+  "von_mises_mpa": 144.06090937426555,
+  "hotspot_node": 410,
+  "hotspot_xyz_mm": [
+    15.0,
+    22.0,
+    4.5
+  ],
+  "reaction_n": [
+    -2.607379e-09,
+    -500.0,
+    -1.619346e-09
+  ],
+  "deck_sha256": "e776efb8e43af15a7e5989f4e56a1f77754198c5776f862bbcacc5603aee23f2",
+  "evidence": "presentation_run\\cases\\reference\\t4p5_h40_remesh\\static",
+  "solver": "CalculiX 2.23"
+}

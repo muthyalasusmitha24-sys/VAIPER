@@ -1,0 +1,12 @@
+{
+  "nodes": 99,
+  "elements": 80,
+  "max_element_aspect_ratio": 1.1428571428571428,
+  "omitted_features": [
+    "bend radius",
+    "holes",
+    "bolt joints",
+    "weld nuts"
+  ],
+  "solver_status": "Generated for review. Solver execution and nonlinear strength case pending."
+}

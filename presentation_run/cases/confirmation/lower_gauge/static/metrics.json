@@ -1,0 +1,18 @@
+{
+  "displacement_mm": 0.34977837682863566,
+  "von_mises_mpa": 133.31527852020724,
+  "hotspot_node": 20,
+  "hotspot_xyz_mm": [
+    25.0,
+    22.0,
+    5.225
+  ],
+  "reaction_n": [
+    8.866177e-10,
+    -600.0,
+    -1.225523e-09
+  ],
+  "deck_sha256": "f8b6bf2c19947c00c0369f290df5fe5534c92bf3f7617be0304957a140ba0f9b",
+  "evidence": "presentation_run\\cases\\confirmation\\lower_gauge\\static",
+  "solver": "CalculiX 2.23"
+}

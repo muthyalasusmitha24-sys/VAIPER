@@ -1,0 +1,1022 @@
+[
+  {
+    "profile": "reference",
+    "id": "original",
+    "model": "module09/refined_2mm",
+    "thickness_mm": 3,
+    "flange_mm": 35,
+    "mass_kg": 0.16229076055936303,
+    "mesh_elements": 14037,
+    "mesh_target_mm": 2.0,
+    "mesh_nodes": 27304,
+    "cad_deck_sha256": "7ac95a12f796b9ea1c5f6e9594a2a0120316ed7046d99b583e886cbedf3175b6",
+    "static": {
+      "displacement_mm": 1.281414920137593,
+      "von_mises_mpa": 285.11304938531043,
+      "hotspot_node": 20,
+      "hotspot_xyz_mm": [
+        25.0,
+        22.0,
+        3.0
+      ],
+      "reaction_n": [
+        1.220193e-09,
+        -500.0,
+        5.767403e-09
+      ],
+      "deck_sha256": "37d076b3802cf5221728f37da1661e8cfc71e1f5a30c9088490db69d325787c0",
+      "evidence": "presentation_run\\cases\\reference\\original\\static",
+      "solver": "CalculiX 2.23"
+    },
+    "modal": {
+      "frequency_hz": 394.9031,
+      "frequencies_hz": [
+        394.9031,
+        785.2959,
+        1452.42,
+        2366.332,
+        4599.721,
+        4796.189
+      ],
+      "deck_sha256": "208fb1fb8fd2db58d8970c66f94a518b7290680c4fed1ab4e8cbc25355e2c322",
+      "evidence": "presentation_run\\cases\\shared\\original\\modal",
+      "solver": "CalculiX 2.23"
+    },
+    "strength": {
+      "displacement_mm": 1.6920318082615442,
+      "von_mises_mpa": 317.7425840541012,
+      "hotspot_node": 162,
+      "hotspot_xyz_mm": [
+        55.0,
+        22.0,
+        0.0
+      ],
+      "reaction_n": [
+        1.197593e-10,
+        -650.0,
+        3.542553e-10
+      ],
+      "plastic_strain": 0.000534755,
+      "load_displacement": [
+        {
+          "force_n": 130.0,
+          "max_displacement_mm": 0.33385515259246445
+        },
+        {
+          "force_n": 260.0,
+          "max_displacement_mm": 0.6704004212275526
+        },
+        {
+          "force_n": 422.5,
+          "max_displacement_mm": 1.0934325526045168
+        },
+        {
+          "force_n": 585.0,
+          "max_displacement_mm": 1.5197870215067768
+        },
+        {
+          "force_n": 650.0,
+          "max_displacement_mm": 1.6920318082615442
+        }
+      ],
+      "deck_sha256": "cad73072545d541d225e1e2d370030114c0087a34efe7f883b684107ffd16e4b",
+      "evidence": "presentation_run\\cases\\reference\\original\\strength",
+      "solver": "CalculiX 2.23"
+    }
+  },
+  {
+    "profile": "alternate",
+    "id": "original",
+    "model": "module09/refined_2mm",
+    "thickness_mm": 3,
+    "flange_mm": 35,
+    "mass_kg": 0.16229076055936303,
+    "mesh_elements": 14037,
+    "mesh_target_mm": 2.0,
+    "mesh_nodes": 27304,
+    "cad_deck_sha256": "7ac95a12f796b9ea1c5f6e9594a2a0120316ed7046d99b583e886cbedf3175b6",
+    "static": {
+      "displacement_mm": 1.5376931943133758,
+      "von_mises_mpa": 342.13585172549136,
+      "hotspot_node": 20,
+      "hotspot_xyz_mm": [
+        25.0,
+        22.0,
+        3.0
+      ],
+      "reaction_n": [
+        1.849822e-09,
+        -600.0,
+        6.335245e-09
+      ],
+      "deck_sha256": "11588963f76a289334f3c7340f0c8df9296ae48826ab652456d68011d5997bd5",
+      "evidence": "presentation_run\\cases\\alternate\\original\\static",
+      "solver": "CalculiX 2.23"
+    },
+    "modal": {
+      "frequency_hz": 394.9031,
+      "frequencies_hz": [
+        394.9031,
+        785.2959,
+        1452.42,
+        2366.332,
+        4599.721,
+        4796.189
+      ],
+      "deck_sha256": "208fb1fb8fd2db58d8970c66f94a518b7290680c4fed1ab4e8cbc25355e2c322",
+      "evidence": "presentation_run\\cases\\shared\\original\\modal",
+      "solver": "CalculiX 2.23"
+    },
+    "strength": {
+      "displacement_mm": 2.041833509637049,
+      "von_mises_mpa": 336.3028028451091,
+      "hotspot_node": 2091,
+      "hotspot_xyz_mm": [
+        26.3741,
+        20.7759,
+        3.0
+      ],
+      "reaction_n": [
+        1.386212e-09,
+        -780.0,
+        4.883965e-09
+      ],
+      "plastic_strain": 0.0010892,
+      "load_displacement": [
+        {
+          "force_n": 156.0,
+          "max_displacement_mm": 0.40065416010185967
+        },
+        {
+          "force_n": 312.0,
+          "max_displacement_mm": 0.805439714080375
+        },
+        {
+          "force_n": 507.0,
+          "max_displacement_mm": 1.3145952653148611
+        },
+        {
+          "force_n": 702.0,
+          "max_displacement_mm": 1.8311491069747519
+        },
+        {
+          "force_n": 780.0,
+          "max_displacement_mm": 2.041833509637049
+        }
+      ],
+      "deck_sha256": "45c3acb7cd6aec1d1ca23c3a4a61e00ab5de0633fb8287f35a91921b471253b0",
+      "evidence": "presentation_run\\cases\\alternate\\original\\strength",
+      "solver": "CalculiX 2.23"
+    }
+  },
+  {
+    "profile": "reference",
+    "id": "t4_h35",
+    "model": "presentation_run/models/t4_h35",
+    "thickness_mm": 4,
+    "flange_mm": 35,
+    "mass_kg": 0.21333660093227189,
+    "mesh_elements": 11768,
+    "mesh_target_mm": 2.5,
+    "mesh_nodes": 21272,
+    "cad_deck_sha256": "d37bba955242ab54bc3948ca0dc22e99cb9fd3d3544e96aff2a699c738dd1a38",
+    "static": {
+      "displacement_mm": 0.5244780018013744,
+      "von_mises_mpa": 157.6708593746377,
+      "hotspot_node": 3712,
+      "hotspot_xyz_mm": [
+        55.0,
+        22.0,
+        4.0
+      ],
+      "reaction_n": [
+        -7.100978e-10,
+        -500.0,
+        8.529106e-10
+      ],
+      "deck_sha256": "1aa37a2ca9c071700923035b7e7c96e4949a721f8ab8e795aa7fa366bc6df53f",
+      "evidence": "presentation_run\\cases\\reference\\t4_h35\\static",
+      "solver": "CalculiX 2.23"
+    },
+    "modal": {
+      "frequency_hz": 538.5886,
+      "frequencies_hz": [
+        538.5886,
+        1061.829,
+        1989.815,
+        3177.729,
+        6129.36,
+        6461.837
+      ],
+      "deck_sha256": "dae2df1976e7bc3b6eb4559e100af5898ff1ed4180fa8565545c2f22bc7e35c9",
+      "evidence": "presentation_run\\cases\\shared\\t4_h35\\modal",
+      "solver": "CalculiX 2.23"
+    },
+    "strength": {
+      "displacement_mm": 0.6862035118075259,
+      "von_mises_mpa": 206.2862100769751,
+      "hotspot_node": 3712,
+      "hotspot_xyz_mm": [
+        55.0,
+        22.0,
+        4.0
+      ],
+      "reaction_n": [
+        -2.847989e-11,
+        -650.0,
+        5.738698e-11
+      ],
+      "plastic_strain": 0.0,
+      "load_displacement": [
+        {
+          "force_n": 130.0,
+          "max_displacement_mm": 0.13653427341634503
+        },
+        {
+          "force_n": 260.0,
+          "max_displacement_mm": 0.27343560758196145
+        },
+        {
+          "force_n": 422.5,
+          "max_displacement_mm": 0.4450439720323853
+        },
+        {
+          "force_n": 585.0,
+          "max_displacement_mm": 0.617193318275704
+        },
+        {
+          "force_n": 650.0,
+          "max_displacement_mm": 0.6862035118075259
+        }
+      ],
+      "deck_sha256": "7d873c2e92418c6b45d1c961bc80d53c7da8b21133b2125d967a2ca14a75c181",
+      "evidence": "presentation_run\\cases\\reference\\t4_h35\\strength",
+      "solver": "CalculiX 2.23"
+    }
+  },
+  {
+    "profile": "alternate",
+    "id": "t4_h35",
+    "model": "presentation_run/models/t4_h35",
+    "thickness_mm": 4,
+    "flange_mm": 35,
+    "mass_kg": 0.21333660093227189,
+    "mesh_elements": 11768,
+    "mesh_target_mm": 2.5,
+    "mesh_nodes": 21272,
+    "cad_deck_sha256": "d37bba955242ab54bc3948ca0dc22e99cb9fd3d3544e96aff2a699c738dd1a38",
+    "static": {
+      "displacement_mm": 0.6293727580011785,
+      "von_mises_mpa": 189.20441251667944,
+      "hotspot_node": 3712,
+      "hotspot_xyz_mm": [
+        55.0,
+        22.0,
+        4.0
+      ],
+      "reaction_n": [
+        -9.15938e-10,
+        -600.0,
+        7.039542e-10
+      ],
+      "deck_sha256": "6f4ee1d90bd44d2cb57222cdb9025c238d5371144d5343f66ef36f2e98ff42df",
+      "evidence": "presentation_run\\cases\\alternate\\t4_h35\\static",
+      "solver": "CalculiX 2.23"
+    },
+    "modal": {
+      "frequency_hz": 538.5886,
+      "frequencies_hz": [
+        538.5886,
+        1061.829,
+        1989.815,
+        3177.729,
+        6129.36,
+        6461.837
+      ],
+      "deck_sha256": "dae2df1976e7bc3b6eb4559e100af5898ff1ed4180fa8565545c2f22bc7e35c9",
+      "evidence": "presentation_run\\cases\\shared\\t4_h35\\modal",
+      "solver": "CalculiX 2.23"
+    },
+    "strength": {
+      "displacement_mm": 0.8244787957873907,
+      "von_mises_mpa": 247.85545228894117,
+      "hotspot_node": 3712,
+      "hotspot_xyz_mm": [
+        55.0,
+        22.0,
+        4.0
+      ],
+      "reaction_n": [
+        2.268741e-12,
+        -780.0,
+        2.274803e-11
+      ],
+      "plastic_strain": 0.0,
+      "load_displacement": [
+        {
+          "force_n": 156.0,
+          "max_displacement_mm": 0.16387798824790542
+        },
+        {
+          "force_n": 312.0,
+          "max_displacement_mm": 0.32829119560741044
+        },
+        {
+          "force_n": 507.0,
+          "max_displacement_mm": 0.5344945140053596
+        },
+        {
+          "force_n": 702.0,
+          "max_displacement_mm": 0.7414724894868147
+        },
+        {
+          "force_n": 780.0,
+          "max_displacement_mm": 0.8244787957873907
+        }
+      ],
+      "deck_sha256": "027baabf592339ad6319c9c13ba6f934c0100daa9ce07c002aea27b892e3d1cc",
+      "evidence": "presentation_run\\cases\\alternate\\t4_h35\\strength",
+      "solver": "CalculiX 2.23"
+    }
+  },
+  {
+    "profile": "reference",
+    "id": "t4p5_h36",
+    "model": "module09/trial_4p5mm",
+    "thickness_mm": 4.5,
+    "flange_mm": 36,
+    "mass_kg": 0.24111344365368648,
+    "mesh_elements": 17372,
+    "mesh_target_mm": 2.0,
+    "mesh_nodes": 31686,
+    "cad_deck_sha256": "ac574d09b6cb61adfdb5b6051e8834140734c9ff4cb959db34fa030cfbb962a4",
+    "static": {
+      "displacement_mm": 0.383434008391064,
+      "von_mises_mpa": 130.52294757637057,
+      "hotspot_node": 20,
+      "hotspot_xyz_mm": [
+        25.0,
+        22.0,
+        4.5
+      ],
+      "reaction_n": [
+        -6.790479e-10,
+        -500.0,
+        1.316442e-09
+      ],
+      "deck_sha256": "c4e2bc75de337234fd4c6356918d5a01aaf142ea2232a98047b8d67f28b48370",
+      "evidence": "presentation_run\\cases\\reference\\t4p5_h36\\static",
+      "solver": "CalculiX 2.23"
+    },
+    "modal": {
+      "frequency_hz": 601.2032,
+      "frequencies_hz": [
+        601.2032,
+        1174.18,
+        2165.972,
+        3452.93,
+        6728.285,
+        6813.698
+      ],
+      "deck_sha256": "8bb64baa5262c9eca0d85e90004d927151b22175120efc65e82c360ee6f0b284",
+      "evidence": "presentation_run\\cases\\shared\\t4p5_h36\\modal",
+      "solver": "CalculiX 2.23"
+    },
+    "strength": {
+      "displacement_mm": 0.5006681139074781,
+      "von_mises_mpa": 170.4484947742819,
+      "hotspot_node": 20,
+      "hotspot_xyz_mm": [
+        25.0,
+        22.0,
+        4.5
+      ],
+      "reaction_n": [
+        -2.696154e-11,
+        -650.0,
+        6.223289e-11
+      ],
+      "plastic_strain": 0.0,
+      "load_displacement": [
+        {
+          "force_n": 130.0,
+          "max_displacement_mm": 0.09978021496664666
+        },
+        {
+          "force_n": 260.0,
+          "max_displacement_mm": 0.19974078098164058
+        },
+        {
+          "force_n": 422.5,
+          "max_displacement_mm": 0.3249359887189408
+        },
+        {
+          "force_n": 585.0,
+          "max_displacement_mm": 0.4504047798207171
+        },
+        {
+          "force_n": 650.0,
+          "max_displacement_mm": 0.5006681139074781
+        }
+      ],
+      "deck_sha256": "0c716090aed809b3d13dfd991e48445a02ecd1b16a8141e8f607dd4db62baca3",
+      "evidence": "presentation_run\\cases\\reference\\t4p5_h36\\strength",
+      "solver": "CalculiX 2.23"
+    }
+  },
+  {
+    "profile": "alternate",
+    "id": "t4p5_h36",
+    "model": "module09/trial_4p5mm",
+    "thickness_mm": 4.5,
+    "flange_mm": 36,
+    "mass_kg": 0.24111344365368648,
+    "mesh_elements": 17372,
+    "mesh_target_mm": 2.0,
+    "mesh_nodes": 31686,
+    "cad_deck_sha256": "ac574d09b6cb61adfdb5b6051e8834140734c9ff4cb959db34fa030cfbb962a4",
+    "static": {
+      "displacement_mm": 0.4601209347123208,
+      "von_mises_mpa": 156.6275392328704,
+      "hotspot_node": 20,
+      "hotspot_xyz_mm": [
+        25.0,
+        22.0,
+        4.5
+      ],
+      "reaction_n": [
+        -9.563621e-10,
+        -600.0,
+        1.883858e-09
+      ],
+      "deck_sha256": "6489512bd21e53aaa38f1566936d9ea9a128ec01d2733aa1c205b91b49b9df0a",
+      "evidence": "presentation_run\\cases\\alternate\\t4p5_h36\\static",
+      "solver": "CalculiX 2.23"
+    },
+    "modal": {
+      "frequency_hz": 601.2032,
+      "frequencies_hz": [
+        601.2032,
+        1174.18,
+        2165.972,
+        3452.93,
+        6728.285,
+        6813.698
+      ],
+      "deck_sha256": "8bb64baa5262c9eca0d85e90004d927151b22175120efc65e82c360ee6f0b284",
+      "evidence": "presentation_run\\cases\\shared\\t4p5_h36\\modal",
+      "solver": "CalculiX 2.23"
+    },
+    "strength": {
+      "displacement_mm": 0.6013236787222499,
+      "von_mises_mpa": 204.72121112916994,
+      "hotspot_node": 20,
+      "hotspot_xyz_mm": [
+        25.0,
+        22.0,
+        4.5
+      ],
+      "reaction_n": [
+        -8.559908e-11,
+        -780.0,
+        -1.100275e-11
+      ],
+      "plastic_strain": 0.0,
+      "load_displacement": [
+        {
+          "force_n": 156.0,
+          "max_displacement_mm": 0.11975623291492145
+        },
+        {
+          "force_n": 312.0,
+          "max_displacement_mm": 0.23977344720508983
+        },
+        {
+          "force_n": 507.0,
+          "max_displacement_mm": 0.39014649888747577
+        },
+        {
+          "force_n": 702.0,
+          "max_displacement_mm": 0.5409097135748209
+        },
+        {
+          "force_n": 780.0,
+          "max_displacement_mm": 0.6013236787222499
+        }
+      ],
+      "deck_sha256": "674e8af2ae190c449d0280330a5a630c8d63bb07d4455166bb9ea9eeb6a4f8dc",
+      "evidence": "presentation_run\\cases\\alternate\\t4p5_h36\\strength",
+      "solver": "CalculiX 2.23"
+    }
+  },
+  {
+    "profile": "reference",
+    "id": "t4p5_h40_remesh",
+    "model": "presentation_run/models/t4p5_h40_remesh",
+    "thickness_mm": 4.5,
+    "flange_mm": 40,
+    "mass_kg": 0.2524174436536864,
+    "mesh_elements": 17364,
+    "mesh_target_mm": 2.0,
+    "mesh_nodes": 32056,
+    "cad_deck_sha256": "1dd9c2cddd036f53a4bd8052bebc39c87cc9e134de115531038b61850f7effd2",
+    "static": {
+      "displacement_mm": 0.4645735801119915,
+      "von_mises_mpa": 144.06090937426555,
+      "hotspot_node": 410,
+      "hotspot_xyz_mm": [
+        15.0,
+        22.0,
+        4.5
+      ],
+      "reaction_n": [
+        -2.607379e-09,
+        -500.0,
+        -1.619346e-09
+      ],
+      "deck_sha256": "e776efb8e43af15a7e5989f4e56a1f77754198c5776f862bbcacc5603aee23f2",
+      "evidence": "presentation_run\\cases\\reference\\t4p5_h40_remesh\\static",
+      "solver": "CalculiX 2.23"
+    },
+    "modal": {
+      "frequency_hz": 558.4943,
+      "frequencies_hz": [
+        558.4943,
+        1078.753,
+        1874.688,
+        3064.374,
+        6288.797,
+        6686.552
+      ],
+      "deck_sha256": "612637a861387db0357e447aef248ec9e1a35ba327e787fbf2993d2c5cce8456",
+      "evidence": "presentation_run\\cases\\shared\\t4p5_h40_remesh\\modal",
+      "solver": "CalculiX 2.23"
+    },
+    "strength": {
+      "displacement_mm": 0.6064216125467294,
+      "von_mises_mpa": 188.11425590907166,
+      "hotspot_node": 410,
+      "hotspot_xyz_mm": [
+        15.0,
+        22.0,
+        4.5
+      ],
+      "reaction_n": [
+        -2.181366e-12,
+        -650.0,
+        3.96092e-11
+      ],
+      "plastic_strain": 0.0,
+      "load_displacement": [
+        {
+          "force_n": 130.0,
+          "max_displacement_mm": 0.12088693052272405
+        },
+        {
+          "force_n": 260.0,
+          "max_displacement_mm": 0.2419784840782441
+        },
+        {
+          "force_n": 422.5,
+          "max_displacement_mm": 0.3936170716273034
+        },
+        {
+          "force_n": 585.0,
+          "max_displacement_mm": 0.545560119107836
+        },
+        {
+          "force_n": 650.0,
+          "max_displacement_mm": 0.6064216125467294
+        }
+      ],
+      "deck_sha256": "6372cfa895c44cc238e38bf6ed73cbe702a48e1831f40912d13cf48d06981626",
+      "evidence": "presentation_run\\cases\\reference\\t4p5_h40_remesh\\strength",
+      "solver": "CalculiX 2.23"
+    }
+  },
+  {
+    "profile": "alternate",
+    "id": "t4p5_h40_remesh",
+    "model": "presentation_run/models/t4p5_h40_remesh",
+    "thickness_mm": 4.5,
+    "flange_mm": 40,
+    "mass_kg": 0.2524174436536864,
+    "mesh_elements": 17364,
+    "mesh_target_mm": 2.0,
+    "mesh_nodes": 32056,
+    "cad_deck_sha256": "1dd9c2cddd036f53a4bd8052bebc39c87cc9e134de115531038b61850f7effd2",
+    "static": {
+      "displacement_mm": 0.5574883262403273,
+      "von_mises_mpa": 172.87249642886553,
+      "hotspot_node": 410,
+      "hotspot_xyz_mm": [
+        15.0,
+        22.0,
+        4.5
+      ],
+      "reaction_n": [
+        -3.143848e-09,
+        -600.0,
+        -1.026553e-09
+      ],
+      "deck_sha256": "498e336a6d3e280ac5544368e9ec722e39ee61dfefe74a4354c4d54c3c3e2942",
+      "evidence": "presentation_run\\cases\\alternate\\t4p5_h40_remesh\\static",
+      "solver": "CalculiX 2.23"
+    },
+    "modal": {
+      "frequency_hz": 558.4943,
+      "frequencies_hz": [
+        558.4943,
+        1078.753,
+        1874.688,
+        3064.374,
+        6288.797,
+        6686.552
+      ],
+      "deck_sha256": "612637a861387db0357e447aef248ec9e1a35ba327e787fbf2993d2c5cce8456",
+      "evidence": "presentation_run\\cases\\shared\\t4p5_h40_remesh\\modal",
+      "solver": "CalculiX 2.23"
+    },
+    "strength": {
+      "displacement_mm": 0.7282872876942486,
+      "von_mises_mpa": 225.93526142195645,
+      "hotspot_node": 410,
+      "hotspot_xyz_mm": [
+        15.0,
+        22.0,
+        4.5
+      ],
+      "reaction_n": [
+        -9.627854e-13,
+        -780.0,
+        -4.066436e-11
+      ],
+      "plastic_strain": 0.0,
+      "load_displacement": [
+        {
+          "force_n": 156.0,
+          "max_displacement_mm": 0.14508585213941752
+        },
+        {
+          "force_n": 312.0,
+          "max_displacement_mm": 0.290469675869706
+        },
+        {
+          "force_n": 507.0,
+          "max_displacement_mm": 0.4725896455082294
+        },
+        {
+          "force_n": 702.0,
+          "max_displacement_mm": 0.6551448567902624
+        },
+        {
+          "force_n": 780.0,
+          "max_displacement_mm": 0.7282872876942486
+        }
+      ],
+      "deck_sha256": "049e752ec22326c0fa29bdc63d8f00005ae6cdcf1bb17b6e2c17c63e27e6e8e6",
+      "evidence": "presentation_run\\cases\\alternate\\t4p5_h40_remesh\\strength",
+      "solver": "CalculiX 2.23"
+    }
+  },
+  {
+    "profile": "reference",
+    "id": "t5_h40",
+    "model": "presentation_run/models/t5_h40",
+    "thickness_mm": 5,
+    "flange_mm": 40,
+    "mass_kg": 0.27855690139840805,
+    "mesh_elements": 10723,
+    "mesh_target_mm": 2.5,
+    "mesh_nodes": 20098,
+    "cad_deck_sha256": "343ce0ec3e76ef53ed6373707c9e908994d192e5d7683af842065794c3eb8e19",
+    "static": {
+      "displacement_mm": 0.33653091669039215,
+      "von_mises_mpa": 118.4589444991978,
+      "hotspot_node": 20,
+      "hotspot_xyz_mm": [
+        25.0,
+        22.0,
+        5.0
+      ],
+      "reaction_n": [
+        1.224276e-09,
+        -500.0,
+        3.718746e-09
+      ],
+      "deck_sha256": "6fda3900a2967bb6b65f83ae44320e2b66ea630e7161c430d28af6aeb817ecbf",
+      "evidence": "presentation_run\\cases\\reference\\t5_h40\\static",
+      "solver": "CalculiX 2.23"
+    },
+    "modal": {
+      "frequency_hz": 627.385,
+      "frequencies_hz": [
+        627.385,
+        1203.077,
+        2086.704,
+        3388.226,
+        6877.142,
+        6930.994
+      ],
+      "deck_sha256": "a730a9215617a16c95d21170b0ef8143298ec581476429c7db8105f8482d70dc",
+      "evidence": "presentation_run\\cases\\shared\\t5_h40\\modal",
+      "solver": "CalculiX 2.23"
+    },
+    "strength": {
+      "displacement_mm": 0.438784731786246,
+      "von_mises_mpa": 154.50305769743716,
+      "hotspot_node": 20,
+      "hotspot_xyz_mm": [
+        25.0,
+        22.0,
+        5.0
+      ],
+      "reaction_n": [
+        8.231638e-12,
+        -650.0,
+        2.233236e-11
+      ],
+      "plastic_strain": 0.0,
+      "load_displacement": [
+        {
+          "force_n": 130.0,
+          "max_displacement_mm": 0.08754962990685226
+        },
+        {
+          "force_n": 260.0,
+          "max_displacement_mm": 0.17520431206993684
+        },
+        {
+          "force_n": 422.5,
+          "max_displacement_mm": 0.2849180146756429
+        },
+        {
+          "force_n": 585.0,
+          "max_displacement_mm": 0.3947911287107142
+        },
+        {
+          "force_n": 650.0,
+          "max_displacement_mm": 0.438784731786246
+        }
+      ],
+      "deck_sha256": "add3664da1bccde63df3ed05477503ef5eb2d64bb544f60b6836c069d99ad80e",
+      "evidence": "presentation_run\\cases\\reference\\t5_h40\\strength",
+      "solver": "CalculiX 2.23"
+    }
+  },
+  {
+    "profile": "alternate",
+    "id": "t5_h40",
+    "model": "presentation_run/models/t5_h40",
+    "thickness_mm": 5,
+    "flange_mm": 40,
+    "mass_kg": 0.27855690139840805,
+    "mesh_elements": 10723,
+    "mesh_target_mm": 2.5,
+    "mesh_nodes": 20098,
+    "cad_deck_sha256": "343ce0ec3e76ef53ed6373707c9e908994d192e5d7683af842065794c3eb8e19",
+    "static": {
+      "displacement_mm": 0.40383618369352076,
+      "von_mises_mpa": 142.15093523742388,
+      "hotspot_node": 20,
+      "hotspot_xyz_mm": [
+        25.0,
+        22.0,
+        5.0
+      ],
+      "reaction_n": [
+        1.499593e-09,
+        -600.0,
+        4.376847e-09
+      ],
+      "deck_sha256": "e3f4dbfbeb91035fcecb77d28c80ea7bf813e5e451d11ad6fbe1e171453260b7",
+      "evidence": "presentation_run\\cases\\alternate\\t5_h40\\static",
+      "solver": "CalculiX 2.23"
+    },
+    "modal": {
+      "frequency_hz": 627.385,
+      "frequencies_hz": [
+        627.385,
+        1203.077,
+        2086.704,
+        3388.226,
+        6877.142,
+        6930.994
+      ],
+      "deck_sha256": "a730a9215617a16c95d21170b0ef8143298ec581476429c7db8105f8482d70dc",
+      "evidence": "presentation_run\\cases\\shared\\t5_h40\\modal",
+      "solver": "CalculiX 2.23"
+    },
+    "strength": {
+      "displacement_mm": 0.5268474575940517,
+      "von_mises_mpa": 185.52336040656155,
+      "hotspot_node": 20,
+      "hotspot_xyz_mm": [
+        25.0,
+        22.0,
+        5.0
+      ],
+      "reaction_n": [
+        4.062173e-11,
+        -780.0,
+        -1.024745e-10
+      ],
+      "plastic_strain": 0.0,
+      "load_displacement": [
+        {
+          "force_n": 156.0,
+          "max_displacement_mm": 0.10507156911618193
+        },
+        {
+          "force_n": 312.0,
+          "max_displacement_mm": 0.2102950991722335
+        },
+        {
+          "force_n": 507.0,
+          "max_displacement_mm": 0.3420316679747015
+        },
+        {
+          "force_n": 702.0,
+          "max_displacement_mm": 0.47399767836794376
+        },
+        {
+          "force_n": 780.0,
+          "max_displacement_mm": 0.5268474575940517
+        }
+      ],
+      "deck_sha256": "f941de589052ee8f5aeac642fec0dc2b507d44ec1f520662d825f38cabbcb81c",
+      "evidence": "presentation_run\\cases\\alternate\\t5_h40\\strength",
+      "solver": "CalculiX 2.23"
+    }
+  },
+  {
+    "profile": "reference",
+    "id": "t5p5_h40",
+    "model": "presentation_run/models/t5p5_h40",
+    "thickness_mm": 5.5,
+    "flange_mm": 40,
+    "mass_kg": 0.3043149741664361,
+    "mesh_elements": 11553,
+    "mesh_target_mm": 2.5,
+    "mesh_nodes": 21162,
+    "cad_deck_sha256": "e2ed5a80b15a8f1c8446b02476c3334365d711a43e108e525e5a10d1631677fc",
+    "static": {
+      "displacement_mm": 0.24957360613099314,
+      "von_mises_mpa": 98.2937309123686,
+      "hotspot_node": 3750,
+      "hotspot_xyz_mm": [
+        15.0,
+        22.0,
+        5.5
+      ],
+      "reaction_n": [
+        7.413679e-10,
+        -500.0,
+        -4.508612e-09
+      ],
+      "deck_sha256": "b9c2a87a7efb59d94483a1a391d2b3bc42bf7d3e58274110289783e99db6eadc",
+      "evidence": "presentation_run\\cases\\reference\\t5p5_h40\\static",
+      "solver": "CalculiX 2.23"
+    },
+    "modal": {
+      "frequency_hz": 697.4475,
+      "frequencies_hz": [
+        697.4475,
+        1330.513,
+        2318.304,
+        3723.162,
+        7012.363,
+        7581.866
+      ],
+      "deck_sha256": "2d19bbd6839105950462d83ffed162f50f2245804ac8cc463810a506246f73ef",
+      "evidence": "presentation_run\\cases\\shared\\t5p5_h40\\modal",
+      "solver": "CalculiX 2.23"
+    },
+    "strength": {
+      "displacement_mm": 0.32516735222733517,
+      "von_mises_mpa": 128.09402918871018,
+      "hotspot_node": 3750,
+      "hotspot_xyz_mm": [
+        15.0,
+        22.0,
+        5.5
+      ],
+      "reaction_n": [
+        -2.760103e-11,
+        -650.0,
+        1.02979e-10
+      ],
+      "plastic_strain": 0.0,
+      "load_displacement": [
+        {
+          "force_n": 130.0,
+          "max_displacement_mm": 0.0649181026537484
+        },
+        {
+          "force_n": 260.0,
+          "max_displacement_mm": 0.12989405683215324
+        },
+        {
+          "force_n": 422.5,
+          "max_displacement_mm": 0.21119555825744177
+        },
+        {
+          "force_n": 585.0,
+          "max_displacement_mm": 0.2925859309354524
+        },
+        {
+          "force_n": 650.0,
+          "max_displacement_mm": 0.32516735222733517
+        }
+      ],
+      "deck_sha256": "936d18b97a66c2e675cbe33aab5d68c493467b118a76b3a2606b9941bd189bc3",
+      "evidence": "presentation_run\\cases\\reference\\t5p5_h40\\strength",
+      "solver": "CalculiX 2.23"
+    }
+  },
+  {
+    "profile": "alternate",
+    "id": "t5p5_h40",
+    "model": "presentation_run/models/t5p5_h40",
+    "thickness_mm": 5.5,
+    "flange_mm": 40,
+    "mass_kg": 0.3043149741664361,
+    "mesh_elements": 11553,
+    "mesh_target_mm": 2.5,
+    "mesh_nodes": 21162,
+    "cad_deck_sha256": "e2ed5a80b15a8f1c8446b02476c3334365d711a43e108e525e5a10d1631677fc",
+    "static": {
+      "displacement_mm": 0.29948807334631616,
+      "von_mises_mpa": 117.95227414013934,
+      "hotspot_node": 3750,
+      "hotspot_xyz_mm": [
+        15.0,
+        22.0,
+        5.5
+      ],
+      "reaction_n": [
+        8.743513e-10,
+        -600.0,
+        -4.945107e-09
+      ],
+      "deck_sha256": "ed84ebfcd17bd12f71ab52b9d26cfb4081c4e81fc2cc27b7549eb6f08a6446b2",
+      "evidence": "presentation_run\\cases\\alternate\\t5p5_h40\\static",
+      "solver": "CalculiX 2.23"
+    },
+    "modal": {
+      "frequency_hz": 697.4475,
+      "frequencies_hz": [
+        697.4475,
+        1330.513,
+        2318.304,
+        3723.162,
+        7012.363,
+        7581.866
+      ],
+      "deck_sha256": "2d19bbd6839105950462d83ffed162f50f2245804ac8cc463810a506246f73ef",
+      "evidence": "presentation_run\\cases\\shared\\t5p5_h40\\modal",
+      "solver": "CalculiX 2.23"
+    },
+    "strength": {
+      "displacement_mm": 0.39037212108491265,
+      "von_mises_mpa": 153.78741887050865,
+      "hotspot_node": 3750,
+      "hotspot_xyz_mm": [
+        15.0,
+        22.0,
+        5.5
+      ],
+      "reaction_n": [
+        -2.224354e-11,
+        -780.0,
+        -1.124079e-10
+      ],
+      "plastic_strain": 0.0,
+      "load_displacement": [
+        {
+          "force_n": 156.0,
+          "max_displacement_mm": 0.07790849811611814
+        },
+        {
+          "force_n": 312.0,
+          "max_displacement_mm": 0.15590108114005832
+        },
+        {
+          "force_n": 507.0,
+          "max_displacement_mm": 0.25350791595574884
+        },
+        {
+          "force_n": 702.0,
+          "max_displacement_mm": 0.35124217762879767
+        },
+        {
+          "force_n": 780.0,
+          "max_displacement_mm": 0.39037212108491265
+        }
+      ],
+      "deck_sha256": "fc1525f2ed8be0a2fcd01c3cfdf5595dc56c1580d0236677fced2c55a0d6a768",
+      "evidence": "presentation_run\\cases\\alternate\\t5p5_h40\\strength",
+      "solver": "CalculiX 2.23"
+    }
+  }
+]

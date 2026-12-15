@@ -1,0 +1,18 @@
+{
+  "displacement_mm": 0.29948807334631616,
+  "von_mises_mpa": 117.95227414013934,
+  "hotspot_node": 3750,
+  "hotspot_xyz_mm": [
+    15.0,
+    22.0,
+    5.5
+  ],
+  "reaction_n": [
+    8.743513e-10,
+    -600.0,
+    -4.945107e-09
+  ],
+  "deck_sha256": "ed84ebfcd17bd12f71ab52b9d26cfb4081c4e81fc2cc27b7549eb6f08a6446b2",
+  "evidence": "presentation_run\\cases\\alternate\\t5p5_h40\\static",
+  "solver": "CalculiX 2.23"
+}

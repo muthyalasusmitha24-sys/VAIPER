@@ -1,0 +1,86 @@
+{
+  "profile": "reference",
+  "id": "t5p5_h40",
+  "model": "presentation_run/models/t5p5_h40",
+  "thickness_mm": 5.5,
+  "flange_mm": 40,
+  "mass_kg": 0.3043149741664361,
+  "mesh_elements": 11553,
+  "mesh_target_mm": 2.5,
+  "mesh_nodes": 21162,
+  "cad_deck_sha256": "e2ed5a80b15a8f1c8446b02476c3334365d711a43e108e525e5a10d1631677fc",
+  "static": {
+    "displacement_mm": 0.24957360613099314,
+    "von_mises_mpa": 98.2937309123686,
+    "hotspot_node": 3750,
+    "hotspot_xyz_mm": [
+      15.0,
+      22.0,
+      5.5
+    ],
+    "reaction_n": [
+      7.413679e-10,
+      -500.0,
+      -4.508612e-09
+    ],
+    "deck_sha256": "b9c2a87a7efb59d94483a1a391d2b3bc42bf7d3e58274110289783e99db6eadc",
+    "evidence": "presentation_run\\cases\\reference\\t5p5_h40\\static",
+    "solver": "CalculiX 2.23"
+  },
+  "modal": {
+    "frequency_hz": 697.4475,
+    "frequencies_hz": [
+      697.4475,
+      1330.513,
+      2318.304,
+      3723.162,
+      7012.363,
+      7581.866
+    ],
+    "deck_sha256": "2d19bbd6839105950462d83ffed162f50f2245804ac8cc463810a506246f73ef",
+    "evidence": "presentation_run\\cases\\shared\\t5p5_h40\\modal",
+    "solver": "CalculiX 2.23"
+  },
+  "strength": {
+    "displacement_mm": 0.32516735222733517,
+    "von_mises_mpa": 128.09402918871018,
+    "hotspot_node": 3750,
+    "hotspot_xyz_mm": [
+      15.0,
+      22.0,
+      5.5
+    ],
+    "reaction_n": [
+      -2.760103e-11,
+      -650.0,
+      1.02979e-10
+    ],
+    "plastic_strain": 0.0,
+    "load_displacement": [
+      {
+        "force_n": 130.0,
+        "max_displacement_mm": 0.0649181026537484
+      },
+      {
+        "force_n": 260.0,
+        "max_displacement_mm": 0.12989405683215324
+      },
+      {
+        "force_n": 422.5,
+        "max_displacement_mm": 0.21119555825744177
+      },
+      {
+        "force_n": 585.0,
+        "max_displacement_mm": 0.2925859309354524
+      },
+      {
+        "force_n": 650.0,
+        "max_displacement_mm": 0.32516735222733517
+      }
+    ],
+    "deck_sha256": "936d18b97a66c2e675cbe33aab5d68c493467b118a76b3a2606b9941bd189bc3",
+    "evidence": "presentation_run\\cases\\reference\\t5p5_h40\\strength",
+    "solver": "CalculiX 2.23"
+  },
+  "inputs_sha256": "65697cc66494893f0297646b5cdab0b57dfb0b8f31701595947a24b79c6dde5c"
+}

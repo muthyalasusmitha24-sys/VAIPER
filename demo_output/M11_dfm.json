@@ -1,0 +1,9 @@
+{
+  "bend_allowance_mm": 6.691592352146259,
+  "bend_deduction_mm": 5.308407647853741,
+  "minimum_ligament_mm": 6,
+  "flange_bend_ligament_mm": 11.0,
+  "flange_edge_ligament_mm": 8.0,
+  "side_edge_ligament_mm": 15.0,
+  "material_formability_and_springback": "Await shop data"
+}
