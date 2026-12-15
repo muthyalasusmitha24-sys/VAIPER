@@ -191,6 +191,8 @@ def artifact_list(job_id=None):
     artifacts = [{"label": label, "url": f"{prefix}/{name}"} for name, (label, _) in ASSETS.items()]
     if job_id is None and (OUT / "upstream_working_load.json").is_file():
         artifacts.append({"label": "Upstream working-load verification", "url": "/files/base/workingload"})
+    if job_id is None and (OUT / "upstream_dvp_results.json").is_file():
+        artifacts.append({"label": "Upstream DVP solver reports", "url": "/files/base/dvpresults"})
     return artifacts
 
 
@@ -530,6 +532,8 @@ class Handler(BaseHTTPRequestHandler):
                 target = OUT / "RTM.csv"
             if file[1] == "base" and file[2] == "workingload":
                 target = OUT / "upstream_working_load.json"
+            if file[1] == "base" and file[2] == "dvpresults":
+                target = OUT / "upstream_dvp_results.json"
             if file[1] != "base" and file[2] == "log":
                 target = folder / "build.log"
             if target and target.is_file() and target.resolve().is_relative_to(OUT.resolve()):

@@ -11,7 +11,15 @@ CASE_ALIASES = {
     "PER_STIFF": ("PER_STIFF_Z", "PER_STIFF_X"),
     "PER_FATIGUE": ("PHYS_FATIGUE",),
 }
-RUNNABLE_CASES = ("PER_WORK", "PER_MISUSE", "PER_STIFF_Z", "PER_STIFF_X", "PER_MODAL")
+NONLINEAR_PILOTS = ("LC1", "LC2", "LC4", "LC7")
+RUNNABLE_CASES = ("PER_WORK", "PER_MISUSE", "PER_STIFF_Z", "PER_STIFF_X", "PER_MODAL", *NONLINEAR_PILOTS)
+LC3_INPUTS = (
+    "Approved seat and rear-inboard-foot geometry revisions, with R-point XYZ in mm and a reference drawing or CAD datum.",
+    "Vehicle coordinate axes, moment axis and sign, and confirmation of the 530 N·m load history and application point.",
+    "Approved seat-to-foot load transfer, expressed as force and moment components at the track interface, or a seat and track assembly model that resolves them.",
+    "Floor and track fixture definitions, including fastener, weld-nut, contact and preload assumptions where applicable.",
+    "Acceptance criteria for SRB-SAF-001 and SRB-SAF-002, including evaluation locations and the evidence required for a pass.",
+)
 REVIEW_REASONS = {
     "LC1": "Review the pulse-to-foot load mapping, joint model, and unloaded permanent set.",
     "LC2": "Review the rearward pulse load mapping and anchorage separation model.",
@@ -64,6 +72,9 @@ def case_register(requirements_path, run_dir):
         missing_links = sorted(set(source["req_ids"] if source else ()) - set(case["req_ids"]))
         if case["verification_type"] == "PHYSICAL_TEST":
             status, detail = "PHYSICAL_TEST_PENDING", "Record results from the physical test procedure."
+        elif case_id in NONLINEAR_PILOTS:
+            status = "PILOT_READY"
+            detail = "Runnable as a nonlinear static pilot. " + REVIEW_REASONS[case_id]
         elif case_id in RUNNABLE_CASES:
             status, detail = "PILOT_READY", "Runnable with the corrected fixture for engineering assessment."
         else:
@@ -86,6 +97,7 @@ def case_register(requirements_path, run_dir):
                 "requirements_case": source,
                 "status": "MISSING_DVP_CASE",
                 "detail": REVIEW_REASONS.get(case_id, "Define and approve the missing DVP case."),
+                **({"required_inputs": list(LC3_INPUTS)} if case_id == "LC3" else {}),
             })
 
     rtm = {}

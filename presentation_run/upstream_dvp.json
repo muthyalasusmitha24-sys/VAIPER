@@ -225,8 +225,8 @@
           "SRB-SAF-009"
         ]
       },
-      "status": "ENGINEERING_REVIEW",
-      "detail": "Review the pulse-to-foot load mapping, joint model, and unloaded permanent set.",
+      "status": "PILOT_READY",
+      "detail": "Runnable as a nonlinear static pilot. Review the pulse-to-foot load mapping, joint model, and unloaded permanent set.",
       "missing_dvp_requirement_ids": []
     },
     {
@@ -274,8 +274,8 @@
           "SRB-SAF-008"
         ]
       },
-      "status": "ENGINEERING_REVIEW",
-      "detail": "Review the rearward pulse load mapping and anchorage separation model.",
+      "status": "PILOT_READY",
+      "detail": "Runnable as a nonlinear static pilot. Review the rearward pulse load mapping and anchorage separation model.",
       "missing_dvp_requirement_ids": []
     },
     {
@@ -327,7 +327,7 @@
         ]
       },
       "status": "ENGINEERING_REVIEW",
-      "detail": "Review the belt load path, joint capacities, coupon curve, and fracture assessment. Upstream DVP lacks links to SRB-SAF-001.",
+      "detail": "Runnable as a nonlinear static pilot. Review the belt load path, joint capacities, coupon curve, and fracture assessment. Upstream DVP lacks links to SRB-SAF-001.",
       "missing_dvp_requirement_ids": [
         "SRB-SAF-001"
       ]
@@ -373,8 +373,8 @@
           "SRB-SAF-006"
         ]
       },
-      "status": "ENGINEERING_REVIEW",
-      "detail": "Review whether the static proxy can represent the intended dynamic envelope.",
+      "status": "PILOT_READY",
+      "detail": "Runnable as a nonlinear static pilot. Review whether the static proxy can represent the intended dynamic envelope.",
       "missing_dvp_requirement_ids": []
     },
     {
@@ -671,7 +671,14 @@
         ]
       },
       "status": "MISSING_DVP_CASE",
-      "detail": "Define the R-point coordinate frame, moment transfer to the foot, and acceptance evidence."
+      "detail": "Define the R-point coordinate frame, moment transfer to the foot, and acceptance evidence.",
+      "required_inputs": [
+        "Approved seat and rear-inboard-foot geometry revisions, with R-point XYZ in mm and a reference drawing or CAD datum.",
+        "Vehicle coordinate axes, moment axis and sign, and confirmation of the 530 N\u00b7m load history and application point.",
+        "Approved seat-to-foot load transfer, expressed as force and moment components at the track interface, or a seat and track assembly model that resolves them.",
+        "Floor and track fixture definitions, including fastener, weld-nut, contact and preload assumptions where applicable.",
+        "Acceptance criteria for SRB-SAF-001 and SRB-SAF-002, including evaluation locations and the evidence required for a pass."
+      ]
     }
   ],
   "requirement_cases": {

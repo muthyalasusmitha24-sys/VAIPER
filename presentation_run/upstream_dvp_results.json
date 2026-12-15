@@ -180,5 +180,319 @@
       }
     ],
     "requirement_outcome": "PENDING"
+  },
+  {
+    "scope": "M9 pilot using the upstream DVP and corrected fixture",
+    "document_id": "SRB-REQ-001",
+    "concept_id": "C5_gusseted_L_2p5",
+    "dvp_id": "DVP-05-LC1",
+    "load_case_id": "LC1",
+    "requirement_ids": [
+      "SRB-REG-001",
+      "SRB-SAF-001",
+      "SRB-SAF-002",
+      "SRB-SAF-008",
+      "SRB-SAF-009"
+    ],
+    "force_vector_N": [
+      736.0,
+      0.0,
+      1104.0
+    ],
+    "moment_vector_Nm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fixture_overlap_removed_nodes": 78,
+    "input_sha256": {
+      "dvp_package.json": "daa71edd759a0e4f2b95da8071a098ca033ed459d7141b4ee017b97b03920cd7",
+      "C5_gusseted_L_2p5_LC1.inp": "37747597adac336e8c4fe6e5c0da16a0de95c7aa12c283e96faee8ad2b0f2808",
+      "C5_gusseted_L_2p5_sets.inp": "54add795a0bff15459824ec06fe89b191db5de0881861879d03b320051328232",
+      "C5_gusseted_L_2p5_mesh.inp": "34cea92bb9359dd8c62dde07e862d70fd22b8d96255fb32133d88d1e75a926b7"
+    },
+    "corrected_deck_sha256": "e8169d8c4c8fe4c2f38476112f582dc92b120cd19052588d5d4db0747d5f22d8",
+    "corrected_sets_sha256": "e7bba732f93afefa91ee0ba8da50cf47c0255867df810805ebd31af063d04061",
+    "peak_loaded_displacement_mm": 0.22782920946789045,
+    "peak_nodal_von_mises_mpa": 348.02508765701117,
+    "peak_equivalent_plastic_strain": 0.000391772,
+    "load_history": [
+      {
+        "load_factor": 1.0,
+        "peak_displacement_mm": 0.22782920946789045
+      }
+    ],
+    "checks": [
+      {
+        "metric": "Fracture assessment",
+        "value": null,
+        "outcome": "PENDING",
+        "reason": "The upstream plastic curve does not model fracture."
+      },
+      {
+        "metric": "Permanent track-face displacement",
+        "value": null,
+        "outcome": "PENDING",
+        "reason": "The upstream load step does not unload the bracket."
+      }
+    ],
+    "requirement_outcome": "PENDING",
+    "solver_status": "COMPLETE",
+    "numerical_settings": {
+      "initial_increment": 1.0,
+      "maximum_increment": 1.0
+    },
+    "model_limits": [
+      "Upstream placeholder material curve and idealized rigid joint couplings.",
+      "Diagnostic nonlinear-static response under the specified equivalent static vector."
+    ],
+    "solver_attempts": [
+      {
+        "solver_status": "TIMED_OUT",
+        "last_completed_load_factor": 0.2,
+        "corrected_deck_sha256": "f7961a126264b6fcaee140ba95ec0c4230bd6fd2ae2c5700506126e40731f266"
+      },
+      {
+        "solver_status": "COMPLETE",
+        "numerical_settings": {
+          "initial_increment": 1.0,
+          "maximum_increment": 1.0
+        },
+        "corrected_deck_sha256": "e8169d8c4c8fe4c2f38476112f582dc92b120cd19052588d5d4db0747d5f22d8"
+      }
+    ]
+  },
+  {
+    "scope": "M9 pilot using the upstream DVP and corrected fixture",
+    "document_id": "SRB-REQ-001",
+    "concept_id": "C5_gusseted_L_2p5",
+    "dvp_id": "DVP-05-LC2",
+    "load_case_id": "LC2",
+    "requirement_ids": [
+      "SRB-REG-001",
+      "SRB-SAF-001",
+      "SRB-SAF-002",
+      "SRB-SAF-008"
+    ],
+    "force_vector_N": [
+      -736.0,
+      0.0,
+      -1104.0
+    ],
+    "moment_vector_Nm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fixture_overlap_removed_nodes": 78,
+    "input_sha256": {
+      "dvp_package.json": "daa71edd759a0e4f2b95da8071a098ca033ed459d7141b4ee017b97b03920cd7",
+      "C5_gusseted_L_2p5_LC2.inp": "23e79f89302808234e2db19e0e60b8571541f1d58bb7517a10bedf89772a7b8e",
+      "C5_gusseted_L_2p5_sets.inp": "54add795a0bff15459824ec06fe89b191db5de0881861879d03b320051328232",
+      "C5_gusseted_L_2p5_mesh.inp": "34cea92bb9359dd8c62dde07e862d70fd22b8d96255fb32133d88d1e75a926b7"
+    },
+    "corrected_deck_sha256": "d82e261e87587a3723f943303f79b3544725b3eb7a9637f0a571b77dde0403d0",
+    "corrected_sets_sha256": "e7bba732f93afefa91ee0ba8da50cf47c0255867df810805ebd31af063d04061",
+    "peak_loaded_displacement_mm": 0.22645133825254132,
+    "peak_nodal_von_mises_mpa": 347.83288993256116,
+    "peak_equivalent_plastic_strain": 0.000389273,
+    "load_history": [
+      {
+        "load_factor": 1.0,
+        "peak_displacement_mm": 0.22645133825254132
+      }
+    ],
+    "checks": [
+      {
+        "metric": "Fracture assessment",
+        "value": null,
+        "outcome": "PENDING",
+        "reason": "The upstream plastic curve does not model fracture."
+      },
+      {
+        "metric": "Anchorage separation",
+        "value": null,
+        "outcome": "PENDING",
+        "reason": "Rigid couplings cannot predict separation of the joint."
+      }
+    ],
+    "requirement_outcome": "PENDING",
+    "solver_status": "COMPLETE",
+    "numerical_settings": {
+      "initial_increment": 1.0,
+      "maximum_increment": 1.0
+    },
+    "model_limits": [
+      "Upstream placeholder material curve and idealized rigid joint couplings.",
+      "Diagnostic nonlinear-static response under the specified equivalent static vector."
+    ],
+    "solver_attempts": [
+      {
+        "solver_status": "TIMED_OUT",
+        "last_completed_load_factor": 0.2,
+        "corrected_deck_sha256": "c2bd27a8bfb88a2cad0d6bb3b0f49fd4d598d9347838a8f2562aed717b0a02a0"
+      },
+      {
+        "solver_status": "COMPLETE",
+        "numerical_settings": {
+          "initial_increment": 1.0,
+          "maximum_increment": 1.0
+        },
+        "corrected_deck_sha256": "d82e261e87587a3723f943303f79b3544725b3eb7a9637f0a571b77dde0403d0"
+      }
+    ]
+  },
+  {
+    "scope": "M9 pilot using the upstream DVP and corrected fixture",
+    "document_id": "SRB-REQ-001",
+    "concept_id": "C5_gusseted_L_2p5",
+    "dvp_id": "DVP-05-LC4",
+    "load_case_id": "LC4",
+    "requirement_ids": [
+      "SRB-REG-002",
+      "SRB-SAF-002",
+      "SRB-SAF-003",
+      "SRB-SAF-005",
+      "SRB-SAF-007"
+    ],
+    "force_vector_N": [
+      9192.39,
+      0.0,
+      9192.39
+    ],
+    "moment_vector_Nm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fixture_overlap_removed_nodes": 78,
+    "input_sha256": {
+      "dvp_package.json": "daa71edd759a0e4f2b95da8071a098ca033ed459d7141b4ee017b97b03920cd7",
+      "C5_gusseted_L_2p5_LC4.inp": "e73b238f8ac63b825b629e46f8623d08c752f5040df26b8910f2d0a319c8e98a",
+      "C5_gusseted_L_2p5_sets.inp": "54add795a0bff15459824ec06fe89b191db5de0881861879d03b320051328232",
+      "C5_gusseted_L_2p5_mesh.inp": "34cea92bb9359dd8c62dde07e862d70fd22b8d96255fb32133d88d1e75a926b7"
+    },
+    "corrected_deck_sha256": "21db4a281e3734cb09586abd5d73dcaafaf1e068ea1ed3ad226dbd810fdf5424",
+    "corrected_sets_sha256": "e7bba732f93afefa91ee0ba8da50cf47c0255867df810805ebd31af063d04061",
+    "last_completed_load_factor": 0.25,
+    "checks": [
+      {
+        "metric": "Fracture assessment",
+        "value": null,
+        "outcome": "PENDING",
+        "reason": "The upstream plastic curve does not model fracture."
+      },
+      {
+        "metric": "Bracket yield before joint failure",
+        "value": null,
+        "outcome": "PENDING",
+        "reason": "The upstream deck uses rigid couplings without joint failure."
+      },
+      {
+        "metric": "Capacity at 1.2\u00d7 governing load",
+        "value": null,
+        "outcome": "PENDING",
+        "reason": "The deck ends at the nominal DVP load."
+      }
+    ],
+    "requirement_outcome": "PENDING",
+    "solver_status": "TIMED_OUT",
+    "numerical_settings": {
+      "initial_increment": 1.0,
+      "maximum_increment": 1.0
+    },
+    "model_limits": [
+      "Upstream placeholder material curve and idealized rigid joint couplings.",
+      "Diagnostic nonlinear-static response under the specified equivalent static vector."
+    ],
+    "solver_note": "The full-load solution is unavailable. Review the deck, solver log and increment history.",
+    "solver_attempts": [
+      {
+        "solver_status": "TIMED_OUT",
+        "last_completed_load_factor": 0.2,
+        "corrected_deck_sha256": "33d346b378d4712ad223e0a420a09e52f8eecb2edbfd2c69fff6b7966d10c2e7"
+      },
+      {
+        "solver_status": "TIMED_OUT",
+        "last_completed_load_factor": 0.25,
+        "numerical_settings": {
+          "initial_increment": 1.0,
+          "maximum_increment": 1.0
+        },
+        "corrected_deck_sha256": "21db4a281e3734cb09586abd5d73dcaafaf1e068ea1ed3ad226dbd810fdf5424"
+      }
+    ]
+  },
+  {
+    "scope": "M9 pilot using the upstream DVP and corrected fixture",
+    "document_id": "SRB-REQ-001",
+    "concept_id": "C5_gusseted_L_2p5",
+    "dvp_id": "DVP-05-LC7",
+    "load_case_id": "LC7",
+    "requirement_ids": [
+      "SRB-SAF-002",
+      "SRB-SAF-006"
+    ],
+    "force_vector_N": [
+      1104.0,
+      0.0,
+      1656.0
+    ],
+    "moment_vector_Nm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fixture_overlap_removed_nodes": 78,
+    "input_sha256": {
+      "dvp_package.json": "daa71edd759a0e4f2b95da8071a098ca033ed459d7141b4ee017b97b03920cd7",
+      "C5_gusseted_L_2p5_LC7.inp": "65ef6bd89699b39b5e52f797db0f5f5709f52cb87b1a6cbc7b88fa2d57bba8be",
+      "C5_gusseted_L_2p5_sets.inp": "54add795a0bff15459824ec06fe89b191db5de0881861879d03b320051328232",
+      "C5_gusseted_L_2p5_mesh.inp": "34cea92bb9359dd8c62dde07e862d70fd22b8d96255fb32133d88d1e75a926b7"
+    },
+    "corrected_deck_sha256": "b943c96b54629740cdbce3cf16aa355dac31d667f2a3a9d3ccc8c412da7bef5c",
+    "corrected_sets_sha256": "e7bba732f93afefa91ee0ba8da50cf47c0255867df810805ebd31af063d04061",
+    "peak_loaded_displacement_mm": 0.3452948799585587,
+    "peak_nodal_von_mises_mpa": 381.30720557555685,
+    "peak_equivalent_plastic_strain": 0.00206928,
+    "load_history": [
+      {
+        "load_factor": 1.0,
+        "peak_displacement_mm": 0.3452948799585587
+      }
+    ],
+    "checks": [
+      {
+        "metric": "Dynamic envelope and fracture",
+        "value": null,
+        "outcome": "PENDING",
+        "reason": "The upstream deck is a static equivalent without fracture modelling."
+      }
+    ],
+    "requirement_outcome": "PENDING",
+    "solver_status": "COMPLETE",
+    "numerical_settings": {
+      "initial_increment": 1.0,
+      "maximum_increment": 1.0
+    },
+    "model_limits": [
+      "Upstream placeholder material curve and idealized rigid joint couplings.",
+      "Diagnostic nonlinear-static response under the specified equivalent static vector."
+    ],
+    "solver_attempts": [
+      {
+        "solver_status": "TIMED_OUT",
+        "last_completed_load_factor": 0.2,
+        "corrected_deck_sha256": "5f321f7b0db0fffc29830959e899f6b89361a6c130c5db8b573ccc26f3e1842e"
+      },
+      {
+        "solver_status": "COMPLETE",
+        "numerical_settings": {
+          "initial_increment": 1.0,
+          "maximum_increment": 1.0
+        },
+        "corrected_deck_sha256": "b943c96b54629740cdbce3cf16aa355dac31d667f2a3a9d3ccc8c412da7bef5c"
+      }
+    ]
   }
 ]

@@ -3,7 +3,6 @@
 import FreeCAD
 
 import argparse
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -12,13 +11,31 @@ import shutil
 import subprocess
 
 from run_presentation_cae import read_frd_result, von_mises
-from upstream_dvp import RUNNABLE_CASES, sha256
+from upstream_dvp import NONLINEAR_PILOTS, RUNNABLE_CASES, sha256
 
 
 CASE_ID = "PER_WORK"
 FLOOR_HOLE = "NSET_FLOOR_MOUNT_HOLE"
 FLOOR_PAD = "NSET_FLOOR_PAD_BOTTOM"
 DIRECT_SUPPORT = "NSET_FLOOR_PAD_DIRECT"
+NONLINEAR_PENDING = {
+    "LC1": (
+        ("Fracture assessment", "The upstream plastic curve does not model fracture."),
+        ("Permanent track-face displacement", "The upstream load step does not unload the bracket."),
+    ),
+    "LC2": (
+        ("Fracture assessment", "The upstream plastic curve does not model fracture."),
+        ("Anchorage separation", "Rigid couplings cannot predict separation of the joint."),
+    ),
+    "LC4": (
+        ("Fracture assessment", "The upstream plastic curve does not model fracture."),
+        ("Bracket yield before joint failure", "The upstream deck uses rigid couplings without joint failure."),
+        ("Capacity at 1.2× governing load", "The deck ends at the nominal DVP load."),
+    ),
+    "LC7": (
+        ("Dynamic envelope and fracture", "The upstream deck is a static equivalent without fracture modelling."),
+    ),
+}
 
 
 def node_set(text, name):
@@ -102,12 +119,20 @@ def evaluate(case, deck_path, track_ref):
              "reason": "Review modal directions or participation before applying the directional limit."}
         ]
 
-    field = read_frd_result(str(deck_path.with_suffix(".frd")))["Results"][-1]
+    fields = read_frd_result(str(deck_path.with_suffix(".frd")))["Results"]
+    field = fields[-1]
     if not math.isclose(field["time"], 1, abs_tol=1e-6):
-        raise ValueError("The result does not reach the full working load.")
+        raise ValueError("The result does not reach the full DVP load.")
     stress = max(map(von_mises, field["stress"].values()))
     movement = max(math.hypot(*vector) for vector in field["disp"].values())
     measures = {"peak_loaded_displacement_mm": movement, "peak_nodal_von_mises_mpa": stress}
+    if case_id in NONLINEAR_PILOTS:
+        measures["peak_equivalent_plastic_strain"] = max(field["peeq"].values())
+        measures["load_history"] = [
+            {"load_factor": state["time"], "peak_displacement_mm": max(math.hypot(*v) for v in state["disp"].values())}
+            for state in fields
+        ]
+        return measures, nonlinear_pending(case_id)
     checks = []
     if case_id in ("PER_STIFF_X", "PER_STIFF_Z"):
         axis = 0 if case_id.endswith("_X") else 2
@@ -142,7 +167,23 @@ def evaluate(case, deck_path, track_ref):
     return measures, checks
 
 
-def run(upstream_run, out, ccx, case_id=CASE_ID):
+def nonlinear_pending(case_id):
+    return [{"metric": metric, "value": None, "outcome": "PENDING", "reason": reason}
+            for metric, reason in NONLINEAR_PENDING[case_id]]
+
+
+def last_completed_increment(status_file):
+    if not status_file.is_file():
+        return None
+    increments = []
+    for line in status_file.read_text(errors="replace").splitlines():
+        cells = line.split()
+        if len(cells) == 7 and all(cell.isdigit() for cell in cells[:4]):
+            increments.append(float(cells[5]))
+    return increments[-1] if increments else None
+
+
+def run(upstream_run, out, ccx, case_id=CASE_ID, timeout=600, initial_increment=None):
     screening = json.loads((upstream_run / "m5_screening/screening_result.json").read_text(encoding="utf-8"))
     concept = screening["selected_concept_id"]
     if not re.fullmatch(r"[A-Za-z0-9_]+", concept):
@@ -152,7 +193,10 @@ def run(upstream_run, out, ccx, case_id=CASE_ID):
     if case_id not in RUNNABLE_CASES:
         raise ValueError("This case requires engineering review before VAIPER can solve it.")
     case, = (item for item in dvp["cae_load_cases"] if item["load_case_id"] == case_id)
-    expected_type = "modal" if case_id == "PER_MODAL" else "linear_static"
+    nonlinear = case_id in NONLINEAR_PILOTS
+    if initial_increment is not None and (not nonlinear or not 0 < initial_increment <= 1):
+        raise ValueError("An initial increment override from 0 to 1 is supported only for nonlinear pilots.")
+    expected_type = "nonlinear_static" if nonlinear else "modal" if case_id == "PER_MODAL" else "linear_static"
     if case["analysis_type"] != expected_type:
         raise ValueError("The upstream analysis type has changed.")
     if set(case["fixture_tags"]) != {"floor_mount_hole", "floor_pad_bottom"} or case["load_target_tag"] != "track_mount_hole":
@@ -168,8 +212,22 @@ def run(upstream_run, out, ccx, case_id=CASE_ID):
         raise ValueError("The deck must reference the selected concept mesh and sets.")
     sets, deck, removed = correct_support(source_sets.read_text(encoding="utf-8"), original)
     track_ref, track_rot = track_nodes(deck)
-    if expected_type == "linear_static":
+    if expected_type != "modal":
         deck = with_dvp_load(deck, case, track_ref, track_rot)
+    if nonlinear:
+        steps = re.findall(r"(?im)^\*STEP\b[^\n]*", deck)
+        if len(steps) != 1 or "NLGEOM" not in steps[0].upper() or "*PLASTIC" not in deck or "S, PEEQ" not in deck:
+            raise ValueError("Expected one geometrically nonlinear load step with a plastic curve and PEEQ output.")
+    if initial_increment is not None:
+        step = re.search(r"(?im)^\*STATIC[ \t]*\n([^*\n]+)", deck)
+        if not step:
+            raise ValueError("The nonlinear deck has no static increment controls.")
+        controls = step[1].split(",")
+        if len(controls) != 4 or float(controls[1]) != 1 or initial_increment < float(controls[2]):
+            raise ValueError("Initial increment override requires a unit-length step and the upstream minimum increment.")
+        controls[0] = f"{initial_increment:g}"
+        controls[3] = "1"
+        deck = deck[:step.start(1)] + ", ".join(controls) + deck[step.end(1):]
     if case_id in ("PER_STIFF_X", "PER_STIFF_Z"):
         deck = deck.replace("*STEP", f"*NSET, NSET=NSET_VAIPER_TRACK_REF\n{track_ref}\n*STEP", 1)
         deck = deck.replace("*END STEP", "*NODE PRINT, NSET=NSET_VAIPER_TRACK_REF\nU\n*END STEP")
@@ -182,13 +240,31 @@ def run(upstream_run, out, ccx, case_id=CASE_ID):
     corrected_deck.write_text(deck, encoding="ascii")
     log_path = out / "solver.log"
     with log_path.open("w", encoding="utf-8") as log:
-        result = subprocess.run([str(ccx), "-i", corrected_deck.stem], cwd=out, stdout=log,
-                                stderr=subprocess.STDOUT, timeout=600, check=False)
+        try:
+            result = subprocess.run([str(ccx), "-i", corrected_deck.stem], cwd=out, stdout=log,
+                                    stderr=subprocess.STDOUT, timeout=timeout, check=False)
+        except subprocess.TimeoutExpired:
+            if not nonlinear:
+                raise
+            result = None
     log = log_path.read_text(errors="replace")
-    if result.returncode or "Job finished" not in log or "*ERROR" in log:
+    completed = result is not None and not result.returncode and "Job finished" in log and "*ERROR" not in log
+    solver_status = "COMPLETE" if completed else "TIMED_OUT" if result is None else "INCOMPLETE"
+    solver_note = "The full-load solution is unavailable. Review the deck, solver log and increment history."
+    if completed:
+        try:
+            measures, checks = evaluate(case, corrected_deck, track_ref)
+        except (OSError, ValueError, KeyError, IndexError) as exc:
+            if not nonlinear:
+                raise
+            solver_status = "RESULT_UNAVAILABLE"
+            solver_note = f"CalculiX finished but field verification failed. {exc}"
+            measures, checks = {}, nonlinear_pending(case_id)
+    elif nonlinear:
+        measures = {"last_completed_load_factor": last_completed_increment(corrected_deck.with_suffix(".sta"))}
+        checks = nonlinear_pending(case_id)
+    else:
         raise RuntimeError(f"CalculiX failed. See {log_path}.")
-
-    measures, checks = evaluate(case, corrected_deck, track_ref)
     outcomes = {check["outcome"] for check in checks}
     report = {
         "scope": "M9 pilot using the upstream DVP and corrected fixture",
@@ -207,6 +283,16 @@ def run(upstream_run, out, ccx, case_id=CASE_ID):
         "checks": checks,
         "requirement_outcome": "FAIL" if "FAIL" in outcomes else "PENDING" if "PENDING" in outcomes else "PASS",
     }
+    if nonlinear:
+        report["solver_status"] = solver_status
+        if initial_increment is not None:
+            report["numerical_settings"] = {"initial_increment": initial_increment, "maximum_increment": 1.0}
+        report["model_limits"] = [
+            "Upstream placeholder material curve and idealized rigid joint couplings.",
+            "Diagnostic nonlinear-static response under the specified equivalent static vector.",
+        ]
+        if solver_status != "COMPLETE":
+            report["solver_note"] = solver_note
     (out / f"{stem}.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
 
@@ -217,5 +303,11 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path, help="New directory for corrected deck and result evidence")
     parser.add_argument("--case", choices=RUNNABLE_CASES, default=CASE_ID)
     parser.add_argument("--ccx", type=Path, default=Path(FreeCAD.getHomePath()) / "bin" / "ccx.exe")
+    parser.add_argument("--timeout", type=int, default=600, help="Maximum solver runtime in seconds")
+    parser.add_argument("--initial-increment", type=float, help="Try a different starting increment for a nonlinear pilot")
     args = parser.parse_args()
-    print(json.dumps(run(args.upstream_run.resolve(), args.out.resolve(), args.ccx.resolve(), args.case), indent=2))
+    if args.timeout < 1:
+        parser.error("--timeout must be positive")
+    report = run(args.upstream_run.resolve(), args.out.resolve(), args.ccx.resolve(),
+                 args.case, args.timeout, args.initial_increment)
+    print(json.dumps(report, indent=2))

@@ -80,7 +80,28 @@ function renderUpstreamDvp(register) {
     if (!row.result) {
       if (row.requirements_case?.moment_Nm) line("Source moment · " + row.requirements_case.moment_Nm + " N·m about the R-point");
       line(row.detail);
+      if (row.required_inputs?.length) {
+        const list = document.createElement("ul");
+        for (const input of row.required_inputs) {
+          const item = document.createElement("li");
+          item.textContent = input;
+          list.append(item);
+        }
+        panel.append(list);
+      }
       return;
+    }
+    if (row.result.solver_status) {
+      const solverStates = {
+        COMPLETE: "Completed", TIMED_OUT: "Timed out", INCOMPLETE: "Stopped before full load",
+        RESULT_UNAVAILABLE: "Field verification needed",
+      };
+      line("Nonlinear pilot solve · " + solverStates[row.result.solver_status]);
+      if (row.result.last_completed_load_factor != null) {
+        line("Last converged load · " + (100 * row.result.last_completed_load_factor).toFixed(1) + "% of nominal");
+      }
+      if (row.result.solver_note) line(row.result.solver_note);
+      line(row.detail);
     }
     for (const check of row.result.checks) {
       const value = check.value == null ? "" : Number(check.value.toPrecision(4)) + " " + check.unit + " · ";
@@ -92,6 +113,11 @@ function renderUpstreamDvp(register) {
     if (row.load_case_id === "PER_MISUSE" && row.result.peak_nodal_von_mises_mpa != null) {
       line("Peak linear-elastic stress · " + row.result.peak_nodal_von_mises_mpa.toFixed(1) + " MPa · review material response and unloading");
     }
+    if (row.result.peak_equivalent_plastic_strain != null) {
+      line("Peak von Mises stress at full load · " + row.result.peak_nodal_von_mises_mpa.toFixed(1) + " MPa");
+      line("Peak equivalent plastic strain at full load · " + (100 * row.result.peak_equivalent_plastic_strain).toPrecision(4) + "%");
+    }
+    for (const limit of row.result.model_limits || []) line(limit);
     if (row.result.frequencies_hz) {
       line("Computed frequencies · " + row.result.frequencies_hz.map(value => value.toFixed(1)).join(", ") + " Hz");
     }
