@@ -2,6 +2,8 @@
 
 Start the local web app with `python serve_vaiper.py` and open <http://127.0.0.1:8765/>. This repository includes the CAD assets, saved ranking inputs, and static solver fields for the 3D result viewer. Install FreeCAD and configure the native tool paths below to edit geometry, extract or regenerate result fields, or run new analyses. The installer, workstation-specific MCP config, and raw modal and strength field files are stored outside Git. Saved modal and strength metrics remain available.
 
+The [M4–M8 handoff review](docs/upstream-handoff.md) records the verified upstream corrections, the working-load pilot, and the remaining engineering inputs. The pilot result is available under **Engineering evidence → Upstream working-load verification**.
+
 Run `python vaiper_demo.py` from this directory with Python 3. The script uses the standard library, reads `demo.json` and writes the files below to `demo_output`. Use `--spec` and `--out` to run a separate scenario. All loads, dimensions, material values and shop settings are synthetic. Outputs are for engineering review.
 
 | Module | Review output | Remaining work for the project bracket |

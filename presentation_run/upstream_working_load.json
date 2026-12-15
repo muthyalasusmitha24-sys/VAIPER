@@ -1,0 +1,45 @@
+{
+  "scope": "M9 pilot using upstream linear-static working-load evidence",
+  "document_id": "SRB-REQ-001",
+  "concept_id": "C5_gusseted_L_2p5",
+  "dvp_id": "DVP-04-WORK",
+  "load_case_id": "PER_WORK",
+  "requirement_ids": [
+    "SRB-PER-001"
+  ],
+  "force_vector_N": [
+    0.0,
+    0.0,
+    -250.0
+  ],
+  "fixture_overlap_removed_nodes": 78,
+  "input_sha256": {
+    "dvp_package.json": "daa71edd759a0e4f2b95da8071a098ca033ed459d7141b4ee017b97b03920cd7",
+    "C5_gusseted_L_2p5_PER_WORK.inp": "955d8bbf53cbd38f499d7aab372c40e791feefe177905d966a932b571d830fcf",
+    "C5_gusseted_L_2p5_sets.inp": "54add795a0bff15459824ec06fe89b191db5de0881861879d03b320051328232",
+    "C5_gusseted_L_2p5_mesh.inp": "34cea92bb9359dd8c62dde07e862d70fd22b8d96255fb32133d88d1e75a926b7"
+  },
+  "corrected_deck_sha256": "10b0821fa7d77bdf31063c71ca045a1b12f05f50bbcaf69e2e821a8daa87cb66",
+  "corrected_sets_sha256": "e7bba732f93afefa91ee0ba8da50cf47c0255867df810805ebd31af063d04061",
+  "peak_loaded_displacement_mm": 0.03985758443250611,
+  "checks": [
+    {
+      "metric": "Peak nodal von Mises stress",
+      "value": 65.4609559022469,
+      "limit": 355.0,
+      "operator": "<",
+      "unit": "MPa",
+      "outcome": "PASS"
+    },
+    {
+      "metric": "Residual set after unloading",
+      "value": null,
+      "limit": 0.1,
+      "operator": "<=",
+      "unit": "mm",
+      "outcome": "PENDING",
+      "reason": "The linear-static deck has no unloading or physical test evidence."
+    }
+  ],
+  "requirement_outcome": "PENDING"
+}

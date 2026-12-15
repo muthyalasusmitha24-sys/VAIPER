@@ -32,6 +32,8 @@ The original 3 mm demo bracket reached 1.281 mm displacement and 285.1 MPa peak 
 
 ## Input register
 
+Use the [upstream handoff review](docs/upstream-handoff.md) to track integration with `SRB-REQ-001`. The gusseted L working-load pilot consumes one upstream DVP and deck. Project verification requires approval of the complete input set, fixture model, load cases, and acceptance criteria.
+
 Request missing project inputs by owner. Record each as received, under review, approved, or missing, with its revision and the module it blocks. Continue available demonstrator work using visibly labeled assumptions.
 
 | Input | Required content | Expected source | Used by |
