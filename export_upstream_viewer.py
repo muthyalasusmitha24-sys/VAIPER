@@ -113,6 +113,29 @@ def read_saved_frame(frd, factors):
         return last_factor, state
 
 
+def export_modes(folder, stem, report, node_ids, output):
+    modes = read_frd_result(str(folder / f"{stem}.frd"))["Results"]
+    expected = report["frequencies_hz"]
+    indexed = {state["number"]: state for state in modes}
+    if len(modes) != len(expected) or set(indexed) != set(range(1, len(expected) + 1)):
+        raise ValueError("Saved eigenvectors and reported modal frequencies have different mode IDs.")
+    metadata = []
+    for number, frequency in enumerate(expected, 1):
+        state = indexed[number]
+        if not math.isclose(state["time"], frequency, rel_tol=1e-6, abs_tol=0.0005):
+            raise ValueError(f"Saved eigenvector frequency differs from the report for mode {number}.")
+        nodal = [state["disp"][node] for node in node_ids]
+        peak = max(math.hypot(*vector) for vector in nodal)
+        if not math.isfinite(peak) or peak <= 0:
+            raise ValueError(f"Mode {number} has no valid surface motion.")
+        entry = {"mode": number, "frequency_hz": frequency}
+        metadata.append(entry)
+        write_gzip(output / f"PER_MODAL-mode-{number}.json.gz", {
+            **entry, "peak_vector_magnitude": peak, "vectors": [v for vector in nodal for v in vector],
+        })
+    return metadata
+
+
 def export_case(catalog, report, folder, output):
     case_id = report["load_case_id"]
     stem = "working_load" if case_id == "PER_WORK" else case_id.lower()
@@ -138,7 +161,9 @@ def export_case(catalog, report, folder, output):
              "mesh_sha256": mesh_hash, "deck_sha256": report["corrected_deck_sha256"],
              "setup": boundary_conditions(deck_file.read_text(), sets_file.read_text(), mesh, report),
              "field_load_factor": None}
-    if case_id != "PER_MODAL":
+    if case_id == "PER_MODAL":
+        asset["modes"] = export_modes(folder, stem, report, node_ids, output)
+    else:
         accepted = [row["step_load_factor"] for row in increment_history(folder / f"{stem}.sta") if row["converged"]]
         if report.get("solver_status") == "COMPLETE" or "solver_status" not in report:
             if not accepted or not math.isclose(accepted[-1], 1, abs_tol=1e-6):

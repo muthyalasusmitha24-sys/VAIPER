@@ -83,13 +83,40 @@ function renderConceptManufacturing(model) {
 function bindDvpViewer(details, select, register) {
   const wrapper = el("dvp-viewer"), status = el("dvp-viewer-status");
   const display = el("dvp-display"), scale = el("dvp-scale");
-  let viewer, mesh, selection, sequence = 0, displaySequence = 0;
+  const modePicker = el("dvp-mode"), play = el("dvp-mode-play");
+  let viewer, mesh, selection, animation = null, sequence = 0, displaySequence = 0;
+
+  function stopAnimation() {
+    if (animation !== null) cancelAnimationFrame(animation);
+    animation = null;
+    play.textContent = "Animate";
+    play.setAttribute("aria-pressed", "false");
+  }
+
+  play.onclick = () => {
+    if (animation !== null) {
+      stopAnimation();
+      viewer.setResultScale(Number(scale.value));
+      return;
+    }
+    play.textContent = "Pause";
+    play.setAttribute("aria-pressed", "true");
+    const start = performance.now();
+    function oscillate(now) {
+      viewer.setResultScale(Number(scale.value) * Math.cos((now - start) * Math.PI / 1000));
+      animation = requestAnimationFrame(oscillate);
+    }
+    animation = requestAnimationFrame(oscillate);
+  };
 
   async function renderField() {
     if (!selection) return;
     const active = selection, serial = ++displaySequence;
     const {model, setup, caseId} = active;
     const mode = display.value;
+    stopAnimation();
+    el("dvp-mode-control").hidden = mode !== "mode";
+    play.hidden = true;
     el("dvp-scale-control").hidden = true;
     el("dvp-field-legend").hidden = true;
     el("dvp-fixture-legend").hidden = false;
@@ -106,6 +133,34 @@ function bindDvpViewer(details, select, register) {
     }
     el("dvp-viewer-caption").textContent = "Loading saved CalculiX surface…";
     try {
+      if (mode === "mode") {
+        const number = Number(modePicker.value);
+        const saved = setup.modes.find(item => item.mode === number);
+        const data = await request("/api/dvp-viewer/" + caseId + "/mode/" + number);
+        if (active !== selection || serial !== displaySequence) return;
+        if (data.mode !== number || data.frequency_hz !== saved.frequency_hz ||
+            data.vectors.length !== model.positions.length || !(data.peak_vector_magnitude > 0)) {
+          throw new Error("The saved mode shape does not match this case.");
+        }
+        const vectors = new Float32Array(data.vectors.length);
+        const relativeAmplitude = new Float32Array(vectors.length / 3);
+        for (let i = 0; i < vectors.length; i++) vectors[i] = 5 * data.vectors[i] / data.peak_vector_magnitude;
+        for (let i = 0; i < relativeAmplitude.length; i++) {
+          const j = i * 3;
+          relativeAmplitude[i] = Math.hypot(vectors[j], vectors[j + 1], vectors[j + 2]) / 5;
+        }
+        viewer.displayResult({...model, vectors, displacement: relativeAmplitude, surface_peak_displacement_mm: 1},
+          "displacement", Number(scale.value));
+        play.hidden = false;
+        el("dvp-scale-control").hidden = false;
+        el("dvp-fixture-legend").hidden = true;
+        el("dvp-field-legend").hidden = false;
+        el("dvp-field-min").textContent = "Low relative amplitude";
+        el("dvp-field-max").textContent = "Peak relative amplitude";
+        el("dvp-viewer-caption").textContent = "Mode " + number + " · " + data.frequency_hz.toFixed(2) +
+          " Hz · Normalized shape and slow-motion animation for display.";
+        return;
+      }
       active.field ??= request("/api/dvp-viewer/" + caseId + "/field").catch(error => {
         active.field = null;
         throw error;
@@ -141,6 +196,7 @@ function bindDvpViewer(details, select, register) {
 
   async function selectCase() {
     const serial = ++sequence, caseId = select.value;
+    stopAnimation();
     selection = null;
     wrapper.hidden = true;
     status.hidden = true;
@@ -160,7 +216,16 @@ function bindDvpViewer(details, select, register) {
       display.value = "setup";
       scale.value = "1";
       el("dvp-scale-value").textContent = "×1";
-      for (const option of display.options) option.disabled = option.value !== "setup" && setup.field_load_factor == null;
+      const modes = setup.modes || [];
+      modePicker.replaceChildren(...modes.map(item =>
+        new Option("Mode " + item.mode + " · " + item.frequency_hz.toFixed(2) + " Hz", item.mode)));
+      for (const option of display.options) {
+        if (option.value === "mode") {
+          option.hidden = option.disabled = modes.length === 0;
+        } else if (option.value !== "setup") {
+          option.disabled = setup.field_load_factor == null;
+        }
+      }
       el("dvp-moment-key").hidden = !setup.setup.moment_Nm.some(Boolean);
       viewer.showDvp(model, setup.setup, caseId + " solver mesh, actual load and supports. Drag to rotate.");
       void renderField();
@@ -173,6 +238,7 @@ function bindDvpViewer(details, select, register) {
   details.addEventListener("toggle", selectCase);
   select.addEventListener("change", selectCase);
   display.onchange = renderField;
+  modePicker.onchange = renderField;
   scale.oninput = () => {
     el("dvp-scale-value").textContent = "×" + scale.value;
     viewer?.setResultScale(Number(scale.value));

@@ -152,7 +152,12 @@
                   <option value="setup">Loads and supports</option>
                   <option value="stress">Von Mises stress</option>
                   <option value="displacement">Displacement</option>
+                  <option value="mode" hidden>Mode shape</option>
                 </select></label>
+                <label id="dvp-mode-control" for="dvp-mode" hidden>
+                  Vibration mode<select id="dvp-mode"></select>
+                </label>
+                <button id="dvp-mode-play" class="secondary" type="button" aria-pressed="false" hidden>Animate</button>
                 <label id="dvp-scale-control" for="dvp-scale" hidden>
                   <span>Deformation scale <output id="dvp-scale-value">×1</output></span>
                   <input id="dvp-scale" type="range" min="0" max="50" value="1" step="1">

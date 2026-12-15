@@ -496,14 +496,14 @@ class Handler(BaseHTTPRequestHandler):
         }
         if path == "/api/concepts":
             return self.json_response(concept_preview.catalog())
-        project_asset = re.fullmatch(r"/api/dvp-viewer/(mesh|[A-Z][A-Z0-9_]+/(?:setup|field))", path)
+        project_asset = re.fullmatch(r"/api/dvp-viewer/(mesh|[A-Z][A-Z0-9_]+/(?:setup|field|mode/[1-9][0-9]{0,2}))", path)
         if project_asset:
             folder = OUT / "upstream_viewer"
             selection = project_asset[1]
             if selection == "mesh":
                 asset = folder / "mesh.json.gz"
             else:
-                case_id, kind = selection.split("/")
+                case_id, kind = selection.split("/", 1)
                 register = upstream_dvp_evidence()
                 case = next((row for row in (register or {}).get("cases", []) if row["load_case_id"] == case_id), {})
                 report = case.get("result")
@@ -519,6 +519,11 @@ class Handler(BaseHTTPRequestHandler):
                 asset = setup_path if kind == "setup" else folder / f"{case_id}.json.gz"
                 if kind == "field" and setup["field_load_factor"] is None:
                     return self.json_response({"error": "No saved static stress or displacement field."}, 404)
+                if kind.startswith("mode/"):
+                    number = int(kind.split("/", 1)[1])
+                    if case_id != "PER_MODAL" or not any(row["mode"] == number for row in setup.get("modes", [])):
+                        return self.json_response({"error": "No saved shape for this mode."}, 404)
+                    asset = folder / f"PER_MODAL-mode-{number}.json.gz"
             if asset.is_file():
                 return self.response(asset.read_bytes(), "application/json", content_encoding="gzip")
             return self.json_response({"error": "Viewer evidence file is missing."}, 404)
