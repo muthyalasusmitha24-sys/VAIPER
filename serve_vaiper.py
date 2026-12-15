@@ -54,6 +54,35 @@ def json_from(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def upstream_dvp_evidence():
+    catalog_file = OUT / "upstream_dvp.json"
+    if not catalog_file.is_file():
+        return None
+    catalog = json_from(catalog_file)
+    reports_file = OUT / "upstream_dvp_results.json"
+    working_load_file = OUT / "upstream_working_load.json"
+    reports = json_from(reports_file) if reports_file.is_file() else []
+    if working_load_file.is_file():
+        reports.append(json_from(working_load_file))
+    expected_inputs = {"dvp_package.json": catalog["dvp_sha256"], **catalog["mesh_input_sha256"]}
+    by_case = {report["load_case_id"]: report for report in reports
+               if report["concept_id"] == catalog["concept_id"]
+               and all(report["input_sha256"].get(name) == digest for name, digest in expected_inputs.items())}
+    outcomes = {}
+    for case in catalog["cases"]:
+        result = by_case.get(case["load_case_id"])
+        if result and result["dvp_id"] == case["dvp_id"]:
+            case["result"] = result
+            outcomes[case["load_case_id"]] = result["requirement_outcome"]
+    catalog["requirement_outcomes"] = {}
+    for requirement, cases in catalog["requirement_cases"].items():
+        checks = {outcomes.get(case, "PENDING") for case in cases}
+        catalog["requirement_outcomes"][requirement] = (
+            "PILOT_FAIL" if "FAIL" in checks else "PILOT_PASS" if checks == {"PASS"} else "PENDING"
+        )
+    return catalog
+
+
 def evidence(profile):
     if profile not in engineering.inputs["profiles"]:
         raise ValueError("Choose reference or alternate.")
@@ -470,6 +499,7 @@ class Handler(BaseHTTPRequestHandler):
                 "chat_ready": CODEX_READY or bool(os.getenv("OPENAI_API_KEY")), "model": MODEL,
                 "chat_provider": "codex_mcp" if CODEX_READY else "openai_api" if os.getenv("OPENAI_API_KEY") else None,
                 "artifacts": artifact_list() + [{"label": "Requirements traceability", "url": "/files/base/rtm"}],
+                "upstream_dvp": upstream_dvp_evidence(),
             })
         analysis = re.fullmatch(r"/api/analysis/([0-9a-f]{32})", path)
         if analysis:

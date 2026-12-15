@@ -1,0 +1,184 @@
+[
+  {
+    "scope": "M9 pilot using the upstream DVP and corrected fixture",
+    "document_id": "SRB-REQ-001",
+    "concept_id": "C5_gusseted_L_2p5",
+    "dvp_id": "DVP-04-MISUSE",
+    "load_case_id": "PER_MISUSE",
+    "requirement_ids": [
+      "SRB-PER-004"
+    ],
+    "force_vector_N": [
+      -300.0,
+      0.0,
+      -750.0
+    ],
+    "moment_vector_Nm": [
+      0.0,
+      150.0,
+      0.0
+    ],
+    "fixture_overlap_removed_nodes": 78,
+    "input_sha256": {
+      "dvp_package.json": "daa71edd759a0e4f2b95da8071a098ca033ed459d7141b4ee017b97b03920cd7",
+      "C5_gusseted_L_2p5_PER_MISUSE.inp": "3e63b0da52a9aa347be75c80628bddc4999d7fd37ac24881602374456d389993",
+      "C5_gusseted_L_2p5_sets.inp": "54add795a0bff15459824ec06fe89b191db5de0881861879d03b320051328232",
+      "C5_gusseted_L_2p5_mesh.inp": "34cea92bb9359dd8c62dde07e862d70fd22b8d96255fb32133d88d1e75a926b7"
+    },
+    "corrected_deck_sha256": "206b857b80b06bacee8d002a2cbdeadbf6295efa0f164da402395dab566ca128",
+    "corrected_sets_sha256": "e7bba732f93afefa91ee0ba8da50cf47c0255867df810805ebd31af063d04061",
+    "peak_loaded_displacement_mm": 1.4345100591990103,
+    "peak_nodal_von_mises_mpa": 4517.84954277391,
+    "checks": [
+      {
+        "metric": "Residual set after unloading",
+        "value": null,
+        "limit": 1.0,
+        "operator": "<=",
+        "unit": "mm",
+        "outcome": "PENDING",
+        "reason": "The linear-static deck has no unloading or physical test evidence."
+      }
+    ],
+    "requirement_outcome": "PENDING"
+  },
+  {
+    "scope": "M9 pilot using the upstream DVP and corrected fixture",
+    "document_id": "SRB-REQ-001",
+    "concept_id": "C5_gusseted_L_2p5",
+    "dvp_id": "DVP-04-STIFF-Z",
+    "load_case_id": "PER_STIFF_Z",
+    "requirement_ids": [
+      "SRB-PER-005"
+    ],
+    "force_vector_N": [
+      0.0,
+      0.0,
+      1000.0
+    ],
+    "moment_vector_Nm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fixture_overlap_removed_nodes": 78,
+    "input_sha256": {
+      "dvp_package.json": "daa71edd759a0e4f2b95da8071a098ca033ed459d7141b4ee017b97b03920cd7",
+      "C5_gusseted_L_2p5_PER_STIFF_Z.inp": "ddc63219d0630eb0e827b58582d8f2e7e5ab41fcfc53bf66eac994b99fa03420",
+      "C5_gusseted_L_2p5_sets.inp": "54add795a0bff15459824ec06fe89b191db5de0881861879d03b320051328232",
+      "C5_gusseted_L_2p5_mesh.inp": "34cea92bb9359dd8c62dde07e862d70fd22b8d96255fb32133d88d1e75a926b7"
+    },
+    "corrected_deck_sha256": "b82109039ce8c82ef9042bb3c4076a3dbc9f133e96ef95e45ab3fbf9d293116c",
+    "corrected_sets_sha256": "e7bba732f93afefa91ee0ba8da50cf47c0255867df810805ebd31af063d04061",
+    "peak_loaded_displacement_mm": 0.15943092850362894,
+    "peak_nodal_von_mises_mpa": 261.84337746657314,
+    "track_displacement_mm": 0.09465579,
+    "checks": [
+      {
+        "metric": "Vertical stiffness",
+        "value": 10.564594094032705,
+        "limit": 5.0,
+        "operator": ">=",
+        "unit": "kN/mm",
+        "outcome": "PASS"
+      }
+    ],
+    "requirement_outcome": "PASS"
+  },
+  {
+    "scope": "M9 pilot using the upstream DVP and corrected fixture",
+    "document_id": "SRB-REQ-001",
+    "concept_id": "C5_gusseted_L_2p5",
+    "dvp_id": "DVP-04-STIFF-X",
+    "load_case_id": "PER_STIFF_X",
+    "requirement_ids": [
+      "SRB-PER-005"
+    ],
+    "force_vector_N": [
+      1000.0,
+      0.0,
+      0.0
+    ],
+    "moment_vector_Nm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fixture_overlap_removed_nodes": 78,
+    "input_sha256": {
+      "dvp_package.json": "daa71edd759a0e4f2b95da8071a098ca033ed459d7141b4ee017b97b03920cd7",
+      "C5_gusseted_L_2p5_PER_STIFF_X.inp": "5c9d826177268c2a9f2e86d23671c1f4cc53d36166b18523235ac7a16014edfa",
+      "C5_gusseted_L_2p5_sets.inp": "54add795a0bff15459824ec06fe89b191db5de0881861879d03b320051328232",
+      "C5_gusseted_L_2p5_mesh.inp": "34cea92bb9359dd8c62dde07e862d70fd22b8d96255fb32133d88d1e75a926b7"
+    },
+    "corrected_deck_sha256": "ef03209e79d4da770bf5f3ca28ba800340a4f4027518a538291196c459203550",
+    "corrected_sets_sha256": "e7bba732f93afefa91ee0ba8da50cf47c0255867df810805ebd31af063d04061",
+    "peak_loaded_displacement_mm": 0.07500789881262637,
+    "peak_nodal_von_mises_mpa": 249.86510432245296,
+    "track_displacement_mm": 0.0459284,
+    "checks": [
+      {
+        "metric": "Fore-aft stiffness",
+        "value": 21.773020614695916,
+        "limit": 2.0,
+        "operator": ">=",
+        "unit": "kN/mm",
+        "outcome": "PASS"
+      }
+    ],
+    "requirement_outcome": "PASS"
+  },
+  {
+    "scope": "M9 pilot using the upstream DVP and corrected fixture",
+    "document_id": "SRB-REQ-001",
+    "concept_id": "C5_gusseted_L_2p5",
+    "dvp_id": "DVP-06-MODAL",
+    "load_case_id": "PER_MODAL",
+    "requirement_ids": [
+      "SRB-PER-006"
+    ],
+    "force_vector_N": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "moment_vector_Nm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fixture_overlap_removed_nodes": 78,
+    "input_sha256": {
+      "dvp_package.json": "daa71edd759a0e4f2b95da8071a098ca033ed459d7141b4ee017b97b03920cd7",
+      "C5_gusseted_L_2p5_PER_MODAL.inp": "577768f816c8d79647cc329c012f1d68c692c6f10dcb054641b68bbb32924955",
+      "C5_gusseted_L_2p5_sets.inp": "54add795a0bff15459824ec06fe89b191db5de0881861879d03b320051328232",
+      "C5_gusseted_L_2p5_mesh.inp": "34cea92bb9359dd8c62dde07e862d70fd22b8d96255fb32133d88d1e75a926b7"
+    },
+    "corrected_deck_sha256": "0e1c7e12ca348d5960600c07fde84e424ed6ee8bbfe318a66fa932efcca4d480",
+    "corrected_sets_sha256": "e7bba732f93afefa91ee0ba8da50cf47c0255867df810805ebd31af063d04061",
+    "frequencies_hz": [
+      15.69576,
+      19.53606,
+      327.8844,
+      1805.715,
+      2668.837,
+      2918.631,
+      3181.94,
+      3372.051,
+      3535.753,
+      3888.021
+    ],
+    "checks": [
+      {
+        "metric": "First lateral and fore-aft modes",
+        "value": null,
+        "limit": 20.0,
+        "operator": ">=",
+        "unit": "Hz",
+        "outcome": "PENDING",
+        "reason": "Review modal directions or participation before applying the directional limit."
+      }
+    ],
+    "requirement_outcome": "PENDING"
+  }
+]

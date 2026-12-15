@@ -44,6 +44,62 @@ function renderFiles(artifacts) {
   }
 }
 
+function renderUpstreamDvp(register) {
+  if (!register?.cases.length) return;
+  const details = el("upstream-dvp");
+  const select = el("upstream-case");
+  const panel = el("upstream-case-details");
+  el("upstream-dvp-source").textContent =
+    [register.document_id, register.document_revision && "Rev " + register.document_revision, register.concept_id]
+      .filter(Boolean).join(" · ");
+  select.replaceChildren(...register.cases.map(row => new Option(row.load_case_id + " · " + row.name, row.load_case_id)));
+  const labels = {
+    PILOT_READY: "Ready for pilot solve",
+    ENGINEERING_REVIEW: "Engineering review needed",
+    PHYSICAL_TEST_PENDING: "Physical test pending",
+    MISSING_DVP_CASE: "Missing from upstream DVP",
+  };
+  const line = text => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    panel.append(p);
+  };
+  select.onchange = () => {
+    const row = register.cases.find(item => item.load_case_id === select.value);
+    panel.replaceChildren();
+    const requirements = [...new Set([...row.req_ids, ...(row.missing_dvp_requirement_ids || [])])];
+    if (row.dvp_id) line(row.dvp_id);
+    line(requirements.map(id => id + " · " + register.requirement_outcomes[id].replaceAll("_", " ")).join(" / "));
+    line(row.result ? "Pilot result · " + row.result.requirement_outcome : labels[row.status]);
+    if (row.force_vector_N?.some(Boolean)) line("Force (X, Y, Z) · " + row.force_vector_N.join(", ") + " N");
+    if (row.moment_vector_Nm?.some(Boolean)) line("Moment (X, Y, Z) · " + row.moment_vector_Nm.join(", ") + " N·m");
+    if (row.load_target_tag && row.verification_type === "CAE") {
+      line("Load target · " + row.load_target_tag + " · Supports · " + row.fixture_tags.join(", "));
+    }
+    if (row.acceptance_criterion) line(row.acceptance_criterion);
+    if (!row.result) {
+      if (row.requirements_case?.moment_Nm) line("Source moment · " + row.requirements_case.moment_Nm + " N·m about the R-point");
+      line(row.detail);
+      return;
+    }
+    for (const check of row.result.checks) {
+      const value = check.value == null ? "" : Number(check.value.toPrecision(4)) + " " + check.unit + " · ";
+      line(check.metric + " · " + value + check.outcome + (check.reason ? " · " + check.reason : ""));
+    }
+    if (row.result.peak_loaded_displacement_mm != null) {
+      line("Peak displacement under load · " + row.result.peak_loaded_displacement_mm.toFixed(3) + " mm");
+    }
+    if (row.load_case_id === "PER_MISUSE" && row.result.peak_nodal_von_mises_mpa != null) {
+      line("Peak linear-elastic stress · " + row.result.peak_nodal_von_mises_mpa.toFixed(1) + " MPa · review material response and unloading");
+    }
+    if (row.result.frequencies_hz) {
+      line("Computed frequencies · " + row.result.frequencies_hz.map(value => value.toFixed(1)).join(", ") + " Hz");
+    }
+  };
+  details.hidden = false;
+  select.onchange();
+}
+
 let viewerPromise;
 let viewerRequest = 0;
 let surfaceRequest;
@@ -606,6 +662,7 @@ async function boot() {
     renderRanking(workspace.ranking);
     void loadConcepts();
     renderFiles(workspace.artifacts);
+    renderUpstreamDvp(workspace.upstream_dvp);
     el("model").textContent = workspace.model + (workspace.chat_provider === "codex_mcp"
       ? " · Signed-in Codex MCP" : workspace.chat_ready ? " · Connected" : " · Sign-in needed");
     el("chat-status").textContent = workspace.chat_ready ? "" : "Sign in to Codex with ChatGPT, then restart this app.";

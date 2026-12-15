@@ -122,6 +122,14 @@
         <div class="section-head"><div><h2>Engineering evidence</h2><p id="evidence-name">Reference draft and verification files</p></div></div>
         <p class="job-status" id="job-status" aria-live="polite" hidden></p>
         <div class="file-grid" id="artifacts"></div>
+        <details class="dimension-editor" id="upstream-dvp" hidden>
+          <summary>Upstream verification cases</summary>
+          <div class="upstream-case-content">
+            <p id="upstream-dvp-source"></p>
+            <label for="upstream-case">Project case<select id="upstream-case"></select></label>
+            <div id="upstream-case-details" aria-live="polite"></div>
+          </div>
+        </details>
       </section>
     </div>
     <aside class="assistant card" id="assistant">

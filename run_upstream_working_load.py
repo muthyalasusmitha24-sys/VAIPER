@@ -1,4 +1,4 @@
-"""Solve and report the upstream M8 working-load case as an M9 pilot."""
+"""Solve and report supported upstream M8 cases as M9 engineering pilots."""
 
 import FreeCAD
 
@@ -12,6 +12,7 @@ import shutil
 import subprocess
 
 from run_presentation_cae import read_frd_result, von_mises
+from upstream_dvp import RUNNABLE_CASES, sha256
 
 
 CASE_ID = "PER_WORK"
@@ -30,6 +31,9 @@ def node_set(text, name):
 def correct_support(sets, deck):
     coupled = node_set(sets, FLOOR_HOLE)
     pad = node_set(sets, FLOOR_PAD)
+    track = node_set(sets, "NSET_TRACK_MOUNT_HOLE")
+    if track & (coupled | pad):
+        raise ValueError("The loaded track region overlaps a supported region.")
     overlap = coupled & pad
     direct = sorted(pad - coupled)
     if not direct:
@@ -42,27 +46,120 @@ def correct_support(sets, deck):
     return sets + f"\n*NSET, NSET={DIRECT_SUPPORT}\n" + "\n".join(rows) + "\n", deck, len(overlap)
 
 
-def sha256(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def track_nodes(deck):
+    match = re.search(
+        r"(?im)^\*RIGID BODY, NSET=NSET_TRACK_MOUNT_HOLE, REF NODE=(\d+), ROT NODE=(\d+)[ \t]*$",
+        deck,
+    )
+    if not match:
+        raise ValueError("Expected track mount reference and rotation nodes.")
+    return tuple(map(int, match.groups()))
 
 
-def run(upstream_run, out, ccx):
+def with_dvp_load(deck, case, track_ref, track_rot):
+    load = re.search(r"(?im)^\*CLOAD[ \t]*\n([^*]+)", deck)
+    if not load:
+        raise ValueError("Expected the upstream concentrated load block.")
+    rows = [line.split(",") for line in load[1].splitlines() if line.strip()]
+    forces = {}
+    for node, axis, value in rows:
+        axis = int(axis)
+        if int(node) != track_ref or axis in forces or axis not in (1, 2, 3):
+            raise ValueError("Unexpected force distribution in the upstream deck.")
+        forces[axis] = float(value)
+    if any(not math.isclose(forces.get(axis, 0), value, abs_tol=0.005)
+           for axis, value in enumerate(case["force_vector_N"], 1)):
+        raise ValueError("The upstream deck force does not match its DVP case.")
+    moments = "".join(f"{track_rot}, {axis}, {value * 1000:g}\n"
+                      for axis, value in enumerate(case["moment_vector_Nm"], 1) if value)
+    return deck[:load.end()] + moments + deck[load.end():]
+
+
+def evaluate(case, deck_path, track_ref):
+    case_id = case["load_case_id"]
+    criterion = case["acceptance_criterion"]
+    if case_id == "PER_MODAL":
+        data = deck_path.with_suffix(".dat").read_text()
+        frequencies = []
+        in_table = False
+        for line in data.splitlines():
+            cells = line.split()
+            heading = "".join(cells)
+            if heading == "EIGENVALUEOUTPUT":
+                in_table = True
+            elif heading == "PARTICIPATIONFACTORS":
+                break
+            elif in_table and len(cells) == 5 and cells[0].isdigit():
+                frequencies.append(float(cells[3]))
+        if not frequencies or not all(math.isfinite(value) and value > 0 for value in frequencies):
+            raise ValueError("Expected a table of positive modal frequencies.")
+        limit = re.search(r">= ([0-9.]+) Hz", criterion)
+        if not limit:
+            raise ValueError("Review the modal acceptance criterion.")
+        return {"frequencies_hz": frequencies}, [
+            {"metric": "First lateral and fore-aft modes", "value": None, "limit": float(limit[1]),
+             "operator": ">=", "unit": "Hz", "outcome": "PENDING",
+             "reason": "Review modal directions or participation before applying the directional limit."}
+        ]
+
+    field = read_frd_result(str(deck_path.with_suffix(".frd")))["Results"][-1]
+    if not math.isclose(field["time"], 1, abs_tol=1e-6):
+        raise ValueError("The result does not reach the full working load.")
+    stress = max(map(von_mises, field["stress"].values()))
+    movement = max(math.hypot(*vector) for vector in field["disp"].values())
+    measures = {"peak_loaded_displacement_mm": movement, "peak_nodal_von_mises_mpa": stress}
+    checks = []
+    if case_id in ("PER_STIFF_X", "PER_STIFF_Z"):
+        axis = 0 if case_id.endswith("_X") else 2
+        data = deck_path.with_suffix(".dat").read_text()
+        row = re.search(rf"(?m)^\s*{track_ref}\s+([^\s]+)\s+([^\s]+)\s+([^\s]+)[ \t]*$", data)
+        limit = re.search(r">= ([0-9.]+) kN/mm", criterion)
+        if not row or not limit:
+            raise ValueError("Expected the track-node displacement and directional stiffness criterion.")
+        displacement = abs(float(row[axis + 1]))
+        force = abs(case["force_vector_N"][axis])
+        if not displacement or not force:
+            raise ValueError("Directional stiffness requires a nonzero force and displacement.")
+        stiffness, threshold = force / displacement / 1000, float(limit[1])
+        measures["track_displacement_mm"] = displacement
+        checks.append({"metric": "Fore-aft stiffness" if axis == 0 else "Vertical stiffness",
+                       "value": stiffness, "limit": threshold, "operator": ">=", "unit": "kN/mm",
+                       "outcome": "PASS" if stiffness >= threshold else "FAIL"})
+    else:
+        residual = re.search(r"residual set <= ([0-9.]+) mm", criterion, re.IGNORECASE)
+        if not residual:
+            raise ValueError("Review the residual-set acceptance criterion.")
+        if case_id == "PER_WORK":
+            limit = re.search(r"Max von Mises < ([0-9.]+) MPa", criterion)
+            if not limit:
+                raise ValueError("Review the working-load stress criterion.")
+            threshold = float(limit[1])
+            checks.append({"metric": "Peak nodal von Mises stress", "value": stress, "limit": threshold,
+                           "operator": "<", "unit": "MPa", "outcome": "PASS" if stress < threshold else "FAIL"})
+        checks.append({"metric": "Residual set after unloading", "value": None, "limit": float(residual[1]),
+                       "operator": "<=", "unit": "mm", "outcome": "PENDING",
+                       "reason": "The linear-static deck has no unloading or physical test evidence."})
+    return measures, checks
+
+
+def run(upstream_run, out, ccx, case_id=CASE_ID):
     screening = json.loads((upstream_run / "m5_screening/screening_result.json").read_text(encoding="utf-8"))
     concept = screening["selected_concept_id"]
     if not re.fullmatch(r"[A-Za-z0-9_]+", concept):
         raise ValueError("Invalid selected concept ID.")
     dvp_path = upstream_run / "m7_dvp/dvp_package.json"
     dvp = json.loads(dvp_path.read_text(encoding="utf-8"))
-    case, = (item for item in dvp["cae_load_cases"] if item["load_case_id"] == CASE_ID)
-    criterion = re.fullmatch(
-        r"Max von Mises < ([0-9.]+) MPa \(no yield\); residual set <= ([0-9.]+) mm",
-        case["acceptance_criterion"],
-    )
-    if not criterion or case["analysis_type"] != "linear_static":
-        raise ValueError("The upstream working-load case has changed. Review its acceptance criteria.")
+    if case_id not in RUNNABLE_CASES:
+        raise ValueError("This case requires engineering review before VAIPER can solve it.")
+    case, = (item for item in dvp["cae_load_cases"] if item["load_case_id"] == case_id)
+    expected_type = "modal" if case_id == "PER_MODAL" else "linear_static"
+    if case["analysis_type"] != expected_type:
+        raise ValueError("The upstream analysis type has changed.")
+    if set(case["fixture_tags"]) != {"floor_mount_hole", "floor_pad_bottom"} or case["load_target_tag"] != "track_mount_hole":
+        raise ValueError("The DVP fixture or load target does not match the supported upstream deck.")
 
     m8 = upstream_run / "m8_cae"
-    source_deck = m8 / f"{concept}_{CASE_ID}.inp"
+    source_deck = m8 / f"{concept}_{case_id}.inp"
     source_sets = m8 / f"{concept}_sets.inp"
     mesh = m8 / f"{concept}_mesh.inp"
     original = source_deck.read_text(encoding="utf-8")
@@ -70,11 +167,18 @@ def run(upstream_run, out, ccx):
     if includes != [mesh.name, source_sets.name]:
         raise ValueError("The deck must reference the selected concept mesh and sets.")
     sets, deck, removed = correct_support(source_sets.read_text(encoding="utf-8"), original)
+    track_ref, track_rot = track_nodes(deck)
+    if expected_type == "linear_static":
+        deck = with_dvp_load(deck, case, track_ref, track_rot)
+    if case_id in ("PER_STIFF_X", "PER_STIFF_Z"):
+        deck = deck.replace("*STEP", f"*NSET, NSET=NSET_VAIPER_TRACK_REF\n{track_ref}\n*STEP", 1)
+        deck = deck.replace("*END STEP", "*NODE PRINT, NSET=NSET_VAIPER_TRACK_REF\nU\n*END STEP")
 
     out.mkdir(parents=True)
     shutil.copyfile(mesh, out / mesh.name)
     (out / source_sets.name).write_text(sets, encoding="ascii")
-    corrected_deck = out / "working_load.inp"
+    stem = "working_load" if case_id == CASE_ID else case_id.lower()
+    corrected_deck = out / f"{stem}.inp"
     corrected_deck.write_text(deck, encoding="ascii")
     log_path = out / "solver.log"
     with log_path.open("w", encoding="utf-8") as log:
@@ -84,36 +188,26 @@ def run(upstream_run, out, ccx):
     if result.returncode or "Job finished" not in log or "*ERROR" in log:
         raise RuntimeError(f"CalculiX failed. See {log_path}.")
 
-    field = read_frd_result(str(corrected_deck.with_suffix(".frd")))["Results"][-1]
-    if not math.isclose(field["time"], 1, abs_tol=1e-6):
-        raise ValueError("The result does not reach the full working load.")
-    stress = max(map(von_mises, field["stress"].values()))
-    movement = max(math.hypot(*vector) for vector in field["disp"].values())
-    stress_limit, residual_limit = map(float, criterion.groups())
-    stress_outcome = "PASS" if stress < stress_limit else "FAIL"
+    measures, checks = evaluate(case, corrected_deck, track_ref)
+    outcomes = {check["outcome"] for check in checks}
     report = {
-        "scope": "M9 pilot using upstream linear-static working-load evidence",
+        "scope": "M9 pilot using the upstream DVP and corrected fixture",
         "document_id": dvp["document_id"],
         "concept_id": concept,
         "dvp_id": case["dvp_id"],
         "load_case_id": case["load_case_id"],
         "requirement_ids": case["req_ids"],
         "force_vector_N": case["force_vector_N"],
+        "moment_vector_Nm": case["moment_vector_Nm"],
         "fixture_overlap_removed_nodes": removed,
         "input_sha256": {path.name: sha256(path) for path in (dvp_path, source_deck, source_sets, mesh)},
         "corrected_deck_sha256": sha256(corrected_deck),
         "corrected_sets_sha256": sha256(out / source_sets.name),
-        "peak_loaded_displacement_mm": movement,
-        "checks": [
-            {"metric": "Peak nodal von Mises stress", "value": stress, "limit": stress_limit,
-             "operator": "<", "unit": "MPa", "outcome": stress_outcome},
-            {"metric": "Residual set after unloading", "value": None, "limit": residual_limit,
-             "operator": "<=", "unit": "mm", "outcome": "PENDING",
-             "reason": "The linear-static deck has no unloading or physical test evidence."},
-        ],
-        "requirement_outcome": "FAIL" if stress_outcome == "FAIL" else "PENDING",
+        **measures,
+        "checks": checks,
+        "requirement_outcome": "FAIL" if "FAIL" in outcomes else "PENDING" if "PENDING" in outcomes else "PASS",
     }
-    (out / "working_load.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (out / f"{stem}.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
 
 
@@ -121,6 +215,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("upstream_run", type=Path, help="Full M4–M8 run folder containing M5, M7 and M8 outputs")
     parser.add_argument("out", type=Path, help="New directory for corrected deck and result evidence")
+    parser.add_argument("--case", choices=RUNNABLE_CASES, default=CASE_ID)
     parser.add_argument("--ccx", type=Path, default=Path(FreeCAD.getHomePath()) / "bin" / "ccx.exe")
     args = parser.parse_args()
-    print(json.dumps(run(args.upstream_run.resolve(), args.out.resolve(), args.ccx.resolve()), indent=2))
+    print(json.dumps(run(args.upstream_run.resolve(), args.out.resolve(), args.ccx.resolve(), args.case), indent=2))

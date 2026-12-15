@@ -18,13 +18,30 @@ $evidence = 'C:/path/to/new-working-load-evidence'
 
 The runner saves the corrected inputs, solver log, raw fields, and JSON result with input fingerprints. The committed [pilot result](../presentation_run/upstream_working_load.json) is also linked in the app's Engineering evidence section.
 
+## DVP case register and solver pilots
+
+**Engineering evidence → Upstream verification cases** lists the generated CAE cases and physical procedures with their DVP IDs, force and moment vectors, fixtures, acceptance criteria, and result status. It also shows gaps in the handoff. LC3 appears with the 530 N·m source moment and its missing DVP status. The R-point transfer and acceptance setup still need engineering input. LC4 retains the source requirement links that are missing from its generated DVP entry. The case register maps both stiffness directions and keeps fatigue linked to its physical procedure.
+
+Generate the register from the same pinned requirements and run. Use the case option to reproduce the additional solver pilots. Each case needs a fresh evidence directory.
+
+```powershell
+python upstream_dvp.py 'C:/path/to/M4-M8-Pipeline/inputs/srb_req_001.json' $upstream presentation_run/upstream_dvp.json
+& 'C:/Program Files/FreeCAD 26.3/bin/python.exe' run_upstream_working_load.py $upstream $evidence --case PER_MISUSE
+```
+
+The runner supports `PER_WORK`, `PER_MISUSE`, `PER_STIFF_Z`, `PER_STIFF_X`, and `PER_MODAL`. It checks the deck force against the DVP and applies the misuse moment about the track rotation node in N·mm. The stiffness checks use directional displacement at the track reference node. The modal report extracts only the eigenvalue table and leaves directional acceptance pending review. The misuse result describes the linear-elastic response and leaves permanent deformation pending. [CalculiX rigid-body load convention](https://feacluster.com/CalculiX/ccx_2.18/doc/ccx/node320.html)
+
+Committed [DVP cases](../presentation_run/upstream_dvp.json) and [solver reports](../presentation_run/upstream_dvp_results.json) are linked by concept, case ID, and DVP, mesh, and node-set fingerprints. Requirement outcomes combine all linked cases and procedures. Engineering release requires reviewed project evidence.
+
+The gusseted L pilot achieved **10.56 kN/mm vertical** against a **5.0 kN/mm** minimum and **21.77 kN/mm fore-aft** against a **2.0 kN/mm** minimum. The misuse solve includes the 150 N·m moment and still needs residual-set evidence. The first two computed modes are **15.70 Hz** and **19.54 Hz**. The DVP applies the 20 Hz limit by direction, so the modal disposition remains pending.
+
 ## Corrections still open
 
 | Owner | Correction | Completion evidence |
 |---|---|---|
 | Upstream M4–M6 | Regenerate interface tags after edits. Require geometry and DfM gates before ranking. Keep analytical estimates distinct from solved results. Record DFMEA review and engineer selection against the exact revision. | Selected concept identity, current tags and artifacts, screening disposition, and engineer approval. |
-| Upstream M7 | Generate case coverage from the requirements. Resolve missing LC3, the misuse moment, residual-set unloading or physical testing, and quantitative acceptance rules. | Reviewed requirement-to-DVP mapping and explicit load vectors, moments, fixtures, units, and extraction rules. |
+| Upstream M7 | Generate complete case coverage in the source pipeline. Approve LC3 load transfer, nonlinear load definitions, residual-set unloading or physical testing, and quantitative acceptance rules. | Reviewed requirement-to-DVP mapping and explicit load vectors, moments, fixtures, units, and extraction rules. |
 | Upstream M8 | Apply the fixture correction in the shared deck generator and verify all referenced sets and solver runs. Review local mesh checks, bolt/preload and weld-nut models, and material curves with engineering. | Validated solver decks and mesh evidence for each approved case, with deviations recorded. |
-| VAIPER M9 | Generalize the pilot to an approved, versioned DVP and M8 package. Validate static, modal, and nonlinear extraction, including units, evaluation regions, and pending physical tests. | Case selector and RTM results linked to immutable CAD, DVP, deck, and solver evidence. |
+| VAIPER M9 | Extend the case register and pilots to the full approved DVP. Confirm directional modal acceptance, nonlinear extraction, result locations, and physical evidence. | Full RTM results linked to reviewed CAD, DVP, deck, solver, and test evidence. |
 | VAIPER M10 | Compare candidates on the same applicable cases and enforce eligibility before applying weights. Use reviewed INR-per-foot assumptions for production ranking. | Comparable checks and reproducible ranking with recorded weights and cost inputs. |
 | VAIPER M11–M13 | Generate the selected concept's forming, assembly, and drawing package using reviewed shop rules, mating geometry, hardware, tolerances, and DFMEA special characteristics. | Concept-specific manufacturing and assembly evidence and an engineer-reviewed drawing package. |

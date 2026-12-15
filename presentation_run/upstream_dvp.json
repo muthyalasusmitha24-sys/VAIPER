@@ -1,0 +1,780 @@
+{
+  "document_id": "SRB-REQ-001",
+  "document_revision": "B",
+  "concept_id": "C5_gusseted_L_2p5",
+  "step_sha256": "1e534cc40c6d20e5cf328a6237c6d6f2714afad4c3a25fabc2b2ab4ed4c4a03f",
+  "mesh_input_sha256": {
+    "C5_gusseted_L_2p5_mesh.inp": "34cea92bb9359dd8c62dde07e862d70fd22b8d96255fb32133d88d1e75a926b7",
+    "C5_gusseted_L_2p5_sets.inp": "54add795a0bff15459824ec06fe89b191db5de0881861879d03b320051328232"
+  },
+  "requirements_sha256": "0d0582f9581ad5cc396764b06c3d4167683e2131c67af8405addec09a31c7585",
+  "dvp_sha256": "daa71edd759a0e4f2b95da8071a098ca033ed459d7141b4ee017b97b03920cd7",
+  "cases": [
+    {
+      "dvp_id": "DVP-04-WORK",
+      "load_case_id": "PER_WORK",
+      "name": "Working load linear static (SRB-PER-001)",
+      "verification_type": "CAE",
+      "analysis_type": "linear_static",
+      "req_ids": [
+        "SRB-PER-001"
+      ],
+      "fixture_tags": [
+        "floor_mount_hole",
+        "floor_pad_bottom"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        0.0,
+        0.0,
+        -250.0
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "Max von Mises < 355 MPa (no yield); residual set <= 0.1 mm",
+      "sample_size": 0,
+      "instrumentation": [],
+      "requirements_case": {
+        "id": "PER_WORK",
+        "name": "Working load",
+        "vertical_N_per_foot": 250.0,
+        "residual_set_max_mm": 0.1,
+        "analysis_type": "linear_static",
+        "req_ids": [
+          "SRB-PER-001"
+        ]
+      },
+      "status": "PILOT_READY",
+      "detail": "Runnable with the corrected fixture for engineering assessment.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "dvp_id": "DVP-04-MISUSE",
+      "load_case_id": "PER_MISUSE",
+      "name": "Misuse load linear static (SRB-PER-004)",
+      "verification_type": "CAE",
+      "analysis_type": "linear_static",
+      "req_ids": [
+        "SRB-PER-004"
+      ],
+      "fixture_tags": [
+        "floor_mount_hole",
+        "floor_pad_bottom"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        -300.0,
+        0.0,
+        -750.0
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        150.0,
+        0.0
+      ],
+      "acceptance_criterion": "Residual set <= 1.0 mm at track-mounting face",
+      "sample_size": 0,
+      "instrumentation": [],
+      "requirements_case": {
+        "id": "PER_MISUSE",
+        "name": "Misuse loads",
+        "cushion_front_down_N": 1500.0,
+        "seat_back_top_rearward_N": 600.0,
+        "residual_set_max_mm": 1.0,
+        "analysis_type": "linear_static",
+        "req_ids": [
+          "SRB-PER-004"
+        ]
+      },
+      "status": "PILOT_READY",
+      "detail": "Runnable with the corrected fixture for engineering assessment.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "dvp_id": "DVP-04-STIFF-Z",
+      "load_case_id": "PER_STIFF_Z",
+      "name": "Vertical stiffness check (SRB-PER-005)",
+      "verification_type": "CAE",
+      "analysis_type": "linear_static",
+      "req_ids": [
+        "SRB-PER-005"
+      ],
+      "fixture_tags": [
+        "floor_mount_hole",
+        "floor_pad_bottom"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        0.0,
+        0.0,
+        1000.0
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "Vertical stiffness Fz / dz >= 5.0 kN/mm",
+      "sample_size": 0,
+      "instrumentation": [],
+      "requirements_case": {
+        "id": "PER_STIFF",
+        "name": "Static stiffness",
+        "min_vertical_kN_mm": 5.0,
+        "min_fore_aft_kN_mm": 2.0,
+        "analysis_type": "linear_static",
+        "req_ids": [
+          "SRB-PER-005"
+        ]
+      },
+      "status": "PILOT_READY",
+      "detail": "Runnable with the corrected fixture for engineering assessment.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "dvp_id": "DVP-04-STIFF-X",
+      "load_case_id": "PER_STIFF_X",
+      "name": "Fore-aft stiffness check (SRB-PER-005)",
+      "verification_type": "CAE",
+      "analysis_type": "linear_static",
+      "req_ids": [
+        "SRB-PER-005"
+      ],
+      "fixture_tags": [
+        "floor_mount_hole",
+        "floor_pad_bottom"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "Fore-aft stiffness Fx / dx >= 2.0 kN/mm",
+      "sample_size": 0,
+      "instrumentation": [],
+      "requirements_case": {
+        "id": "PER_STIFF",
+        "name": "Static stiffness",
+        "min_vertical_kN_mm": 5.0,
+        "min_fore_aft_kN_mm": 2.0,
+        "analysis_type": "linear_static",
+        "req_ids": [
+          "SRB-PER-005"
+        ]
+      },
+      "status": "PILOT_READY",
+      "detail": "Runnable with the corrected fixture for engineering assessment.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "dvp_id": "DVP-05-LC1",
+      "load_case_id": "LC1",
+      "name": "Frontal seat pulse 20 g (IS 15546)",
+      "verification_type": "CAE",
+      "analysis_type": "nonlinear_static",
+      "req_ids": [
+        "SRB-REG-001",
+        "SRB-SAF-001",
+        "SRB-SAF-002",
+        "SRB-SAF-008",
+        "SRB-SAF-009"
+      ],
+      "fixture_tags": [
+        "floor_mount_hole",
+        "floor_pad_bottom"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        736.0,
+        0.0,
+        1104.0
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "No fracture; permanent track-face displacement <= 5.0 mm",
+      "sample_size": 0,
+      "instrumentation": [],
+      "requirements_case": {
+        "id": "LC1",
+        "name": "Frontal seat pulse (IS 15546)",
+        "accel_g": 20.0,
+        "duration_ms": 30.0,
+        "direction": "forward",
+        "seat_cg_force_N": 2943.0,
+        "rear_foot_uplift_N": 1104.0,
+        "foot_shear_N": 736.0,
+        "perm_disp_limit_mm": 5.0,
+        "analysis_type": "nonlinear_static",
+        "req_ids": [
+          "SRB-REG-001",
+          "SRB-SAF-001",
+          "SRB-SAF-002",
+          "SRB-SAF-008",
+          "SRB-SAF-009"
+        ]
+      },
+      "status": "ENGINEERING_REVIEW",
+      "detail": "Review the pulse-to-foot load mapping, joint model, and unloaded permanent set.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "dvp_id": "DVP-05-LC2",
+      "load_case_id": "LC2",
+      "name": "Rear seat pulse 20 g (IS 15546)",
+      "verification_type": "CAE",
+      "analysis_type": "nonlinear_static",
+      "req_ids": [
+        "SRB-REG-001",
+        "SRB-SAF-001",
+        "SRB-SAF-002",
+        "SRB-SAF-008"
+      ],
+      "fixture_tags": [
+        "floor_mount_hole",
+        "floor_pad_bottom"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        -736.0,
+        0.0,
+        -1104.0
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "No fracture; no anchorage separation",
+      "sample_size": 0,
+      "instrumentation": [],
+      "requirements_case": {
+        "id": "LC2",
+        "name": "Rear seat pulse (IS 15546)",
+        "accel_g": 20.0,
+        "duration_ms": 30.0,
+        "direction": "rearward",
+        "seat_cg_force_N": 2943.0,
+        "analysis_type": "nonlinear_static",
+        "req_ids": [
+          "SRB-REG-001",
+          "SRB-SAF-001",
+          "SRB-SAF-002",
+          "SRB-SAF-008"
+        ]
+      },
+      "status": "ENGINEERING_REVIEW",
+      "detail": "Review the rearward pulse load mapping and anchorage separation model.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "dvp_id": "DVP-05-LC4",
+      "load_case_id": "LC4",
+      "name": "Belt anchorage rear inboard foot ~13 kN (IS 15139 Amd. 2)",
+      "verification_type": "CAE",
+      "analysis_type": "nonlinear_static",
+      "req_ids": [
+        "SRB-REG-002",
+        "SRB-SAF-002",
+        "SRB-SAF-003",
+        "SRB-SAF-005",
+        "SRB-SAF-007"
+      ],
+      "fixture_tags": [
+        "floor_mount_hole",
+        "floor_pad_bottom"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        9192.39,
+        0.0,
+        9192.39
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "No fracture; bracket yields before joint fails; capacity >= 1.2x load",
+      "sample_size": 0,
+      "instrumentation": [],
+      "requirements_case": {
+        "id": "LC4",
+        "name": "Belt anchorage (IS 15139 Amd. 2)",
+        "torso_N": 13500.0,
+        "lap_N": 13500.0,
+        "rear_inboard_foot_est_N": 13000.0,
+        "direction": "forward_and_upward_along_belt_line",
+        "analysis_type": "nonlinear_static",
+        "req_ids": [
+          "SRB-REG-002",
+          "SRB-SAF-001",
+          "SRB-SAF-002",
+          "SRB-SAF-003",
+          "SRB-SAF-005",
+          "SRB-SAF-007"
+        ]
+      },
+      "status": "ENGINEERING_REVIEW",
+      "detail": "Review the belt load path, joint capacities, coupon curve, and fracture assessment. Upstream DVP lacks links to SRB-SAF-001.",
+      "missing_dvp_requirement_ids": [
+        "SRB-SAF-001"
+      ]
+    },
+    {
+      "dvp_id": "DVP-05-LC7",
+      "load_case_id": "LC7",
+      "name": "RFQ 30 g dynamic envelope (1.5x LC1 proxy)",
+      "verification_type": "CAE",
+      "analysis_type": "nonlinear_static",
+      "req_ids": [
+        "SRB-SAF-002",
+        "SRB-SAF-006"
+      ],
+      "fixture_tags": [
+        "floor_mount_hole",
+        "floor_pad_bottom"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        1104.0,
+        0.0,
+        1656.0
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "Zero structural fracture",
+      "sample_size": 0,
+      "instrumentation": [],
+      "requirements_case": {
+        "id": "LC7",
+        "name": "RFQ dynamic envelope (zero fracture)",
+        "accel_g_range": [
+          20.0,
+          30.0
+        ],
+        "analysis_type": "nonlinear_static",
+        "req_ids": [
+          "SRB-SAF-002",
+          "SRB-SAF-006"
+        ]
+      },
+      "status": "ENGINEERING_REVIEW",
+      "detail": "Review whether the static proxy can represent the intended dynamic envelope.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "dvp_id": "DVP-06-MODAL",
+      "load_case_id": "PER_MODAL",
+      "name": "Seat-on-brackets modal analysis (SRB-PER-006)",
+      "verification_type": "CAE",
+      "analysis_type": "modal",
+      "req_ids": [
+        "SRB-PER-006"
+      ],
+      "fixture_tags": [
+        "floor_mount_hole",
+        "floor_pad_bottom"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "First lateral and fore-aft modes >= 20.0 Hz",
+      "sample_size": 0,
+      "instrumentation": [],
+      "requirements_case": {
+        "id": "PER_MODAL",
+        "name": "Seat-on-brackets modal",
+        "min_first_mode_Hz": 20.0,
+        "analysis_type": "modal",
+        "req_ids": [
+          "SRB-PER-006"
+        ]
+      },
+      "status": "PILOT_READY",
+      "detail": "Runnable with the corrected fixture for engineering assessment.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "dvp_id": "DVP-09-WELDNUT",
+      "load_case_id": "PHYS_WELDNUT",
+      "name": "Weld-nut push-out and torque-out destructive test",
+      "verification_type": "PHYSICAL_TEST",
+      "analysis_type": "rig_test",
+      "req_ids": [
+        "SRB-INT-004",
+        "SRB-INT-005",
+        "SRB-MFG-006"
+      ],
+      "fixture_tags": [
+        "track_face_datum_A"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "Bolt breaks before nut strips; all projections fused",
+      "sample_size": 5,
+      "instrumentation": [
+        "UTM push-out fixture",
+        "Digital torque wrench"
+      ],
+      "requirements_case": null,
+      "status": "PHYSICAL_TEST_PENDING",
+      "detail": "Record results from the physical test procedure.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "dvp_id": "DVP-10-CMM",
+      "load_case_id": "PHYS_DIM",
+      "name": "First-article dimensional inspection (CMM / 3D scan)",
+      "verification_type": "PHYSICAL_TEST",
+      "analysis_type": "rig_test",
+      "req_ids": [
+        "SRB-INT-008",
+        "SRB-INT-009",
+        "SRB-INT-010",
+        "SRB-INT-011",
+        "SRB-QUA-009"
+      ],
+      "fixture_tags": [
+        "track_face_datum_A",
+        "locating_hole_B",
+        "locating_slot_C"
+      ],
+      "load_target_tag": "floor_mount_hole",
+      "force_vector_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "Datum A flatness <= 0.3 mm; holes pos dia 0.5 mm; coplanarity <= 1.0 mm",
+      "sample_size": 5,
+      "instrumentation": [
+        "CMM or structured-light 3D scanner"
+      ],
+      "requirements_case": null,
+      "status": "PHYSICAL_TEST_PENDING",
+      "detail": "Record results from the physical test procedure.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "dvp_id": "DVP-11-UTM-RIG",
+      "load_case_id": "PHYS_STATIC_RIG",
+      "name": "Static working-load, stiffness, and belt-proxy UTM rig test (M18 correlation)",
+      "verification_type": "PHYSICAL_TEST",
+      "analysis_type": "rig_test",
+      "req_ids": [
+        "SRB-PER-001",
+        "SRB-PER-004",
+        "SRB-PER-005",
+        "SRB-SAF-002"
+      ],
+      "fixture_tags": [
+        "floor_mount_hole",
+        "floor_pad_bottom"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        9192.39,
+        0.0,
+        9192.39
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "Residual set <= limits; load-displacement correlated to M8/M9 CAE",
+      "sample_size": 3,
+      "instrumentation": [
+        "UTM load cell",
+        "LVDT / DIC",
+        "Strain gauges at bend hot spots"
+      ],
+      "requirements_case": null,
+      "status": "PHYSICAL_TEST_PENDING",
+      "detail": "Record results from the physical test procedure.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "dvp_id": "DVP-12-FATIGUE",
+      "load_case_id": "PHYS_FATIGUE",
+      "name": "100,000-cycle fatigue rig test + NDT crack check",
+      "verification_type": "PHYSICAL_TEST",
+      "analysis_type": "rig_test",
+      "req_ids": [
+        "SRB-PER-002",
+        "SRB-PER-003"
+      ],
+      "fixture_tags": [
+        "floor_mount_hole",
+        "floor_pad_bottom"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "No >= 0.5 mm crack (dye penetrant/MPI); >= 80% torque retained",
+      "sample_size": 3,
+      "instrumentation": [
+        "Servo-hydraulic actuator",
+        "Dye penetrant / MPI",
+        "Torque audit"
+      ],
+      "requirements_case": {
+        "id": "PER_FATIGUE",
+        "name": "Fatigue spectrum",
+        "cycles": 100000,
+        "vertical_N": [
+          0.0,
+          500.0
+        ],
+        "fore_aft_N": [
+          -250.0,
+          250.0
+        ],
+        "analysis_type": "fatigue_post",
+        "req_ids": [
+          "SRB-PER-002",
+          "SRB-PER-003"
+        ]
+      },
+      "status": "PHYSICAL_TEST_PENDING",
+      "detail": "Record results from the physical test procedure.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "dvp_id": "DVP-17-COATING",
+      "load_case_id": "DFMEA_DFMEA-06",
+      "name": "DFMEA detection: Post-coat 3-turn hand-run & thread gauge inspection per lot",
+      "verification_type": "PHYSICAL_TEST",
+      "analysis_type": "rig_test",
+      "req_ids": [
+        "SRB-ENV-005",
+        "SRB-QUA-003"
+      ],
+      "fixture_tags": [
+        "floor_mount_hole"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "Mitigates: E-coat buildup fouls M10x1.25 weld-nut threads",
+      "sample_size": 3,
+      "instrumentation": [],
+      "requirements_case": null,
+      "status": "PHYSICAL_TEST_PENDING",
+      "detail": "Record results from the physical test procedure.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "dvp_id": "DVP-18-FITUP",
+      "load_case_id": "DFMEA_DFMEA-08",
+      "name": "DFMEA detection: DMU clearance check + physical buck fit-up trial (DVP-18)",
+      "verification_type": "PHYSICAL_TEST",
+      "analysis_type": "rig_test",
+      "req_ids": [
+        "SRB-ASM-003",
+        "SRB-PKG-004",
+        "SRB-PKG-006"
+      ],
+      "fixture_tags": [
+        "floor_mount_hole"
+      ],
+      "load_target_tag": "track_mount_hole",
+      "force_vector_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "moment_vector_Nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_criterion": "Mitigates: Nutrunner socket clashes with web (KOZ-07) or under-seat harness chafes edge (KOZ-05)",
+      "sample_size": 3,
+      "instrumentation": [],
+      "requirements_case": null,
+      "status": "PHYSICAL_TEST_PENDING",
+      "detail": "Record results from the physical test procedure.",
+      "missing_dvp_requirement_ids": []
+    },
+    {
+      "load_case_id": "LC3",
+      "dvp_id": null,
+      "name": "Seat-back moment (IS 15546 cl. 5.2)",
+      "analysis_type": "linear_static",
+      "req_ids": [
+        "SRB-SAF-001",
+        "SRB-SAF-002"
+      ],
+      "requirements_case": {
+        "id": "LC3",
+        "name": "Seat-back moment (IS 15546 cl. 5.2)",
+        "moment_Nm": 530.0,
+        "direction": "rearward_about_R_point",
+        "analysis_type": "linear_static",
+        "req_ids": [
+          "SRB-SAF-001",
+          "SRB-SAF-002"
+        ]
+      },
+      "status": "MISSING_DVP_CASE",
+      "detail": "Define the R-point coordinate frame, moment transfer to the foot, and acceptance evidence."
+    }
+  ],
+  "requirement_cases": {
+    "SRB-PER-001": [
+      "PER_WORK",
+      "PHYS_STATIC_RIG"
+    ],
+    "SRB-PER-004": [
+      "PER_MISUSE",
+      "PHYS_STATIC_RIG"
+    ],
+    "SRB-PER-005": [
+      "PER_STIFF_Z",
+      "PER_STIFF_X",
+      "PHYS_STATIC_RIG"
+    ],
+    "SRB-REG-001": [
+      "LC1",
+      "LC2"
+    ],
+    "SRB-SAF-001": [
+      "LC1",
+      "LC2",
+      "LC4",
+      "LC3"
+    ],
+    "SRB-SAF-002": [
+      "LC1",
+      "LC2",
+      "LC4",
+      "LC7",
+      "PHYS_STATIC_RIG",
+      "LC3"
+    ],
+    "SRB-SAF-008": [
+      "LC1",
+      "LC2"
+    ],
+    "SRB-SAF-009": [
+      "LC1"
+    ],
+    "SRB-REG-002": [
+      "LC4"
+    ],
+    "SRB-SAF-003": [
+      "LC4"
+    ],
+    "SRB-SAF-005": [
+      "LC4"
+    ],
+    "SRB-SAF-007": [
+      "LC4"
+    ],
+    "SRB-SAF-006": [
+      "LC7"
+    ],
+    "SRB-PER-006": [
+      "PER_MODAL"
+    ],
+    "SRB-INT-004": [
+      "PHYS_WELDNUT"
+    ],
+    "SRB-INT-005": [
+      "PHYS_WELDNUT"
+    ],
+    "SRB-MFG-006": [
+      "PHYS_WELDNUT"
+    ],
+    "SRB-INT-008": [
+      "PHYS_DIM"
+    ],
+    "SRB-INT-009": [
+      "PHYS_DIM"
+    ],
+    "SRB-INT-010": [
+      "PHYS_DIM"
+    ],
+    "SRB-INT-011": [
+      "PHYS_DIM"
+    ],
+    "SRB-QUA-009": [
+      "PHYS_DIM"
+    ],
+    "SRB-PER-002": [
+      "PHYS_FATIGUE"
+    ],
+    "SRB-PER-003": [
+      "PHYS_FATIGUE"
+    ],
+    "SRB-ENV-005": [
+      "DFMEA_DFMEA-06"
+    ],
+    "SRB-QUA-003": [
+      "DFMEA_DFMEA-06"
+    ],
+    "SRB-ASM-003": [
+      "DFMEA_DFMEA-08"
+    ],
+    "SRB-PKG-004": [
+      "DFMEA_DFMEA-08"
+    ],
+    "SRB-PKG-006": [
+      "DFMEA_DFMEA-08"
+    ]
+  }
+}
