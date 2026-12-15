@@ -372,9 +372,9 @@
       "C5_gusseted_L_2p5_sets.inp": "54add795a0bff15459824ec06fe89b191db5de0881861879d03b320051328232",
       "C5_gusseted_L_2p5_mesh.inp": "34cea92bb9359dd8c62dde07e862d70fd22b8d96255fb32133d88d1e75a926b7"
     },
-    "corrected_deck_sha256": "21db4a281e3734cb09586abd5d73dcaafaf1e068ea1ed3ad226dbd810fdf5424",
+    "corrected_deck_sha256": "1c5ca7262b17e413b672ddc3dd68c01cde90042ba2017a98e93ea4ee01aeb6e0",
     "corrected_sets_sha256": "e7bba732f93afefa91ee0ba8da50cf47c0255867df810805ebd31af063d04061",
-    "last_completed_load_factor": 0.25,
+    "last_completed_load_factor": 0.476562,
     "checks": [
       {
         "metric": "Fracture assessment",
@@ -397,10 +397,286 @@
     ],
     "requirement_outcome": "PENDING",
     "solver_status": "TIMED_OUT",
+    "solver_timeout_seconds": 2100,
+    "solver_increments": [
+      {
+        "step": 1,
+        "increment": 1,
+        "attempt": 1,
+        "iterations": 6,
+        "converged": true,
+        "step_load_factor": 0.25,
+        "attempted_increment": 0.25
+      },
+      {
+        "step": 1,
+        "increment": 2,
+        "attempt": 1,
+        "iterations": 4,
+        "converged": false,
+        "step_load_factor": 0.25,
+        "attempted_increment": 0.25
+      },
+      {
+        "step": 1,
+        "increment": 2,
+        "attempt": 2,
+        "iterations": 6,
+        "converged": true,
+        "step_load_factor": 0.3125,
+        "attempted_increment": 0.0625
+      },
+      {
+        "step": 1,
+        "increment": 3,
+        "attempt": 1,
+        "iterations": 4,
+        "converged": false,
+        "step_load_factor": 0.3125,
+        "attempted_increment": 0.0625
+      },
+      {
+        "step": 1,
+        "increment": 3,
+        "attempt": 2,
+        "iterations": 4,
+        "converged": true,
+        "step_load_factor": 0.328125,
+        "attempted_increment": 0.015625
+      },
+      {
+        "step": 1,
+        "increment": 4,
+        "attempt": 1,
+        "iterations": 5,
+        "converged": true,
+        "step_load_factor": 0.34375,
+        "attempted_increment": 0.015625
+      },
+      {
+        "step": 1,
+        "increment": 5,
+        "attempt": 1,
+        "iterations": 5,
+        "converged": true,
+        "step_load_factor": 0.359375,
+        "attempted_increment": 0.015625
+      },
+      {
+        "step": 1,
+        "increment": 6,
+        "attempt": 1,
+        "iterations": 5,
+        "converged": true,
+        "step_load_factor": 0.375,
+        "attempted_increment": 0.015625
+      },
+      {
+        "step": 1,
+        "increment": 7,
+        "attempt": 1,
+        "iterations": 6,
+        "converged": true,
+        "step_load_factor": 0.390625,
+        "attempted_increment": 0.015625
+      },
+      {
+        "step": 1,
+        "increment": 8,
+        "attempt": 1,
+        "iterations": 6,
+        "converged": true,
+        "step_load_factor": 0.40625,
+        "attempted_increment": 0.015625
+      },
+      {
+        "step": 1,
+        "increment": 9,
+        "attempt": 1,
+        "iterations": 6,
+        "converged": true,
+        "step_load_factor": 0.421875,
+        "attempted_increment": 0.015625
+      },
+      {
+        "step": 1,
+        "increment": 10,
+        "attempt": 1,
+        "iterations": 4,
+        "converged": false,
+        "step_load_factor": 0.421875,
+        "attempted_increment": 0.015625
+      },
+      {
+        "step": 1,
+        "increment": 10,
+        "attempt": 2,
+        "iterations": 4,
+        "converged": true,
+        "step_load_factor": 0.425781,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 11,
+        "attempt": 1,
+        "iterations": 5,
+        "converged": true,
+        "step_load_factor": 0.429688,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 12,
+        "attempt": 1,
+        "iterations": 5,
+        "converged": true,
+        "step_load_factor": 0.433594,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 13,
+        "attempt": 1,
+        "iterations": 5,
+        "converged": true,
+        "step_load_factor": 0.4375,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 14,
+        "attempt": 1,
+        "iterations": 5,
+        "converged": true,
+        "step_load_factor": 0.441406,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 15,
+        "attempt": 1,
+        "iterations": 5,
+        "converged": true,
+        "step_load_factor": 0.445312,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 16,
+        "attempt": 1,
+        "iterations": 6,
+        "converged": true,
+        "step_load_factor": 0.449219,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 17,
+        "attempt": 1,
+        "iterations": 6,
+        "converged": true,
+        "step_load_factor": 0.453125,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 18,
+        "attempt": 1,
+        "iterations": 6,
+        "converged": true,
+        "step_load_factor": 0.457031,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 19,
+        "attempt": 1,
+        "iterations": 6,
+        "converged": true,
+        "step_load_factor": 0.460938,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 20,
+        "attempt": 1,
+        "iterations": 6,
+        "converged": true,
+        "step_load_factor": 0.464844,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 21,
+        "attempt": 1,
+        "iterations": 7,
+        "converged": true,
+        "step_load_factor": 0.46875,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 22,
+        "attempt": 1,
+        "iterations": 8,
+        "converged": true,
+        "step_load_factor": 0.472656,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 23,
+        "attempt": 1,
+        "iterations": 6,
+        "converged": false,
+        "step_load_factor": 0.472656,
+        "attempted_increment": 0.00390625
+      },
+      {
+        "step": 1,
+        "increment": 23,
+        "attempt": 2,
+        "iterations": 5,
+        "converged": true,
+        "step_load_factor": 0.473633,
+        "attempted_increment": 0.000976562
+      },
+      {
+        "step": 1,
+        "increment": 24,
+        "attempt": 1,
+        "iterations": 5,
+        "converged": true,
+        "step_load_factor": 0.474609,
+        "attempted_increment": 0.000976562
+      },
+      {
+        "step": 1,
+        "increment": 25,
+        "attempt": 1,
+        "iterations": 5,
+        "converged": true,
+        "step_load_factor": 0.475586,
+        "attempted_increment": 0.000976562
+      },
+      {
+        "step": 1,
+        "increment": 26,
+        "attempt": 1,
+        "iterations": 5,
+        "converged": true,
+        "step_load_factor": 0.476562,
+        "attempted_increment": 0.000976562
+      }
+    ],
     "numerical_settings": {
-      "initial_increment": 1.0,
-      "maximum_increment": 1.0
+      "initial_increment": 0.25,
+      "maximum_increment": 1.0,
+      "linear_solver": "PASTIX",
+      "solver_threads": 4
     },
+    "solver_binary_sha256": "e18360eb32a5cd48f91a212c57069212cd8e27d2f798a599a78106bd0b3ecc1f",
     "model_limits": [
       "Upstream placeholder material curve and idealized rigid joint couplings.",
       "Diagnostic nonlinear-static response under the specified equivalent static vector."
@@ -410,16 +686,540 @@
       {
         "solver_status": "TIMED_OUT",
         "last_completed_load_factor": 0.2,
-        "corrected_deck_sha256": "33d346b378d4712ad223e0a420a09e52f8eecb2edbfd2c69fff6b7966d10c2e7"
+        "corrected_deck_sha256": "33d346b378d4712ad223e0a420a09e52f8eecb2edbfd2c69fff6b7966d10c2e7",
+        "solver_timeout_seconds": 600,
+        "solver_increments": [
+          {
+            "step": 1,
+            "increment": 1,
+            "attempt": 1,
+            "iterations": 4,
+            "converged": true,
+            "step_load_factor": 0.1,
+            "attempted_increment": 0.1
+          },
+          {
+            "step": 1,
+            "increment": 2,
+            "attempt": 1,
+            "iterations": 4,
+            "converged": true,
+            "step_load_factor": 0.2,
+            "attempted_increment": 0.1
+          }
+        ],
+        "numerical_settings": {
+          "linear_solver": "SPOOLES",
+          "solver_threads": 2
+        }
       },
       {
         "solver_status": "TIMED_OUT",
         "last_completed_load_factor": 0.25,
         "numerical_settings": {
           "initial_increment": 1.0,
-          "maximum_increment": 1.0
+          "maximum_increment": 1.0,
+          "linear_solver": "SPOOLES",
+          "solver_threads": 4
         },
-        "corrected_deck_sha256": "21db4a281e3734cb09586abd5d73dcaafaf1e068ea1ed3ad226dbd810fdf5424"
+        "corrected_deck_sha256": "21db4a281e3734cb09586abd5d73dcaafaf1e068ea1ed3ad226dbd810fdf5424",
+        "solver_timeout_seconds": 480,
+        "solver_increments": [
+          {
+            "step": 1,
+            "increment": 1,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": false,
+            "step_load_factor": 0.0,
+            "attempted_increment": 1.0
+          },
+          {
+            "step": 1,
+            "increment": 1,
+            "attempt": 2,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.25,
+            "attempted_increment": 0.25
+          }
+        ]
+      },
+      {
+        "solver_status": "TIMED_OUT",
+        "solver_timeout_seconds": 2400,
+        "solver_increments": [
+          {
+            "step": 1,
+            "increment": 1,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.25,
+            "attempted_increment": 0.25
+          },
+          {
+            "step": 1,
+            "increment": 2,
+            "attempt": 1,
+            "iterations": 4,
+            "converged": false,
+            "step_load_factor": 0.25,
+            "attempted_increment": 0.25
+          },
+          {
+            "step": 1,
+            "increment": 2,
+            "attempt": 2,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.3125,
+            "attempted_increment": 0.0625
+          },
+          {
+            "step": 1,
+            "increment": 3,
+            "attempt": 1,
+            "iterations": 4,
+            "converged": false,
+            "step_load_factor": 0.3125,
+            "attempted_increment": 0.0625
+          },
+          {
+            "step": 1,
+            "increment": 3,
+            "attempt": 2,
+            "iterations": 4,
+            "converged": true,
+            "step_load_factor": 0.328125,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 4,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.34375,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 5,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.359375,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 6,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.375,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 7,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.390625,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 8,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.40625,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 9,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.421875,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 10,
+            "attempt": 1,
+            "iterations": 4,
+            "converged": false,
+            "step_load_factor": 0.421875,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 10,
+            "attempt": 2,
+            "iterations": 4,
+            "converged": true,
+            "step_load_factor": 0.425781,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 11,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.429688,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 12,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.433594,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 13,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.4375,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 14,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.441406,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 15,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.445312,
+            "attempted_increment": 0.00390625
+          }
+        ],
+        "corrected_deck_sha256": "339e6e524bbacf9fd51e84c705b9979ee324f03a127066667b2c6dff8d095afc",
+        "numerical_settings": {
+          "initial_increment": 0.25,
+          "maximum_increment": 1.0,
+          "linear_solver": "SPOOLES",
+          "solver_threads": 8
+        },
+        "solver_binary_sha256": "a91d2a7afd6eb27bf0641e4f35c1fd135fb96e41e3cb7d08760ca299230774c8",
+        "last_completed_load_factor": 0.445312
+      },
+      {
+        "solver_status": "TIMED_OUT",
+        "solver_timeout_seconds": 2100,
+        "solver_increments": [
+          {
+            "step": 1,
+            "increment": 1,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.25,
+            "attempted_increment": 0.25
+          },
+          {
+            "step": 1,
+            "increment": 2,
+            "attempt": 1,
+            "iterations": 4,
+            "converged": false,
+            "step_load_factor": 0.25,
+            "attempted_increment": 0.25
+          },
+          {
+            "step": 1,
+            "increment": 2,
+            "attempt": 2,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.3125,
+            "attempted_increment": 0.0625
+          },
+          {
+            "step": 1,
+            "increment": 3,
+            "attempt": 1,
+            "iterations": 4,
+            "converged": false,
+            "step_load_factor": 0.3125,
+            "attempted_increment": 0.0625
+          },
+          {
+            "step": 1,
+            "increment": 3,
+            "attempt": 2,
+            "iterations": 4,
+            "converged": true,
+            "step_load_factor": 0.328125,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 4,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.34375,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 5,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.359375,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 6,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.375,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 7,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.390625,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 8,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.40625,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 9,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.421875,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 10,
+            "attempt": 1,
+            "iterations": 4,
+            "converged": false,
+            "step_load_factor": 0.421875,
+            "attempted_increment": 0.015625
+          },
+          {
+            "step": 1,
+            "increment": 10,
+            "attempt": 2,
+            "iterations": 4,
+            "converged": true,
+            "step_load_factor": 0.425781,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 11,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.429688,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 12,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.433594,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 13,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.4375,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 14,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.441406,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 15,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.445312,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 16,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.449219,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 17,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.453125,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 18,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.457031,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 19,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.460938,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 20,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": true,
+            "step_load_factor": 0.464844,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 21,
+            "attempt": 1,
+            "iterations": 7,
+            "converged": true,
+            "step_load_factor": 0.46875,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 22,
+            "attempt": 1,
+            "iterations": 8,
+            "converged": true,
+            "step_load_factor": 0.472656,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 23,
+            "attempt": 1,
+            "iterations": 6,
+            "converged": false,
+            "step_load_factor": 0.472656,
+            "attempted_increment": 0.00390625
+          },
+          {
+            "step": 1,
+            "increment": 23,
+            "attempt": 2,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.473633,
+            "attempted_increment": 0.000976562
+          },
+          {
+            "step": 1,
+            "increment": 24,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.474609,
+            "attempted_increment": 0.000976562
+          },
+          {
+            "step": 1,
+            "increment": 25,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.475586,
+            "attempted_increment": 0.000976562
+          },
+          {
+            "step": 1,
+            "increment": 26,
+            "attempt": 1,
+            "iterations": 5,
+            "converged": true,
+            "step_load_factor": 0.476562,
+            "attempted_increment": 0.000976562
+          }
+        ],
+        "corrected_deck_sha256": "1c5ca7262b17e413b672ddc3dd68c01cde90042ba2017a98e93ea4ee01aeb6e0",
+        "numerical_settings": {
+          "initial_increment": 0.25,
+          "maximum_increment": 1.0,
+          "linear_solver": "PASTIX",
+          "solver_threads": 4
+        },
+        "solver_binary_sha256": "e18360eb32a5cd48f91a212c57069212cd8e27d2f798a599a78106bd0b3ecc1f",
+        "last_completed_load_factor": 0.476562
+      }
+    ],
+    "diagnostic_observations": [
+      {
+        "solvers": [
+          "SPOOLES",
+          "PASTIX"
+        ],
+        "load_factor": 0.40625,
+        "peak_loaded_displacement_mm": 3.355420755416935,
+        "peak_nodal_von_mises_mpa": 658.4563111339886,
+        "peak_nodal_equivalent_plastic_strain": 0.209786,
+        "last_tabulated_plastic_strain": 0.16,
+        "note": "Nodal field from a converged increment. Material calibration needs review before assessing capacity."
       }
     ]
   },

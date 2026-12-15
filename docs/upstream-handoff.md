@@ -48,7 +48,22 @@ The default run preserves the upstream increment controls. For diagnostic retrie
 | LC4 belt anchorage | Approved belt load path, coupon material curve, bracket and weld-nut/fastener failure assessment, and verification at the required capacity margin. |
 | LC7 dynamic envelope | Engineer-approved dynamic verification or a justified static equivalent with appropriate fracture evidence. |
 
-LC1, LC2, and LC7 reached full nominal load with the recorded increment override. Peak loaded displacements were 0.228, 0.226, and 0.345 mm, respectively. LC4 timed out on both attempts. Its retry converged at 25% of nominal load before the timeout. The report retains both attempts and leaves the full-load result and DVP verdict pending.
+LC1, LC2, and LC7 reached full nominal load with the recorded increment override. Peak loaded displacements were 0.228, 0.226, and 0.345 mm, respectively.
+
+### LC4 convergence and timing
+
+The first LC4 run reached 20% of nominal load in two increments before its 600-second runtime limit. In the second run, the solver attempted the full load in one increment and reported divergence after the fifth iteration. It cut the increment to 25%, converged in six iterations, and was still solving the next increment at the 480-second limit. The timeout came from the VAIPER runner. The rejected full-load increment indicates numerical nonconvergence for that attempt.
+
+The rerun starts at 25% and retains adaptive cutbacks. It uses the same mesh, DVP force vector, corrected support, and upstream plastic curve. At the converged 40.625% increment, the diagnostic nodal equivalent plastic strain peaked at 0.210 while the placeholder curve's final tabulated strain is 0.160. Review the material curve and the local strain field before using this model to assess capacity.
+
+```powershell
+$env:OMP_NUM_THREADS = '8'
+& 'C:/Program Files/FreeCAD 26.3/bin/python.exe' run_upstream_working_load.py $upstream $evidence --case LC4 --initial-increment 0.25 --timeout 2400
+```
+
+The alternative run uses the PaStiX-enabled `ccx_static.exe` from the [official CalculiX 2.23 Windows archive](https://www.dhondt.de/calculix_2.23_4win.zip). Pass its path with `--ccx`, set `--linear-solver PASTIX`, and use a new evidence directory. This changes the equation solver and preserves the upstream mechanical inputs. Both solver runs reproduced the 40.625% snapshot metrics and rejected the 1.5625-percentage-point increment starting at 42.1875% of nominal load. They reduced it to about 0.3906 percentage points.
+
+SPOOLES converged through **44.53%** in 40 minutes and PaStiX through **47.66%** in 35 minutes. Both runs reached their time limits. The PaStiX history records a further cutback to about 0.0977 percentage points near 47% load. The last accepted load was about **6.20 kN** of the 13 kN nominal vector. The report preserves all four attempts and leaves full-load fields, fracture, joint failure, and the 1.2× capacity check pending.
 
 ## Inputs needed to define LC3
 

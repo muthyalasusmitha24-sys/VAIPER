@@ -172,18 +172,31 @@ def nonlinear_pending(case_id):
             for metric, reason in NONLINEAR_PENDING[case_id]]
 
 
-def last_completed_increment(status_file):
+def increment_history(status_file):
     if not status_file.is_file():
-        return None
+        return []
     increments = []
     for line in status_file.read_text(errors="replace").splitlines():
         cells = line.split()
-        if len(cells) == 7 and all(cell.isdigit() for cell in cells[:4]):
-            increments.append(float(cells[5]))
-    return increments[-1] if increments else None
+        if len(cells) != 7:
+            continue
+        step, increment, attempt, iterations, _, step_time, attempted_size = cells
+        attempt_number = attempt.removesuffix("U")
+        if not all(cell.isdigit() for cell in (step, increment, attempt_number, iterations)):
+            continue
+        increments.append({
+            "step": int(step),
+            "increment": int(increment),
+            "attempt": int(attempt_number),
+            "iterations": int(iterations),
+            "converged": attempt == attempt_number,
+            "step_load_factor": float(step_time),
+            "attempted_increment": float(attempted_size),
+        })
+    return increments
 
 
-def run(upstream_run, out, ccx, case_id=CASE_ID, timeout=600, initial_increment=None):
+def run(upstream_run, out, ccx, case_id=CASE_ID, timeout=600, initial_increment=None, linear_solver=None):
     screening = json.loads((upstream_run / "m5_screening/screening_result.json").read_text(encoding="utf-8"))
     concept = screening["selected_concept_id"]
     if not re.fullmatch(r"[A-Za-z0-9_]+", concept):
@@ -196,6 +209,8 @@ def run(upstream_run, out, ccx, case_id=CASE_ID, timeout=600, initial_increment=
     nonlinear = case_id in NONLINEAR_PILOTS
     if initial_increment is not None and (not nonlinear or not 0 < initial_increment <= 1):
         raise ValueError("An initial increment override from 0 to 1 is supported only for nonlinear pilots.")
+    if linear_solver is not None and (not nonlinear or linear_solver != "PASTIX"):
+        raise ValueError("The PaStiX solver override is supported only for nonlinear pilots.")
     expected_type = "nonlinear_static" if nonlinear else "modal" if case_id == "PER_MODAL" else "linear_static"
     if case["analysis_type"] != expected_type:
         raise ValueError("The upstream analysis type has changed.")
@@ -228,6 +243,10 @@ def run(upstream_run, out, ccx, case_id=CASE_ID, timeout=600, initial_increment=
         controls[0] = f"{initial_increment:g}"
         controls[3] = "1"
         deck = deck[:step.start(1)] + ", ".join(controls) + deck[step.end(1):]
+    if linear_solver:
+        deck, matched = re.subn(r"(?im)^\*STATIC[ \t]*$", f"*STATIC, SOLVER={linear_solver}", deck)
+        if matched != 1:
+            raise ValueError("Expected one unqualified static procedure for the solver override.")
     if case_id in ("PER_STIFF_X", "PER_STIFF_Z"):
         deck = deck.replace("*STEP", f"*NSET, NSET=NSET_VAIPER_TRACK_REF\n{track_ref}\n*STEP", 1)
         deck = deck.replace("*END STEP", "*NODE PRINT, NSET=NSET_VAIPER_TRACK_REF\nU\n*END STEP")
@@ -251,8 +270,12 @@ def run(upstream_run, out, ccx, case_id=CASE_ID, timeout=600, initial_increment=
     completed = result is not None and not result.returncode and "Job finished" in log and "*ERROR" not in log
     solver_status = "COMPLETE" if completed else "TIMED_OUT" if result is None else "INCOMPLETE"
     solver_note = "The full-load solution is unavailable. Review the deck, solver log and increment history."
+    increments = increment_history(corrected_deck.with_suffix(".sta")) if nonlinear else []
+    last_converged = next((row for row in reversed(increments) if row["converged"]), None)
     if completed:
         try:
+            if nonlinear and (last_converged is None or not math.isclose(last_converged["step_load_factor"], 1, abs_tol=1e-6)):
+                raise ValueError("The CalculiX increment history does not confirm full nominal load.")
             measures, checks = evaluate(case, corrected_deck, track_ref)
         except (OSError, ValueError, KeyError, IndexError) as exc:
             if not nonlinear:
@@ -261,7 +284,7 @@ def run(upstream_run, out, ccx, case_id=CASE_ID, timeout=600, initial_increment=
             solver_note = f"CalculiX finished but field verification failed. {exc}"
             measures, checks = {}, nonlinear_pending(case_id)
     elif nonlinear:
-        measures = {"last_completed_load_factor": last_completed_increment(corrected_deck.with_suffix(".sta"))}
+        measures = {"last_completed_load_factor": last_converged["step_load_factor"] if last_converged else None}
         checks = nonlinear_pending(case_id)
     else:
         raise RuntimeError(f"CalculiX failed. See {log_path}.")
@@ -285,8 +308,13 @@ def run(upstream_run, out, ccx, case_id=CASE_ID, timeout=600, initial_increment=
     }
     if nonlinear:
         report["solver_status"] = solver_status
+        report["solver_timeout_seconds"] = timeout
+        report["solver_increments"] = increments
         if initial_increment is not None:
             report["numerical_settings"] = {"initial_increment": initial_increment, "maximum_increment": 1.0}
+        if linear_solver:
+            report.setdefault("numerical_settings", {})["linear_solver"] = linear_solver
+        report["solver_binary_sha256"] = sha256(ccx)
         report["model_limits"] = [
             "Upstream placeholder material curve and idealized rigid joint couplings.",
             "Diagnostic nonlinear-static response under the specified equivalent static vector.",
@@ -305,9 +333,10 @@ if __name__ == "__main__":
     parser.add_argument("--ccx", type=Path, default=Path(FreeCAD.getHomePath()) / "bin" / "ccx.exe")
     parser.add_argument("--timeout", type=int, default=600, help="Maximum solver runtime in seconds")
     parser.add_argument("--initial-increment", type=float, help="Try a different starting increment for a nonlinear pilot")
+    parser.add_argument("--linear-solver", choices=("PASTIX",), help="Use a PaStiX-enabled CalculiX binary")
     args = parser.parse_args()
     if args.timeout < 1:
         parser.error("--timeout must be positive")
     report = run(args.upstream_run.resolve(), args.out.resolve(), args.ccx.resolve(),
-                 args.case, args.timeout, args.initial_increment)
+                 args.case, args.timeout, args.initial_increment, args.linear_solver)
     print(json.dumps(report, indent=2))
